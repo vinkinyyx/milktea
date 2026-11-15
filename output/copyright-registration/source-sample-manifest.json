@@ -1,0 +1,251 @@
+{
+  "software": "奶茶挤挤",
+  "version": "V1.7.4 (candidate; rights-holder confirmation pending)",
+  "buildId": "20261108-classic-leaderboard-tap-candidate-01",
+  "buildZipSha256": "81505b87bfefa4934b66c43a3ad7cd8b5bf55fe99d7a94c074d89b3a53301db8",
+  "snapshot": "working tree at preparation time; source files may have uncommitted modifications",
+  "scope": "奶茶挤挤/assets/scripts/**/*.ts, **/*.js; only nonblank source lines counted",
+  "files": 47,
+  "nonblankLines": 7603,
+  "physicalLines": 7780,
+  "selectedNonblankLines": 3000,
+  "selection": "first 1500 and last 1500 nonblank source lines of path-sorted concatenation",
+  "exclusions": "third-party extensions, node_modules, generated/minified build output, assets, configuration, metadata, declarations outside assets/scripts",
+  "filesAndHashes": [
+    {
+      "path": "奶茶挤挤/assets/scripts/application/RewardedAdCoordinator.ts",
+      "sha256": "efaa11a384c5ba5a70f786afda1c46302d2e05b92d20359715bbbf2d9eae1235",
+      "nonblankLines": 12
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/application/RewardedShakeService.ts",
+      "sha256": "4ba0349bcf4b03071e74d60cf10fae4dbcbeaa1b1deb94e586456a10272f8499",
+      "nonblankLines": 397
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/application/SpillReviveService.ts",
+      "sha256": "de7a8e92bf5243a7ae4554fc53a271caffa031f9eab441a2ea4d8a463c026280",
+      "nonblankLines": 446
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/bootstrap/AppRoot.ts",
+      "sha256": "1c0ed70d1120a1ab3c4234158f327f92af8b210d9b57cc75d6e8fc8d4789ac95",
+      "nonblankLines": 143
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/bootstrap/BootDiagnostics.ts",
+      "sha256": "b630a476d432ab6857e88e4f59acec8b03e21b314f2dc74b9c8f832693fed58a",
+      "nonblankLines": 66
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/bootstrap/Viewport.ts",
+      "sha256": "f274c6d26dbd1020c7be92203d7b3e41a818ef604e194893b2bfee781cfd39a5",
+      "nonblankLines": 40
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/cc-env.d.ts",
+      "sha256": "3e25c657b12f68cb54b441f26f55d083957cf992efb7028f5f1c8e2c9aed30d0",
+      "nonblankLines": 3
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/contracts/types.ts",
+      "sha256": "724c70e048d91935e3a60f00d1fbf11df053596bb9b2ec29f25c85d346c508c4",
+      "nonblankLines": 241
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/core/AppRuntime.ts",
+      "sha256": "636d400524527a7ac29f2ef40f879379a2c66050634be7236db94b7b53e7d0f8",
+      "nonblankLines": 18
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/core/ArtLoadBudget.ts",
+      "sha256": "b51d6cfe1d913ecd2465572653372582fdae42de6958720da6959b33d62d6a98",
+      "nonblankLines": 56
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/core/Clock.ts",
+      "sha256": "64e07e38e49f867995d7f6a778da866c30b1fe074d572d5bc2ea299ffb1345ed",
+      "nonblankLines": 41
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/core/CloneState.ts",
+      "sha256": "560038b2e364c99ba80354f01221429e37bb8ae96f300b33d23af149e5394493",
+      "nonblankLines": 13
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/core/ConfigLoader.ts",
+      "sha256": "4d57ef2234d83d670d8d99ae752aabbdc70958f88b34cb5e08b5dea7a65a4df8",
+      "nonblankLines": 113
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/core/DiagnosticRing.ts",
+      "sha256": "9c6e68e19d4de244fbab7538a6bb25e3c45a00165e9e18ac59dd08f87f441593",
+      "nonblankLines": 49
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/core/EventIdentity.ts",
+      "sha256": "4302123c02a41b56673cbd7b4594897d72b54842bf1b36e02daf9e794ce18acf",
+      "nonblankLines": 8
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/core/HostLifecycleCoordinator.ts",
+      "sha256": "bef910f6721c2763195681c61a5fc352181e44e1895ef5397820667b905ce7f0",
+      "nonblankLines": 136
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/core/RewardedAdPolicyLoader.ts",
+      "sha256": "4688536fddf15758e1819ba35347c33523485e7a763d523b190b5ffdda4a906b",
+      "nonblankLines": 33
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/core/RunEngine.ts",
+      "sha256": "d0ca0e4f1b4b5ee8d91b0b381aeff27faa4631ce76dc83c3173c67dbeefe0015",
+      "nonblankLines": 635
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/core/RunRng.ts",
+      "sha256": "be2fb249c3495c7bca7cde66c6668aacf4631d9bde443fe83600194e15366e3f",
+      "nonblankLines": 27
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/core/Sha256.ts",
+      "sha256": "c3e14dbc9230f8cce5e0747ea9e79a73f515dcc654023ef0a4f04509590c2b72",
+      "nonblankLines": 47
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/core/SpawnRng.ts",
+      "sha256": "ece88e8f75884df179e13077e0d00e75c472a90883a26a49669ca3292777ff00",
+      "nonblankLines": 9
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/core/SpillRevivePolicyLoader.ts",
+      "sha256": "bb3c8322e8dab2a7f966a641ca1a0fdf2e368d565daaf19b59ecee09f8fed012",
+      "nonblankLines": 34
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/core/StartupTrace.ts",
+      "sha256": "d6d4981c4e784bda680d12474749ae1b43aaaabe9ea0d05421fd1c029212a44a",
+      "nonblankLines": 83
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/debug/ArtGallery.ts",
+      "sha256": "9643acec06b8998e05c09880d2abff933bf4e179cc8bdf8d3ce9f82c9a68c1ee",
+      "nonblankLines": 83
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/debug/FakeRewardedAdProvider.ts",
+      "sha256": "e4fe0bb5a28d2d35b76868eef14f44278936e0909002ffa82f6b91c039d3eb60",
+      "nonblankLines": 34
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/debug/LabPauseGate.ts",
+      "sha256": "6ecfbd9a0fe098a0efac1731b14a6441bf235867d898c60ce7face8ee74d4d96",
+      "nonblankLines": 45
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/debug/LabProbe.ts",
+      "sha256": "eeb2de1c4efe9cb3aac3742806cbcea0e97374876b395970409bb82a37ad869a",
+      "nonblankLines": 284
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/debug/NineSizeQueueLedger.ts",
+      "sha256": "443c142206bca7ca87a2812db6959ab93a9ce7255b11c2017fdf116b3746263e",
+      "nonblankLines": 31
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/debug/PhysicsLab.ts",
+      "sha256": "03720580e5e9ad2f8096cde047ff9fe0c042dd9ebfa7dee8745a9f20cb76d3f8",
+      "nonblankLines": 991
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/effects/EffectsController.ts",
+      "sha256": "b2ec0a4243817daf02fbf12ab669787707e5e48e5a3188008a319488a837f0a1",
+      "nonblankLines": 27
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/persistence/LocalSaveRepository.ts",
+      "sha256": "0f73111eb55a5433f392df505c430d51e028ddc27b7d17b8265380a35fc6dc8b",
+      "nonblankLines": 132
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/persistence/ReviveLedger.ts",
+      "sha256": "0c5c09b21169f4664b0ed071e2a3bdde7653cfb87cf0a412af02a0ea2e40b1d6",
+      "nonblankLines": 70
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/persistence/RewardLedger.ts",
+      "sha256": "609b9f74c6bffdac9265c821220ea8783e5af656cea0ee930023c3200537a642",
+      "nonblankLines": 77
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/persistence/SaveCodec.ts",
+      "sha256": "ef5209b295a19c4b44044bb7773483d6b47a388f3bf52b7b32123e4321d127df",
+      "nonblankLines": 51
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/persistence/SaveMigration.ts",
+      "sha256": "8bca889d23529774d4015880e91033159a9b35480241ac93398aed58c13977dc",
+      "nonblankLines": 70
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/persistence/SaveValidator.ts",
+      "sha256": "9c28ae92a384ebf270a6b03c91daedd3e639055ed4766c5a3e329e57b5e216a9",
+      "nonblankLines": 201
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/physics/CocosPhysicsAdapter.ts",
+      "sha256": "b40ffeaf4885733ac0476acece0d420c9a7b2449848a8146ff300fb860110c7d",
+      "nonblankLines": 469
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/physics/CoordinateMapper.ts",
+      "sha256": "9d82f3647d6e02374a80ea2f4a85b570e7221a4fe1c2370ff0efc7c29351773b",
+      "nonblankLines": 36
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/physics/CupGeometry.ts",
+      "sha256": "fef085864e02772f6fe56d134f4c600c90a5eb4f368458df2abaa00f65077d84",
+      "nonblankLines": 25
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/physics/CupSweepProbe.ts",
+      "sha256": "48d14fa122f706d379e19e1b1e8c3364c4ae2f3b59a0602ff8c9cbfed694c5f7",
+      "nonblankLines": 87
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/platform/RewardedAdProviderFactory.ts",
+      "sha256": "6b6ed8e92c9b1f05d159698e6a5abed6f1e680447c9db84b0cff1c86d206dc10",
+      "nonblankLines": 34
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/platform/TapClassicLeaderboard.ts",
+      "sha256": "f36efdda2b891147edfc7311e72586881111cb9c854bbbe57cb998a1a04c7244",
+      "nonblankLines": 77
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/platform/TapRewardedAdProvider.ts",
+      "sha256": "ceaffbd8186d411bdd6d009e55e5655ffc9bfe2a76691b4391fe3a1df504d7d2",
+      "nonblankLines": 145
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/presentation/ArtAssets.ts",
+      "sha256": "494f8a125a6f47e610c06fcde24d7f02820fec7a48a20b4a74dfe29153cafeb9",
+      "nonblankLines": 250
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/presentation/ArtCatalog.ts",
+      "sha256": "5aa850a06d6026fcb112bb4d2f34fda9addbf4a6ca1ceacf7f83224513e98242",
+      "nonblankLines": 58
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/presentation/GameAudio.ts",
+      "sha256": "0c1606a1597ff92976e97979ef5205e68d5670bd19b91e065db3a830775ccb46",
+      "nonblankLines": 66
+    },
+    {
+      "path": "奶茶挤挤/assets/scripts/presentation/GameRoot.ts",
+      "sha256": "388c1e8952b80a22fc2c71596b970779813d19d7402d497eb641d29d50128c87",
+      "nonblankLines": 1610
+    }
+  ]
+}

@@ -9,9 +9,9 @@
 ## 复现文档产物
 需要Python3，标准库即可：
 ```text
-python tools/build_image_catalog.py
-python tools/validate_design.py --build
-python tools/prepare_publish.py --archive
+python common/tools/build_image_catalog.py
+python common/tools/validate_design.py --build
+python common/tools/prepare_publish.py --archive
 ```
 前两条重新生成清单/阅读版并验证；第三条生成ZIP及文件清单。实际游戏未来须另外安装锁定版本引擎与依赖，不把这些文档命令称为游戏构建。
 

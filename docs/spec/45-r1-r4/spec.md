@@ -147,7 +147,7 @@ node tools/verify_rewarded_shake.cjs
 python tools/sync_client_contracts.py --check
 # 隔离副本 + strip_p1c_release_debug.cjs + 隔离 tsc
 python tools/build_cupauto_web.py --help
-python tools/build_taptap_minigame.py --build-id 20261105-host-revive-v3-tap-release-01
+python platforms/taptap/tools/build_taptap_minigame.py --build-id 20261105-host-revive-v3-tap-release-01
 python tools/verify_optimized_assets.py
 ```
 

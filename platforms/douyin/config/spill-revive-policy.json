@@ -1,0 +1,13 @@
+{
+  "policyVersion": "spill-revive-douyin-2026-11-15",
+  "enabled": false,
+  "adUnitId": null,
+  "placement": "spill-revive",
+  "maxRevivesPerRun": 1,
+  "clearanceDu": 40,
+  "autoDropDelayTicks": 120,
+  "minForegroundSecondsFirstSession": 60,
+  "requireTutorialComplete": true,
+  "requireFirstNaturalRunCompleted": true,
+  "note": "抖音复活广告与额外夹出共用激励视频能力；未配置真实广告位前保持关闭，每局最多一次。"
+}

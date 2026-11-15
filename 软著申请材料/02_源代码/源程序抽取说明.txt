@@ -1,0 +1,12 @@
+﻿奶茶挤挤游戏软件 V1.0 源程序鉴别材料抽取说明
+
+统计时间：2026/11/15 15:44:07
+统计目录：common/game/assets/scripts
+统计范围：仅自研运行TypeScript；排除debug、*.d.ts、第三方库、构建产物和根目录镜像重复统计
+文件数：44个；源程序量：6579行（含空行）；非空行：6426行；总字节数：547964。
+排版后物理行：11333行；前30页与后30页各1500行，无重复。
+前30页：全局打印行1-1500，bootstrap/AppRoot.ts F01:1至core/RewardedAdPolicyLoader.ts F16:19。
+后30页：全局打印行9834-11333，presentation/GameRoot.ts F44:1069至presentation/GameRoot.ts F44:1625；末行为GameRoot.ts自然结束。
+每页50行代码；空行不进入材料；长行按显示宽度硬换行，原始文件不被修改。
+文件ID、原始行数、非空行数和SHA-256详见源程序哈希清单.csv；抽取边界详见源程序抽取记录.json。
+工程0.1.0、Tap包体版本和buildId属于研发标识，不与本次登记版本V1.0混用。

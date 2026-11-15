@@ -1,0 +1,385 @@
+{
+  "software": "奶茶挤挤游戏软件",
+  "version": "V1.0",
+  "generatedAt": "2026-11-15T07:44:07.490Z",
+  "sourceRoot": "common/game/assets/scripts",
+  "scope": "仅自研运行TypeScript；排除debug、*.d.ts、第三方库、构建产物和根目录镜像重复统计",
+  "fileCount": 44,
+  "totalBytes": 547964,
+  "totalOriginalLines": 6579,
+  "totalNonEmptyLines": 6426,
+  "totalWrappedPhysicalLines": 11333,
+  "linesPerPage": 50,
+  "wrap": "跳过空行；按显示宽度68列硬换行；每行前缀文件ID和原始行号，续行前缀为空白；不改变源文件",
+  "front": {
+    "firstGlobalLine": 1,
+    "lastGlobalLine": 1500,
+    "firstSource": "F01:1",
+    "lastSource": "F16:19",
+    "firstPath": "bootstrap/AppRoot.ts",
+    "lastPath": "core/RewardedAdPolicyLoader.ts"
+  },
+  "back": {
+    "firstGlobalLine": 9834,
+    "lastGlobalLine": 11333,
+    "firstSource": "F44:1069",
+    "lastSource": "F44:1625",
+    "firstPath": "presentation/GameRoot.ts",
+    "lastPath": "presentation/GameRoot.ts"
+  },
+  "overlap": false,
+  "files": [
+    {
+      "id": "F01",
+      "path": "bootstrap/AppRoot.ts",
+      "bytes": 10692,
+      "lines": 145,
+      "nonEmpty": 143,
+      "sha256": "1c0ed70d1120a1ab3c4234158f327f92af8b210d9b57cc75d6e8fc8d4789ac95"
+    },
+    {
+      "id": "F02",
+      "path": "bootstrap/Viewport.ts",
+      "bytes": 2228,
+      "lines": 44,
+      "nonEmpty": 40,
+      "sha256": "f274c6d26dbd1020c7be92203d7b3e41a818ef604e194893b2bfee781cfd39a5"
+    },
+    {
+      "id": "F03",
+      "path": "bootstrap/BootDiagnostics.ts",
+      "bytes": 3228,
+      "lines": 74,
+      "nonEmpty": 66,
+      "sha256": "b630a476d432ab6857e88e4f59acec8b03e21b314f2dc74b9c8f832693fed58a"
+    },
+    {
+      "id": "F04",
+      "path": "contracts/types.ts",
+      "bytes": 19034,
+      "lines": 245,
+      "nonEmpty": 241,
+      "sha256": "8941d40c911d2bb024615e95455c30e230194446af83a44dd7780a5445fccbc6"
+    },
+    {
+      "id": "F05",
+      "path": "core/AppRuntime.ts",
+      "bytes": 1009,
+      "lines": 22,
+      "nonEmpty": 18,
+      "sha256": "636d400524527a7ac29f2ef40f879379a2c66050634be7236db94b7b53e7d0f8"
+    },
+    {
+      "id": "F06",
+      "path": "core/ConfigLoader.ts",
+      "bytes": 12175,
+      "lines": 115,
+      "nonEmpty": 113,
+      "sha256": "4d57ef2234d83d670d8d99ae752aabbdc70958f88b34cb5e08b5dea7a65a4df8"
+    },
+    {
+      "id": "F07",
+      "path": "core/Clock.ts",
+      "bytes": 2292,
+      "lines": 42,
+      "nonEmpty": 41,
+      "sha256": "64e07e38e49f867995d7f6a778da866c30b1fe074d572d5bc2ea299ffb1345ed"
+    },
+    {
+      "id": "F08",
+      "path": "core/SpawnRng.ts",
+      "bytes": 834,
+      "lines": 10,
+      "nonEmpty": 9,
+      "sha256": "ece88e8f75884df179e13077e0d00e75c472a90883a26a49669ca3292777ff00"
+    },
+    {
+      "id": "F09",
+      "path": "core/RunRng.ts",
+      "bytes": 1296,
+      "lines": 28,
+      "nonEmpty": 27,
+      "sha256": "be2fb249c3495c7bca7cde66c6668aacf4631d9bde443fe83600194e15366e3f"
+    },
+    {
+      "id": "F10",
+      "path": "core/EventIdentity.ts",
+      "bytes": 624,
+      "lines": 10,
+      "nonEmpty": 8,
+      "sha256": "4302123c02a41b56673cbd7b4594897d72b54842bf1b36e02daf9e794ce18acf"
+    },
+    {
+      "id": "F11",
+      "path": "core/CloneState.ts",
+      "bytes": 577,
+      "lines": 13,
+      "nonEmpty": 13,
+      "sha256": "560038b2e364c99ba80354f01221429e37bb8ae96f300b33d23af149e5394493"
+    },
+    {
+      "id": "F12",
+      "path": "core/Sha256.ts",
+      "bytes": 3356,
+      "lines": 47,
+      "nonEmpty": 47,
+      "sha256": "c3e14dbc9230f8cce5e0747ea9e79a73f515dcc654023ef0a4f04509590c2b72"
+    },
+    {
+      "id": "F13",
+      "path": "core/DiagnosticRing.ts",
+      "bytes": 2481,
+      "lines": 50,
+      "nonEmpty": 49,
+      "sha256": "9c6e68e19d4de244fbab7538a6bb25e3c45a00165e9e18ac59dd08f87f441593"
+    },
+    {
+      "id": "F14",
+      "path": "core/StartupTrace.ts",
+      "bytes": 4264,
+      "lines": 91,
+      "nonEmpty": 83,
+      "sha256": "d6d4981c4e784bda680d12474749ae1b43aaaabe9ea0d05421fd1c029212a44a"
+    },
+    {
+      "id": "F15",
+      "path": "core/ArtLoadBudget.ts",
+      "bytes": 2770,
+      "lines": 66,
+      "nonEmpty": 56,
+      "sha256": "b51d6cfe1d913ecd2465572653372582fdae42de6958720da6959b33d62d6a98"
+    },
+    {
+      "id": "F16",
+      "path": "core/RewardedAdPolicyLoader.ts",
+      "bytes": 2368,
+      "lines": 34,
+      "nonEmpty": 33,
+      "sha256": "4688536fddf15758e1819ba35347c33523485e7a763d523b190b5ffdda4a906b"
+    },
+    {
+      "id": "F17",
+      "path": "core/SpillRevivePolicyLoader.ts",
+      "bytes": 2449,
+      "lines": 35,
+      "nonEmpty": 34,
+      "sha256": "bb3c8322e8dab2a7f966a641ca1a0fdf2e368d565daaf19b59ecee09f8fed012"
+    },
+    {
+      "id": "F18",
+      "path": "core/HostLifecycleCoordinator.ts",
+      "bytes": 7959,
+      "lines": 150,
+      "nonEmpty": 136,
+      "sha256": "bef910f6721c2763195681c61a5fc352181e44e1895ef5397820667b905ce7f0"
+    },
+    {
+      "id": "F19",
+      "path": "core/RunEngine.ts",
+      "bytes": 56957,
+      "lines": 637,
+      "nonEmpty": 635,
+      "sha256": "d0ca0e4f1b4b5ee8d91b0b381aeff27faa4631ce76dc83c3173c67dbeefe0015"
+    },
+    {
+      "id": "F20",
+      "path": "physics/CoordinateMapper.ts",
+      "bytes": 2912,
+      "lines": 37,
+      "nonEmpty": 36,
+      "sha256": "9d82f3647d6e02374a80ea2f4a85b570e7221a4fe1c2370ff0efc7c29351773b"
+    },
+    {
+      "id": "F21",
+      "path": "physics/CupGeometry.ts",
+      "bytes": 2399,
+      "lines": 26,
+      "nonEmpty": 25,
+      "sha256": "fef085864e02772f6fe56d134f4c600c90a5eb4f368458df2abaa00f65077d84"
+    },
+    {
+      "id": "F22",
+      "path": "physics/CupSweepProbe.ts",
+      "bytes": 5553,
+      "lines": 93,
+      "nonEmpty": 87,
+      "sha256": "48d14fa122f706d379e19e1b1e8c3364c4ae2f3b59a0602ff8c9cbfed694c5f7"
+    },
+    {
+      "id": "F23",
+      "path": "physics/CocosPhysicsAdapter.ts",
+      "bytes": 34291,
+      "lines": 474,
+      "nonEmpty": 469,
+      "sha256": "b40ffeaf4885733ac0476acece0d420c9a7b2449848a8146ff300fb860110c7d"
+    },
+    {
+      "id": "F24",
+      "path": "application/RewardedAdCoordinator.ts",
+      "bytes": 614,
+      "lines": 12,
+      "nonEmpty": 12,
+      "sha256": "efaa11a384c5ba5a70f786afda1c46302d2e05b92d20359715bbbf2d9eae1235"
+    },
+    {
+      "id": "F25",
+      "path": "application/RewardedShakeService.ts",
+      "bytes": 26647,
+      "lines": 400,
+      "nonEmpty": 397,
+      "sha256": "0afe9115f4bd178b4992ca3ea9362f1559187874dc46f963d3108e48f8fbe307"
+    },
+    {
+      "id": "F26",
+      "path": "application/SpillReviveService.ts",
+      "bytes": 30674,
+      "lines": 449,
+      "nonEmpty": 446,
+      "sha256": "b8100d91ecf8e6826b9533d44e2ddacd8cfd6d0cfc9e751c2f55685d8215f1d5"
+    },
+    {
+      "id": "F27",
+      "path": "persistence/SaveCodec.ts",
+      "bytes": 4186,
+      "lines": 52,
+      "nonEmpty": 51,
+      "sha256": "ef5209b295a19c4b44044bb7773483d6b47a388f3bf52b7b32123e4321d127df"
+    },
+    {
+      "id": "F28",
+      "path": "persistence/SaveMigration.ts",
+      "bytes": 4575,
+      "lines": 71,
+      "nonEmpty": 70,
+      "sha256": "8bca889d23529774d4015880e91033159a9b35480241ac93398aed58c13977dc"
+    },
+    {
+      "id": "F29",
+      "path": "persistence/SaveValidator.ts",
+      "bytes": 25804,
+      "lines": 205,
+      "nonEmpty": 201,
+      "sha256": "9c28ae92a384ebf270a6b03c91daedd3e639055ed4766c5a3e329e57b5e216a9"
+    },
+    {
+      "id": "F30",
+      "path": "persistence/LocalSaveRepository.ts",
+      "bytes": 13808,
+      "lines": 137,
+      "nonEmpty": 135,
+      "sha256": "643c1fbf0e4724fe0130c8c1bbcd3c9497d05a8a241a5151f658d432d90ac74d"
+    },
+    {
+      "id": "F31",
+      "path": "persistence/RewardLedger.ts",
+      "bytes": 5846,
+      "lines": 79,
+      "nonEmpty": 77,
+      "sha256": "609b9f74c6bffdac9265c821220ea8783e5af656cea0ee930023c3200537a642"
+    },
+    {
+      "id": "F32",
+      "path": "persistence/ReviveLedger.ts",
+      "bytes": 5613,
+      "lines": 72,
+      "nonEmpty": 70,
+      "sha256": "0c5c09b21169f4664b0ed071e2a3bdde7653cfb87cf0a412af02a0ea2e40b1d6"
+    },
+    {
+      "id": "F33",
+      "path": "platform/shared/PlatformHost.ts",
+      "bytes": 2405,
+      "lines": 49,
+      "nonEmpty": 43,
+      "sha256": "e3acc40ad3f1167dc00378b4264fe11ae10171d8875fc8c62934e04bf1f86e10"
+    },
+    {
+      "id": "F34",
+      "path": "platform/shared/ClassicLeaderboard.ts",
+      "bytes": 1574,
+      "lines": 29,
+      "nonEmpty": 24,
+      "sha256": "e194da383223ce8903971790b91914c23c28dac58a40e37a55643f7a1b9ac299"
+    },
+    {
+      "id": "F35",
+      "path": "platform/shared/RewardedAdProviderFactory.ts",
+      "bytes": 2352,
+      "lines": 43,
+      "nonEmpty": 40,
+      "sha256": "0cad03190ecc26b1c702ee8d14a8c8c20ef51505d3e3a604f131048c612b4670"
+    },
+    {
+      "id": "F36",
+      "path": "platform/taptap/TapRewardedAdProvider.ts",
+      "bytes": 8997,
+      "lines": 147,
+      "nonEmpty": 145,
+      "sha256": "3c1666e0f1080317897d4a27996a0503f9ed8e113b1985de4009d95d41f266d2"
+    },
+    {
+      "id": "F37",
+      "path": "platform/taptap/TapClassicLeaderboard.ts",
+      "bytes": 5104,
+      "lines": 87,
+      "nonEmpty": 77,
+      "sha256": "6f4becd9ebc7a30acdd5238543f135f19a46d311de2e8141e765b194b4532500"
+    },
+    {
+      "id": "F38",
+      "path": "platform/douyin/DouyinRewardedAdProvider.ts",
+      "bytes": 8408,
+      "lines": 143,
+      "nonEmpty": 141,
+      "sha256": "76ba66c0c6ab05ade3553afb34e09306021c984f08a8af3521dd5fb42a445b89"
+    },
+    {
+      "id": "F39",
+      "path": "platform/douyin/DouyinClassicLeaderboard.ts",
+      "bytes": 3750,
+      "lines": 69,
+      "nonEmpty": 64,
+      "sha256": "4cc0abc474e6bed1ecae3ed652e53c076cdb12bf94044b736600c274acb07540"
+    },
+    {
+      "id": "F40",
+      "path": "presentation/ArtCatalog.ts",
+      "bytes": 3344,
+      "lines": 59,
+      "nonEmpty": 58,
+      "sha256": "5aa850a06d6026fcb112bb4d2f34fda9addbf4a6ca1ceacf7f83224513e98242"
+    },
+    {
+      "id": "F41",
+      "path": "presentation/ArtAssets.ts",
+      "bytes": 13559,
+      "lines": 257,
+      "nonEmpty": 250,
+      "sha256": "494f8a125a6f47e610c06fcde24d7f02820fec7a48a20b4a74dfe29153cafeb9"
+    },
+    {
+      "id": "F42",
+      "path": "presentation/GameAudio.ts",
+      "bytes": 3500,
+      "lines": 77,
+      "nonEmpty": 66,
+      "sha256": "0c1606a1597ff92976e97979ef5205e68d5670bd19b91e065db3a830775ccb46"
+    },
+    {
+      "id": "F43",
+      "path": "effects/EffectsController.ts",
+      "bytes": 6260,
+      "lines": 29,
+      "nonEmpty": 27,
+      "sha256": "b2ec0a4243817daf02fbf12ab669787707e5e48e5a3188008a319488a837f0a1"
+    },
+    {
+      "id": "F44",
+      "path": "presentation/GameRoot.ts",
+      "bytes": 189196,
+      "lines": 1625,
+      "nonEmpty": 1623,
+      "sha256": "e9a6ddbe02f70f4b8f63c3f350a0b23a389cd45673d086f61f3fa4853b010923"
+    }
+  ]
+}

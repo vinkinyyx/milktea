@@ -4,7 +4,7 @@
 
 观察日期：2026-10-26。以当前会话已确定的个人开发、抖音首发、2D立体质感、刚体堆积和轻量运营为筛选条件。
 
-已实际读取 GitHub 仓库元数据、指定 SKILL.md、配套文件和许可证；已完整阅读并保存13份技能、1份Cocos配套参考和4份MIT许可证。来源固定到提交，文件blob标识见 [skills-manifest.json](../research/skills-manifest.json)，原文保存在 `research/upstream/`。
+已实际读取 GitHub 仓库元数据、指定 SKILL.md、配套文件和许可证；已完整阅读并保存13份技能、1份Cocos配套参考和4份MIT许可证。来源固定到提交，文件blob标识见 [skills-manifest.json](../common/research/skills-manifest.json)，原文保存在 `research/upstream/`。
 
 这是项目范围的学习快照，不是全局安装，也没有执行外部仓库脚本。技能文本的质量需要人工判断，不能因为叫“professional”或星数高就当作经过生产验证。没有对所选技能做运行时触发评测，不能声称它们已安装、热加载或能自动完成游戏。
 

@@ -1,0 +1,144 @@
+{
+  "generatedAt": "2026-11-14T17:42:31.642Z",
+  "manifest": [
+    {
+      "file": "01_首页.png",
+      "note": "首页：开始新局、游戏设置、全服排行",
+      "buildId": "20261108-classic-leaderboard-web-03",
+      "evidence": "本地Cocos Web测试构建实拍，393×852；非真机、非Tap宿主、非正式发布验收"
+    },
+    {
+      "file": "02_设置默认.png",
+      "note": "设置页：音乐、音效、弱动态、重看三步引导",
+      "buildId": "20261108-classic-leaderboard-web-03",
+      "evidence": "本地Cocos Web测试构建实拍，393×852；非真机、非Tap宿主、非正式发布验收"
+    },
+    {
+      "file": "03_设置调整后.png",
+      "note": "调整音乐、音效并开启弱动态后的设置页",
+      "buildId": "20261108-classic-leaderboard-web-03",
+      "evidence": "本地Cocos Web测试构建实拍，393×852；非真机、非Tap宿主、非正式发布验收"
+    },
+    {
+      "file": "04_教程第一步.png",
+      "note": "三步引导第1步：自动落料与移动杯子",
+      "buildId": "20261108-classic-leaderboard-web-03",
+      "evidence": "本地Cocos Web测试构建实拍，393×852；非真机、非Tap宿主、非正式发布验收"
+    },
+    {
+      "file": "05_教程第二步.png",
+      "note": "三步引导第2步：同级合成与危险线",
+      "buildId": "20261108-classic-leaderboard-web-03",
+      "evidence": "本地Cocos Web测试构建实拍，393×852；非真机、非Tap宿主、非正式发布验收"
+    },
+    {
+      "file": "06_教程第三步.png",
+      "note": "三步引导第3步：夹出、暂停与洒出",
+      "buildId": "20261108-classic-leaderboard-web-03",
+      "evidence": "本地Cocos Web测试构建实拍，393×852；非真机、非Tap宿主、非正式发布验收"
+    },
+    {
+      "file": "07_对局自动落料.png",
+      "note": "对局界面：分数、当前与最高等级、高等级统计、自动落料倒计时",
+      "buildId": "20261108-classic-leaderboard-web-03",
+      "evidence": "本地Cocos Web测试构建实拍，393×852；非真机、非Tap宿主、非正式发布验收"
+    },
+    {
+      "file": "08_拖杯移动后.png",
+      "note": "真实鼠标按住杯体并向右拖动后的对局画面",
+      "buildId": "20261108-classic-leaderboard-web-03",
+      "evidence": "本地Cocos Web测试构建实拍，393×852；非真机、非Tap宿主、非正式发布验收"
+    },
+    {
+      "file": "09_暂停页.png",
+      "note": "暂停页：继续游戏、设置、重新开始、返回菜单",
+      "buildId": "20261108-classic-leaderboard-web-03",
+      "evidence": "本地Cocos Web测试构建实拍，393×852；非真机、非Tap宿主、非正式发布验收"
+    },
+    {
+      "file": "10_暂停中设置.png",
+      "note": "从暂停页进入设置，返回后仍回到暂停页",
+      "buildId": "20261108-classic-leaderboard-web-03",
+      "evidence": "本地Cocos Web测试构建实拍，393×852；非真机、非Tap宿主、非正式发布验收"
+    },
+    {
+      "file": "11_重新开始确认.png",
+      "note": "重新开始前的确认提示，可取消以保护当前进度",
+      "buildId": "20261108-classic-leaderboard-web-03",
+      "evidence": "本地Cocos Web测试构建实拍，393×852；非真机、非Tap宿主、非正式发布验收"
+    },
+    {
+      "file": "12_夹出前局面.png",
+      "note": "固定三颗小料测试局面，用于演示夹出功能",
+      "buildId": "20261108-classic-leaderboard-web-03",
+      "evidence": "本地Cocos Web测试构建实拍，393×852；非真机、非Tap宿主、非正式发布验收",
+      "fixture": "three",
+      "seed": 20261115,
+      "fixtureHash": "41480c10aa1a15fc1966c87e8fff8ee0a15b7c05b5ab7f0f47ddf4e4b6e84a38"
+    },
+    {
+      "file": "13_夹出选取模式.png",
+      "note": "夹出选取模式：点一颗杯内小料，或点左上按钮取消",
+      "buildId": "20261108-classic-leaderboard-web-03",
+      "evidence": "本地Cocos Web测试构建实拍，393×852；非真机、非Tap宿主、非正式发布验收",
+      "fixture": "three",
+      "seed": 20261115
+    },
+    {
+      "file": "14_夹出完成后.png",
+      "note": "夹出完成后杯内小料自然下落；仅成功夹出扣次数",
+      "buildId": "20261108-classic-leaderboard-web-03",
+      "evidence": "本地Cocos Web测试构建实拍，393×852；非真机、非Tap宿主、非正式发布验收",
+      "fixture": "three",
+      "seed": 20261115
+    },
+    {
+      "file": "15_高等级合成.png",
+      "note": "固定六级小料相遇合成，展示高等级合成与计分反馈",
+      "buildId": "20261108-classic-leaderboard-web-03",
+      "evidence": "本地Cocos Web测试构建实拍，393×852；非真机、非Tap宿主、非正式发布验收",
+      "fixture": "level-pair",
+      "fixtureOptions": {
+        "level": 6
+      },
+      "seed": 20261115,
+      "fixtureHash": "d1b47e3350f3c0ec9ff2392c6e2172b68602ca5fd4eeba9d4d854fe54796c685"
+    },
+    {
+      "file": "16_麻薯里程碑.png",
+      "note": "固定九级麻薯测试局面，展示最高等级小料",
+      "buildId": "20261108-classic-leaderboard-web-03",
+      "evidence": "本地Cocos Web测试构建实拍，393×852；非真机、非Tap宿主、非正式发布验收",
+      "fixture": "mochi-milestone",
+      "seed": 20261115,
+      "fixtureHash": "8f1a69242856a92fa1fc8abcc8c47f794bcf37d63079bd730ddf265f594a680f"
+    },
+    {
+      "file": "17_危险线提醒.png",
+      "note": "危险线边界测试局面，用于说明杯满风险提示",
+      "buildId": "20261108-classic-leaderboard-web-03",
+      "evidence": "本地Cocos Web测试构建实拍，393×852；非真机、非Tap宿主、非正式发布验收",
+      "fixture": "danger179",
+      "seed": 20261115,
+      "fixtureHash": "bc1c5af11f8402dd215005b4a5d2e5824ec28283daf03dc4390fddf66437b592"
+    },
+    {
+      "file": "19_洒出结算.png",
+      "note": "洒出后的结算界面；当前测试构建广告未开启，不表示真实广告已验收",
+      "buildId": "20261108-classic-leaderboard-web-03",
+      "evidence": "本地Cocos Web测试构建实拍，393×852；非真机、非Tap宿主、非正式发布验收",
+      "fixture": "revive-candidate",
+      "seed": 20261115,
+      "fixtureHash": "38598eecf552498f01efd547a04896860a6f4378fc9d4907df6761313699b4e4",
+      "observedScreen": "RESULTS"
+    },
+    {
+      "file": "20_杯满结算历史实拍.png",
+      "note": "既有真实测试构建结算实拍：600分、最高等级9、麻薯1",
+      "buildId": "20261107-docs55-debug-01",
+      "evidence": "项目既有Cocos Web测试构建实拍；非真机、非正式发布验收",
+      "source": "d:\\Workspace\\TapTap\\奶茶挤挤\\evidence\\Docs55\\20261107-docs55-debug-01\\web\\docs55-fix02-results-2026-11-07T16-02-33-074Z.png"
+    }
+  ],
+  "errors": []
+}

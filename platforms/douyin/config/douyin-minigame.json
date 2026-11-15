@@ -1,0 +1,9 @@
+{
+  "gameName": "奶茶挤挤",
+  "appId": "tte1ac97117fd35a1302",
+  "orientation": "portrait",
+  "rankZoneId": "default",
+  "rankTitle": "经典杯 · 全服最高分",
+  "source": "抖音开放平台小游戏；AppID 由开发者在「开发管理 → 开发设置」获取后填写",
+  "note": "未填写 AppID 时只能产出本地构建目录，不能导入抖音开发者工具或上传；排行榜分区默认 default。"
+}

@@ -1,5 +1,17 @@
 # 历史归档与清理
 
+2026-11-07 终版清理归档：
+
+`D:\Workspace\TapTap\_cleanup-backups\奶茶挤挤-20261107-final-cleanup`
+
+目录内保留原相对路径：旧Web调试验收证据（CupAuto/guard04）、旧Tap候选证据（guard02/1.7.3）、已废弃的一键颠杯与强颠杯设计（docs52、docs53）、过期临时进度草稿 progress.md。本轮只移出项目、不删除归档。
+
+- 执行记录：[execution.jsonl](../evidence/maintenance/20261107-final-cleanup/execution.jsonl)
+
+本轮直接删除、不承诺恢复的内容：`build-artifacts/cocos-p1b-build-source`（130.6 MB staging 副本）、旧 Tap 包体 `20261107-guard02-tap-candidate-01`、`奶茶挤挤/build`（旧 web-mobile 调试构建）、`奶茶挤挤/library`、`奶茶挤挤/temp`、`奶茶挤挤/.creator`、`tools/__pycache__`、空目录 `.screenshots`。约 198 MB，均可用现用源码与 tools 脚本重新生成。
+
+保留不动：当前候选 `20261107-cup-relief-tap-candidate-01` 及其证据、`evidence/maintenance`、docs 现行入口与基础设计文档、`assets/`（运行图 71+7+1 全部被 catalog 引用）、`assets/library/`（含 source 原稿与许可证）、`assets2/`（美术原稿包）、`audio/`（音频原稿）、`config/`、`contracts/`、工程 `assets`、`extensions`（Tap 转换扩展）、`node_modules`、`skills/`、`research/`、`.agents`、`.codex`（项目 Skill taptap-release-readiness）。未发现未引用的运行图片或视频；`assets2` 内 mp4/gif 为动画原稿参考，不参与运行打包。
+
 2026-11-07 强颠杯收口后清理归档：
 
 `D:\Workspace\TapTap\_cleanup-backups\奶茶挤挤-20261107-guard-closeout-cleanup`

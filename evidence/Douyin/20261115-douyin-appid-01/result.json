@@ -1,0 +1,78 @@
+{
+  "buildId": "20261115-douyin-appid-01",
+  "startedAt": "2026-11-15T16:17:16.722604+08:00",
+  "originalProject": "D:\\Workspace\\TapTap\\奶茶挤挤\\common\\game",
+  "stagedProject": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-p1b-build-source\\20261115-douyin-appid-01",
+  "output": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-douyin-minigame-build\\20261115-douyin-appid-01",
+  "appIdConfigured": true,
+  "appId": "tte1ac97117fd35a1302",
+  "version": "1.8.0",
+  "platform": "douyin",
+  "runtimeVerified": false,
+  "status": "LOCAL_BUILD_PASS_NOT_HOST_VALIDATED",
+  "sourceManifestCount": 330,
+  "sourceManifestSha256": "bd1dfb0daddf14c903ff7cd7c3b695b7f9aef0b53eab0363a61eefe725347e6f",
+  "tools": {
+    "python": "3.14.3",
+    "node": "v24.13.0",
+    "creator": "C:\\ProgramData\\cocos\\editors\\Creator\\3.8.8\\CocosCreator.exe",
+    "buildTarget": "bytedance-mini-game"
+  },
+  "release-assetsExitCode": 0,
+  "release-codeExitCode": 0,
+  "typecheckExitCode": 0,
+  "host-utf8-gateExitCode": 0,
+  "hostUtf8Gate": {
+    "project": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-p1b-build-source\\20261115-douyin-appid-01",
+    "exitCode": 0,
+    "log": "D:\\Workspace\\TapTap\\奶茶挤挤\\evidence\\Douyin\\20261115-douyin-appid-01\\host-utf8-gate.log",
+    "status": "PASS",
+    "source": "D:/Workspace/TapTap/奶茶挤挤/build-artifacts/cocos-p1b-build-source/20261115-douyin-appid-01/assets/scripts/core/Sha256.ts",
+    "sourceSha256": "c3e14dbc9230f8cce5e0747ea9e79a73f515dcc654023ef0a4f04509590c2b72",
+    "hostModes": [
+      "native",
+      "missing",
+      "null",
+      "object",
+      "nonConstructible",
+      "throwing"
+    ],
+    "samples": 110,
+    "comparisons": 660
+  },
+  "creatorExitCode": 36,
+  "gameJson": {
+    "deviceOrientation": "portrait",
+    "showStatusBar": false,
+    "networkTimeout": {
+      "request": 5000,
+      "connectSocket": 5000,
+      "uploadFile": 5000,
+      "downloadFile": 500000
+    },
+    "subpackages": [
+      {
+        "name": "common",
+        "root": "subpackages/common/"
+      },
+      {
+        "name": "classic",
+        "root": "subpackages/classic/"
+      }
+    ]
+  },
+  "projectConfigAppId": "tte1ac97117fd35a1302",
+  "packageSignals": {
+    "createRewardedVideoAd": true,
+    "getImRankList": true,
+    "isEnded": true
+  },
+  "package": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-douyin-minigame-build\\20261115-douyin-appid-01\\douyin-minigame.zip",
+  "packageBytes": 2975985,
+  "packageSha256": "42b7af0b8b5efbf2392c6a5986fe7b95cc28d1d556b096b245c15f38003fec03",
+  "uncompressedBytes": 4885675,
+  "fileCount": 212,
+  "pngCount": 75,
+  "originalSourceChanges": [],
+  "finishedAt": "2026-11-15T16:19:00.354427+08:00"
+}

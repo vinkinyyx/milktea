@@ -13,7 +13,7 @@
 | Node/npm | v24.13.0 / 11.6.2，满足上游Node≥20 |
 | 依赖与构建 | 两仓库均`npm ci`、`npm run build`退出0，保留原package-lock.json；无npm audit fix或版本漂移 |
 | FFmpeg | imageio-ffmpeg0.7.0包内Windows FFmpeg7.1；本地`tools/audio-runtime/bin/ffmpeg.exe`，只注入Asset Forge进程PATH，未改系统PATH |
-| 工程桥 | [工程扩展 codex-editor-bridge](../奶茶挤挤/extensions/codex-editor-bridge/package.json)，4个上游生成文件，未覆盖已有扩展 |
+| 工程桥 | [工程扩展 codex-editor-bridge](../common/game/extensions/codex-editor-bridge/package.json)，4个上游生成文件，未覆盖已有扩展 |
 
 上游地址：[Creator MCP](https://github.com/lightblink/cocos-creator-local-mcp)、[Asset Forge](https://github.com/lightblink/cocos-asset-forge-mcp)、[音乐skill](https://github.com/sora16bit/codex-game-music-skill)。均记录MIT许可。FFmpeg仅开发机本地工具，不随游戏分发；若后续分发其二进制需另审其构建许可。
 

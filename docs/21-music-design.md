@@ -3,7 +3,7 @@
 > 当前P1-C实施以[音频/设置/引导交接](../../_cleanup-backups/奶茶挤挤-20261105-project-cleanup/docs/development/p1c-implementation/02-audio-settings-tutorial.md)为准：1BGM+8SFX各一份、最多1BGM+3SFX、运行音频目标1.2MB。下文保留原创作曲主题；旧多变体、2MiB软预算、每cue长时听测和双BGM方案不作为当前必需任务。
 
 
-P1-C执行时沿用本曲设计，制作/授权/采样/听测交接详见[音频制作与交付规格](../assets/audio/production-requirements.md)，引擎状态、声部和循环管理见[音频运行分册](../../_cleanup-backups/奶茶挤挤-20261105-project-cleanup/docs/development/p1c-implementation/02-audio-settings-tutorial.md)。本次不覆盖原MIDI/JSON，不生成或假称已交付最终声音。
+P1-C执行时沿用本曲设计，制作/授权/采样/听测交接详见[音频制作与交付规格](../common/assets/audio/production-requirements.md)，引擎状态、声部和循环管理见[音频运行分册](../../_cleanup-backups/奶茶挤挤-20261105-project-cleanup/docs/development/p1c-implementation/02-audio-settings-tutorial.md)。本次不覆盖原MIDI/JSON，不生成或假称已交付最终声音。
 
 日期：2026-10-28。状态：原创作曲设计/可编辑符号草稿，尚无最终音频、听测或运行接入。依据[当前P1-C声音范围](../../_cleanup-backups/奶茶挤挤-20261105-project-cleanup/docs/development/p1c-implementation/02-audio-settings-tutorial.md)，不修改玩法配置，不提前实现P1-C音频系统。
 
@@ -64,7 +64,7 @@ MIDI仅指定GM补丁作为编配提示，不保证播放器音色一致；本�
 
 ## 6. 制作交接与验证
 
-草稿目录：[assets/audio/design](../assets/audio/design/)。`bgm_classic.music.json`记录拍位/时值/力度，`bgm_classic.mid`为Format 1多轨原创新谱草稿。通过`python tools/build_music_sketch.py`重现；脚本不读取密钥、不请求生成服务、不写入client资源。
+草稿目录：[assets/audio/design](../common/assets/audio/design)。`bgm_classic.music.json`记录拍位/时值/力度，`bgm_classic.mid`为Format 1多轨原创新谱草稿。通过`python common/tools/build_music_sketch.py`重现；脚本不读取密钥、不请求生成服务、不写入client资源。
 
 后续制作：在DAW导入MIDI→选择有授权的电钢琴/软槌/低音→调整触键与声部连接→母版48kHz/24bit立体声→渲染首尾循环与独立混响尾→导出运行MP3 44.1kHz约96kbps。44.1kHz下理论循环3024000采样帧恰好整除；48kHz最近3291429帧，与理论时长差约9微秒，最终必须在采样边界处理。MIDI速度元事件只能用整数微秒/拍，会带来约0.000028秒全曲量化差，不用MIDI播放器时长代替音频循环验收。
 

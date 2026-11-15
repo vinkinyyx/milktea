@@ -1,0 +1,110 @@
+{
+  "scope": "PERF-01 开发性能对照（非官方准入证据）",
+  "device": {
+    "reportedFailureDevice": "OPPO PCNM00 / ColorOS V11.1 / 2264x1080（用户截图）",
+    "reportPackageIdentity": "未取得：截图无 package_id、构建号与采样定义，仓库内无对应报告文件，标记为报告包身份待匹配",
+    "measuredDevice": "桌面 Chromium headless / 750x1334 视口 / Cocos 3.8.8 / Box2D 1.0.2",
+    "substitution": "PCNM00 不在手边，本表仅作同机同路径的开发前后对照，不代表官方卡顿率"
+  },
+  "path": {
+    "fixture": "empty",
+    "seed": 777,
+    "steps": ["start fixture", "跳过教程", "恢复固定步时钟", "自动落料与自然合成约 30 秒"],
+    "probe": "?p1bProbe=summary；帧间隔取 GameRoot.recordFrame 的 renderDt，耗时取 updateMs/presentationMs/physicsMs/saveMs"
+  },
+  "baselineSession": {
+    "note": "首轮基线（构建 01，未限速会话）：60fps 无长帧，仅作历史参考",
+    "buildId": "20261107-docs55-debug-01",
+    "frames": 2472,
+    "meanMs": 16.67,
+    "p50Ms": 16.7,
+    "p95Ms": 16.9,
+    "p99Ms": 17.0,
+    "over25ms": 0,
+    "over33_3ms": 0,
+    "over50ms": 0,
+    "maxMs": 20.7,
+    "saveSamples": 2977,
+    "saveMaxMs": 8.7,
+    "saveP95Ms": 5.6,
+    "updateMaxMs": 5.1,
+    "physicsMaxMs": 2.2,
+    "maxSubsteps": 2,
+    "finalEntities": 7,
+    "finalContacts": 10,
+    "saveRevision": 69
+  },
+  "sameSessionAB": {
+    "note": "同一 headless 浏览器会话内先后采样两个构建；该会话被宿主限流到约 23fps，两构建帧间隔同受此限制，故以 CPU 耗时与长帧计数作对照",
+    "before": {
+      "buildId": "20261107-docs55-debug-01",
+      "frames": 1096,
+      "playingFrames": 974,
+      "dtP50Ms": 42.8,
+      "dtP95Ms": 48.2,
+      "dtP99Ms": 53.1,
+      "dtMaxMs": 55.6,
+      "over50ms": 28,
+      "over50Rate": 0.0287,
+      "updateP50Ms": 1.0,
+      "updateP95Ms": 2.4,
+      "updateMaxMs": 7.1,
+      "presentationP95Ms": 0.1,
+      "presentationMaxMs": 0.3,
+      "saveP50Ms": 3.3,
+      "saveP95Ms": 3.9,
+      "saveMaxMs": 4.9,
+      "maxSubsteps": 4,
+      "lastTick": 2527
+    },
+    "after": {
+      "buildId": "20261107-docs55-debug-02",
+      "frames": 1077,
+      "playingFrames": 873,
+      "dtP50Ms": 42.5,
+      "dtP95Ms": 46.7,
+      "dtP99Ms": 50.8,
+      "dtMaxMs": 57.4,
+      "over50ms": 11,
+      "over50Rate": 0.0126,
+      "updateP50Ms": 0.9,
+      "updateP95Ms": 2.3,
+      "updateMaxMs": 4.5,
+      "presentationP95Ms": 0.1,
+      "presentationMaxMs": 0.3,
+      "saveP50Ms": 3.1,
+      "saveP95Ms": 4.4,
+      "saveMaxMs": 6.5,
+      "physicsP95Ms": 0.9,
+      "physicsMaxMs": 2.4,
+      "maxSubsteps": 4,
+      "lastTick": 2241
+    },
+    "delta": {
+      "dtP95Ms": -1.5,
+      "dtP99Ms": -2.3,
+      "over50ms": -17,
+      "updateMaxMs": -2.6,
+      "saveP95Ms": 0.5,
+      "saveMaxMs": 1.6,
+      "note": "save 为每 250ms 一次的同步提交，样本量小，本次差值在噪声范围；update 峰值下降与长帧计数下降方向一致"
+    }
+  },
+  "changes": [
+    "refreshHud 仅在同一文本变化时写 Label.string，并缓存夹出按钮 Label，避免约 8.3 次/秒的重复文本重建与节点查找",
+    "syncViewportBackgrounds 在视口签名未变且 render 未重建节点时跳过背景适配",
+    "syncViews 复用存活实体 Set，去掉每帧新建 Set 与 map 分配",
+    "commitCheckpoint 每次提交只取一次 engine.snapshot()，runId 与提交数据复用同一副本"
+  ],
+  "hotspotAlignment": [
+    {"item": "HUD 与场景刷新", "evidence": "presentationP95 0.1ms / updateMax 7.1→4.5ms；HUD 文本改前每 120ms 全量重设，改后仅在变化时写", "changed": true},
+    {"item": "同步保存", "evidence": "saveP50 3.3→3.1ms，saveMax 4.9→6.5ms；样本 ~50 次/30s，未见稳定改善也未回归", "changed": false},
+    {"item": "固定步补算", "evidence": "maxSubsteps 前后均为 4，stepsThisFrame 分布一致，未改动固定步与追帧上限", "changed": false},
+    {"item": "资源首用", "evidence": "该路径在 fixture 启动后即完成，30 秒稳态内无首用加载；本轮未改资源加载", "changed": false}
+  ],
+  "conclusion": [
+    "本地桌面（含限速会话）未复现 PCNM00 报告中的 13.60% 卡顿率；限速会话下 >50ms 帧占比 2.87%→1.26%，update 峰值 7.1→4.5ms",
+    "改动只涉及表现层与存档快照读取方式；玩法、固定步步长/追帧上限、关键存档语义均未改变",
+    "官方卡顿率只能由同一 ZIP 的官方报告关闭；本次构建需上传后取报告复测"
+  ]
+}

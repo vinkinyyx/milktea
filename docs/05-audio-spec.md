@@ -76,4 +76,4 @@
 
 手机外放、耳机、低音量、静音、同时合成、连续晃杯、后台恢复、十次重开与录屏都要听测。检查清楚、无削波、无突然大声、无烦躁重复、无循环接缝。响度工具通过不等于听感已验证；本轮未生成音频、未听测。
 
-资源表：[audio-manifest.csv](../assets/audio-manifest.csv)。技术使用 Cocos 自带 AudioSource/音频管理封装，参考 [官方文档](https://docs.cocos.com/creator/3.8/manual/zh/audio-system/audiosource.html)。
+资源表：[audio-manifest.csv](../common/assets/audio-manifest.csv)。技术使用 Cocos 自带 AudioSource/音频管理封装，参考 [官方文档](https://docs.cocos.com/creator/3.8/manual/zh/audio-system/audiosource.html)。

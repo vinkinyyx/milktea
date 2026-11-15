@@ -1,45 +1,84 @@
 # 当前事实与继续入口
 
-## 2026-11-07 强颠杯与剩余开发（当前）
+## 2026-11-15 目录重构：common / platforms 分层（当前结构）
 
-低处猛颠、高处横拨与杯口物理保护已按 [docs53](53-strong-cup-bump-and-release-closeout.md) 完成本地实现，REC-01/02 已修复并通过真实浏览器点测。实施状态、定稿参数和 V2-01..V2-10 实测表见 [docs53 第 12 节](53-strong-cup-bump-and-release-closeout.md#12-本轮实施与验收状态2026-11-07)。
+共享开发内容统一收进 `common/`：`common/game`（Cocos 工程）、`common/config`、`common/contracts`、`common/tools`、`common/assets`、`common/assets2`、`common/audio`、`common/skills`、`common/research`。平台差异与专属文档只在 `platforms/taptap/`、`platforms/douyin/`。映射、脚本改动、清理清单与验收见 [docs58](58-project-restructure.md)。
 
-- 玩法：规则 `design-v0.7-guarded-bump-01` / `guarded_bump_v2`；向上增量 480、上限 520、净空 16→112 插值，横向 120→160、散布 20、向心 ≤35、相对杯 ≤320；动作 39 tick + 冷却 21 tick，连续稳定 6 tick 后释放，96 tick 诊断上限。
-- 保护：真实杯口 Kinematic 上挡面随杯体移动，`PRE_SOLVE` 只放行护栏成员；覆盖露头、贴壁、高速拖杯、合成子体、暂停续局；近满杯连续两次颠杯 7 体/216 采样，0 越界、0 技术回滚。
-- 存档：schema 6 持久化护栏成员/稳定计数/释放标志，兼容 schema 5；首存失败可重试且不丢旧局，渲染/续局失败重试保持同 `runId`。
-- 验收：真实 Edge + Playwright 45/45 PASS；`verify_rewarded_shake` 200/0（普通与无 TextEncoder）；config/contract/typecheck/host-utf8/art 门禁全通过。
-- 新 Tap 候选 `20261107-guard02-tap-candidate-01` / 1.7.3：`game.zip` 3,040,925 字节，SHA256 `b7a8d0acf69b172ead446602ea8e8b47be8fb939c972d4e9d44d8bb7c3b2147f`；包内 buildId 唯一，无 Debug/fixture/source map。**未上传、未宿主验证、未提审**。
+- 新路径下的门禁全部通过：typecheck 0；config/contract 镜像逐字节一致；`verify_rewarded_shake.cjs` 211/0；`verify_host_utf8` PASS（110/660/6）；`verify_runtime_art.py` PASS（71 图）。
+- Tap 候选 `20261115-restructure-tap-02`：`game.zip` **3,050,829 字节**，SHA256 `165de3d74c76b2050b297c88b22e9c5eb6bd92c6df3f9f185d7bcbe9529e36a1`，398 条目 / 77 PNG，`originalSourceChanges=[]`，`LOCAL_CONVERSION_PASS_NOT_HOST_VALIDATED`。
+- Web release `20261115-restructure-web-01` 浏览器冒烟：首页与对局 HUD 正常、无应用级报错；引擎视口适配告警 2 条。浏览器证据不等于 Tap 宿主证据。
+- 清理：删除约 1.07 GB 可重建 staging、被取代的 4 个旧候选/构建、字节码与本地自动化缓存。未动证据 JSON、原稿、软著材料与最新候选。
+- 仍未完成：Tap 宿主真实开局/广告/真机；抖音开发者工具导入、真实广告与 native 榜单、真机与提审。
+
+## 2026-11-15 抖音 AppID 已配置并重建（当前抖音候选）
+
+AppID `tte1ac97117fd35a1302` 已写入 `platforms/douyin/config/douyin-minigame.json`，产出 `20261115-douyin-appid-01`：`douyin-minigame.zip` **2,975,985 字节**，SHA256 `42b7af0b8b5efbf2392c6a5986fe7b95cc28d1d556b096b245c15f38003fec03`，212 条目 / 75 PNG，包内 `project.config.json` appid 已核验，竖屏 + common/classic 分包，门禁全过，`runtimeVerified=false`。
+
+激励视频仍未开启：抖音需先在后台「商业化 → 流量主」申请开通，再在「流量主 → 广告管理」创建激励视频广告位取得 adUnitId；未取得前两份策略保持 `enabled=false`（代码在缺少 adUnitId 时返回 `UNCONFIGURED`，不会误拉起广告）。
+
+## 2026-11-15 抖音小游戏接入与双平台分层（结构已并入上文）
+
+按用户明确要求，在保留 TapTap 路线和整体玩法的前提下接入抖音小游戏。共用玩法源码未复制：宿主识别、广告工厂与榜单契约在 `assets/scripts/platform/shared/`，TapTap 与抖音适配分别在 `platform/taptap/`、`platform/douyin/`；平台配置与构建入口在根 `platforms/taptap/`、`platforms/douyin/`。设计与官方依据见 [docs57](../platforms/douyin/docs/57-douyin-minigame-port.md)。
+
+- 抖音代码：`tt.createRewardedVideoAd` 适配只在顶层 `onClose.isEnded === true` 发奖；榜单走 `tt.login` → `tt.setImRankData` → `tt.getImRankList` native 总榜；存档租约对 `tt` 同步存储共用现有提交路径。
+- 本地候选 `20261115-douyin-port-02`：`douyin-minigame.zip` **2,975,981 字节**，SHA256 `c610cf95f7fbbb45daa279b6b907a4818a9647c272a7e07895de79ef55efcbfe`，212 条目 / 75 PNG，竖屏，包内 buildId 唯一并含 `design-v0.8-cup-relief-01`。状态 `LOCAL_BUILD_PASS_NOT_HOST_VALIDATED`，`runtimeVerified=false`。
+- 门禁：typecheck 0；config/contract 镜像一致；`verify_runtime_art.py` PASS（71 图）；`verify_host_utf8` PASS（110/660/6）；`verify_rewarded_shake.cjs` **211/211**（新增 DY-01～DY-04）。
+- TapTap 构建路径回归：同一共用源码经新路径构建 `20261115-shared-core-tapcheck-01`，`game.zip` 3,050,332 字节，SHA256 `4bd9467194e22623ba86ddfd7a794b9039f5cf79087510fa2930ac376679f124`，394 条目/77 PNG，`LOCAL_CONVERSION_PASS_NOT_HOST_VALIDATED`。仅证明构建兼容，不是新上传候选；该包已于 2026-11-15 清理，证据保留。
+- 未完成：抖音 AppID 为空（包内 `appid` 已置空并标记 `requiresAppId=true`）；抖音开发者工具未安装；真实广告未开通；native 榜单与真机启动/性能 NOT_RUN；Tap 测试包未上传/未真机。
+- 证据：`evidence/Douyin/20261115-douyin-port-02/result.json`、`evidence/TapTap/20261115-shared-core-tapcheck-01/`。
+
+## 2026-11-08 经典杯全服排行榜测试包已构建，待上传与真机复验（历史）
+
+经典杯公开永久最高分榜已完成客户端实现、回执严格校验整改及 Web 模拟复验。整改后 web-03 的 39 项模拟断言全部通过。真实榜单 ID `asc4ebjuhpg4o14oyw` 已同步到根配置与 Cocos 镜像，版本 `1.7.4` 的新 Tap 测试包已解包核对排行榜代码、ID 和规则版本。 [当前候选](../output/taptap-upload/CURRENT-CANDIDATE.md) · [整改设计与提示词](../platforms/taptap/docs/56-classic-global-leaderboard.md#7-验收整改设计)
+
+- 存档：`LocalProfile.classicRankBest { rulesVersion, score }` 与 `lastResult` 同一次事务提交；仅当前规则版本、标准局、`CUP_FULL`/`SPILLED` 自然结束、正整分且写入成功时更新；旧档可读。主存档写入后重载回读 321 分可上榜纪录。
+- 界面：首页「全服排行」随时可开，结算页在保存成功后提供同一入口；页面展示本机可上榜纪录、公开榜前 10、当前账号名次；确认页显示分数并提示公开昵称、分数和名次。
+- 适配已修：`TapClassicLeaderboard.submit()` 只接受 `results` 中唯一精确匹配本榜 ID 且 `scoreResult.rawScore` 为 `>=` 提交值的正安全整数。他榜单条、仅顶层分数、缺 ID、同层 `score`、数字字符串、小数、低于提交分、重复匹配、空数组、无 `results` 全部进入未确认分支，提示「平台暂未确认成绩，请刷新榜单核对，或稍后重试。」并保留本机分、刷新与重试。取消、在途去重、8 秒超时、离开后回调隔离和离线存档行为不变。
+- 复现证据：web-02 旧构建上 4 类非法回执均显示「成绩已提交。」并触发重查，见 [repro-bug-receipts.json](../output/playwright/20261108-classic-leaderboard-web-02/repro-bug-receipts.json)。
+- 门禁：typecheck 0；config/contract 镜像逐字节一致；`verify_runtime_art.py` PASS（71 图）；`verify_rewarded_shake.cjs` 207/207；Web 调试构建 `20261108-classic-leaderboard-web-03` 的 39 项 UI 断言全部通过，含 RANK-FIX-01 正反向 11 条与 RANK-FIX-02。证据：[ui-verification.json](../output/playwright/20261108-classic-leaderboard-web-03/ui-verification.json)。
+- 未完成：RANK-FIX-03 已完成本地 ZIP 核对，平台 `package_id`、自测入口和手机 buildId 尚待同包核对。RANK-04/05/06/08 仍需两个白名单账号的真机回读。后台列表已确认榜单归属、客户端 ID 和永久周期，白名单成员及其他计分设置待核对。
+
+## 2026-11-08 docs55 整改完成，新 Tap 候选待上传复测
+
+按 [docs55](55-mochi-merge-and-settlement-fix.md) 完成 FIX-01～03 与 PERF-01，本地门禁、真实 Box2D 浏览器点测和 Tap 候选构建已通过；上传、真机与官方准入仍待授权与同包报告。
+
+- FIX-01：`RunEngine.projectChild` 改用真实杯壁几何 `CupGeometry` 求投影，替换原近似边界。真实 Box2D（L8 两颗芋泥初始 375/500 与 375/724）合成一颗 L9 麻薯：+600、`topGenerated.mochi=1`、`taro` 保留为 2、tick 继续推进、无 `lastTickFault`。
+- FIX-02：`SaveValidator` 增加 `topGenerated {pudding,taro,mochi}` 校验，仅对 `design-v0.8-cup-relief-01` 强制必填，旧规则摘要缺字段仍可读。同一结算局提交后新仓库回读：run=null、`activeRunId=null`、runId/score/三个计数/纪录 `bestScoresByRules[design-v0.8-cup-relief-01].classic.standard=600` 一致；刷新后最新槽保持 run=null，另一槽保留上一活动局（双槽预期）。
+- FIX-03：`verify_rewarded_shake.cjs` 的 BP-01 改为 v0.8 规则断言（每局 2 次免费、L2–L9 分值表），新增 2b/2c 两组回归，全量 **207 checks passed / 0 failed**；旧档夹具改用 v0.7 规则版本，保留原有有效断言。
+- PERF-01：同一 headless 会话内前后对照（构建 01 vs 02，seed 777、empty、30 秒稳态）：>50ms 帧 28→11（2.87%→1.26%），update 峰值 7.1→4.5ms，dtP95 48.2→46.7ms；保存、固定步追帧上限与资源首用未见命中，未改。详见 [本地对照](../evidence/Docs55/perf/local-desktop-before-after.json)。PCNM00 不在手边，本地数据不代表官方卡顿率。
+- 门禁：typecheck 0 错误；config/contract 镜像逐字节一致；`verify_runtime_art.py` PASS（71 图）；`verify:host-utf8` PASS（110 样本/660 比较/6 模式）。
+- 新 Tap 候选 `20261107-docs55-fix-tap-candidate-01` / 1.7.0：`game.zip` **3,043,339 字节**，SHA256 `3c5aa6a18fe6dc9de7fff6cc76bd000cfec7176eb83e7e7948596620b158b7fe`，396 条目 / 215 文件 / 77 PNG，解压 5,227,302 字节；包内 buildId 唯一，含 `design-v0.8-cup-relief-01`、`topGenerated`、`IngredientRemoved`，包内配置 L7=250/L8=380/L9=600、每局 2 次；Release 包内无 `__P1B_*` 调试 API。`runtimeVerified=false`、`status=LOCAL_CONVERSION_PASS_NOT_HOST_VALIDATED`。**未上传、未真机、未提审、未发布**。
+- 外部阻断：广告未开通（`status=0`，无 `space_id`）→ ADS-01 BLOCKED；无专属自测入口与 ADB 设备 → HOST-01 NOT_RUN；PCNM00 13.60% 卡顿率对应包体身份无法从截图与仓库核对，新包官方报告缺失 → PERF-01 官方准入待复测；草稿主包仍指向失效 `433619`、`region_flag_ios` 缺失 → RELEASE-01 待授权。
+- 证据目录：`evidence/TapTap/20261107-docs55-fix-tap-candidate-01/`、`evidence/Docs55/20261107-docs55-debug-01|02/`。
+
+## 2026-11-07 夹出小料、生成计数与计分设计（实施记录）
+
+按 [docs54](54-cup-relief-and-score-design.md) 完成「夹出一颗」替换颠杯：点按钮进入选取态，点杯内小料固定步移除成功才扣次数（每局 2 次免费，复用奖励次数）；夹出本身不加分，周围小料自然下落合成。HUD 与结算页显示布丁 L7/芋泥 L8/麻薯 L9 本局累计生成数，合成成功时同步更新计数与分数。L7/L8/L9 得分调整为 250/380/600，新规则版本 `design-v0.8-cup-relief-01` 区分纪录并保护旧档。修复 REC-02：错误重试保住原局后点击「继续」实际恢复 tick，只清恢复操作自身的暂停标记。
+
+- 玩法：`REMOVE` 命令携带 `targetEntityId`，固定步成功后扣次数；`IngredientRemoved` 领域事件；`topGenerated {pudding,taro,mochi}` 在 L7/L8/L9 合成时递增；夹出后周围小料自然下落和计分。
+- 计分：L7 布丁 250 分、L8 芋泥 380 分、L9 麻薯 600 分；L2–L6 沿用现有得分；新规则版本写入快照与 `LocalLastResult`，旧档缺字段时可读并默认零值。
+- REC-02 修复：`retryRenderSameRun` 改用 `RENDER_RECOVERY` 暂停标记（非阻塞 `continueRun`），`continueRun` 只删除 `MANUAL`/`RENDER_RECOVERY`/`PICK_OUT`/`RESUME_REQUIRED`，保留后台、广告等其他暂停原因。
+- 验收：typecheck 0 错误；config/contract 镜像一致；`verify:host-utf8` PASS（110/660/6 模式）；真实 Edge + Playwright 点测：夹出目标成功扣次数、取消不扣次数、2 次耗尽后按钮阻塞、pudding 计数随 L7 合成递增、刷新回读 topGenerated 与 rulesVersion 一致。
+- 新 Tap 候选 `20261107-cup-relief-tap-candidate-01` / 1.7.0：`game.zip` 3,043,266 字节，SHA256 `cf2086af66e9c2d28e9af073a05d4d51dc9eb9b783391a5797b531f6430d52ed`；包内 buildId 唯一，含 `design-v0.8-cup-relief-01`、`topGenerated`、`IngredientRemoved`；包内 config 确认 L7=250/L8=380/L9=600。**未上传、未宿主验证、未提审**。
 - 外部阻断：广告未开通（`status=0`，无 `space_id`）→ ADS-01 BLOCKED；无专属自测入口与 ADB 设备 → HOST-01/PERF-01 NOT_RUN；草稿主包仍指向失效 `433619`、`region_flag_ios` 缺失、资质查询被阻塞 → RELEASE-01 写入待授权。
-- 下一步：用户开通广告后执行 ADS-01；授权上传候选并绑定草稿后补 HOST-01/PERF-01；RELEASE-01 的绑定、资料/资质、提审与发布分别需要具体授权。
 
-## 2026-11-07 一键颠杯 v1 实施汇报（历史）
+## 已归档：一键颠杯 / 强颠杯（历史）
 
-BUMP-01 至 BUMP-06 已完成，设计细节与完整证据矩阵见 [docs52 第 14 节](52-cup-bump-and-release-design.md#14-实施状态2026-11-07-本轮)。
-
-- 玩法：一次 SHAKE 在动作起点后第 6 tick 对杯内已入杯、未洒出的小料施加一次真实速度冲量；垂直 +320 DU/s、水平向心 70 DU/s + 确定性散布 20 DU/s、向上钳制 420 DU/s；动作 39 tick + 冷却 21 tick；基础 2 次、奖励最多 5 次；空杯不扣次数；杯身只做 6/12 DU 表现位移。
-- 真实浏览器（buildId `20261107-bump02-web-debug-01`，fixture 静置后点击）：不同质量实体 delta 均为 3.2 m/s、冲量按质量缩放，相对静置基线上移 48.5/47.6 DU；暂停 600ms 期间 tick 与脉冲数冻结，恢复后单次脉冲；真实局刷新后同 runId、tick 209、baseUsed=1 并恢复 PAUSED；次数耗尽点击 probe 5→5、提示「广告奖励尚未开启」。
-- 回归 193 项在普通/无 TextEncoder 两环境均通过；config/contract 镜像、typecheck、host-utf8、art 门禁通过。修复了颠杯按钮回调使用渲染时旧快照、冷却后无法提示次数耗尽的缺陷。
-- Tap 候选 `20261107-bump01-tap-candidate-01` / 1.7.2：`build-artifacts/cocos-taptap-minigame-build/20261107-bump01-tap-candidate-01/TapBuild/game.zip`，3,036,668 字节，SHA256 `fd7239e226f9e5a1acd07cdb7c55fe6c84faa52fe996f266b65eddc8870e8b11`；staging UTF-8 门禁 PASS（110/660），包内 buildId 唯一，无旧 buildId、Debug API 或 source map。未上传、未真机。
-- 平台只读：广告仍未开通（无 space_id）；草稿主包仍指向失效的 433619，可用包 444838(1.7.0)/443886(1.6.0)；`region_flag_ios` 缺失；资质查询被草稿引用阻塞；ADB 无设备。
-- 外部下一步：用户开通广告后刷新状态并执行 ADS-01；授权绑定有效包并补 `region_flag_ios` 后重跑资质与 RELEASE-01；连接手机并接受 RSA 后执行 HOST-01/PERF-01。以上写入与上传均待具体授权。
-
-## 2026-11-07 一键颠杯设计（已实施）
-
-用户已选择一键颠杯。实现按 [docs52 设计与执行提示词](52-cup-bump-and-release-design.md) 完成；旧规则活动局沿用取消保留、明确确认后开始新规则局的现有策略。速度、时长和视觉幅度仍是调试初值，真机手感与平台证据未完成。
+颠杯方案已被 2026-11-07 的「夹出一颗」取代，`SHAKE` 命令不再使用。两轮颠杯的设计、参数、实测矩阵与旧候选记录（docs52 一键颠杯 v1、docs53 强颠杯与杯口保护，候选 `20261107-bump01-tap-candidate-01`、`20261107-guard02-tap-candidate-01`）已归档至项目外，按[历史资料与清理](archive-location.md)取回；不得据此恢复颠杯或判定当前候选状态。
 
 ## 2026-11-07 host6 开发自测确认
 
-用户确认开发包 `444838` 可以在手机上自测。本地候选 `20261107-host6-gate-candidate-01` 与该包体大小一致，平台显示版本 `1.7.0`。证据范围为用户反馈可自测，完整真机矩阵和平台 SHA 仍待核对。晃杯力度不足是当前玩法反馈。激励视频两处入口的客户端代码已准备，广告能力未开通。平台仍提示缺 `region_flag_ios`，资质查询因草稿绑定包体版本不存在被拒绝。版本核对和进度详见 [开发闭环](51-development-closure-masterplan.md#11-2026-11-07-用户上传后的自测核查)。
+用户确认开发包 `444838` 可以在手机上自测。本地候选 `20261107-host6-gate-candidate-01` 与该包体大小一致，平台显示版本 `1.7.0`。证据范围为用户反馈可自测，完整真机矩阵和平台 SHA 仍待核对。晃杯力度不足是当前玩法反馈。激励视频两处入口的客户端代码已准备，广告能力未开通。平台仍提示缺 `region_flag_ios`，资质查询因草稿绑定包体版本不存在被拒绝。版本核对和进度详见 [开发闭环](../platforms/taptap/docs/51-development-closure-masterplan.md#11-2026-11-07-用户上传后的自测核查)。
 
 ## 2026-11-07 开发闭环总入口
 
-host5之后所有可开发事项、TextEncoder同类错误复发边界、门禁和唯一执行提示词见[docs51](51-development-closure-masterplan.md)。其中DEV-01/02是无需等待平台的本地开发缺口；host5同SHA Tap实测、真实广告和约400MB性能结论仍需设备/平台证据。不要把本地修复等同最终验收。
+host5之后所有可开发事项、TextEncoder同类错误复发边界、门禁和唯一执行提示词见[docs51](../platforms/taptap/docs/51-development-closure-masterplan.md)。其中DEV-01/02是无需等待平台的本地开发缺口；host5同SHA Tap实测、真实广告和约400MB性能结论仍需设备/平台证据。不要把本地修复等同最终验收。
 
 ## 2026-11-07 host5：截图报错根因修复（优先）
 
 用户截图运行host3/1.5.0：新局存档计算哈希时`TextEncoder is not a constructor`，进入ERROR，不能再泛称纯背景/网络加载。已有host4/1.6.0只按typeof判定，仍可被不可构造函数触发同错。
 
-本轮将Sha256 UTF-8编码统一为项目内实现，不依赖宿主TextEncoder；6种宿主状态660组比较一致，完整回归普通/无TextEncoder各170/0，typecheck通过。新buildId `20261107-host5-utf8-candidate-01`/1.7.0；实际包/SHA见CURRENT最新节。实现与证据见[docs50](50-host-boot-injection-fix/spec.md)。同SHA Tap正常开局和错误按钮显示仍需现场验证，广告/性能未关闭；本轮未上传或修改后台。
+本轮将Sha256 UTF-8编码统一为项目内实现，不依赖宿主TextEncoder；6种宿主状态660组比较一致，完整回归普通/无TextEncoder各170/0，typecheck通过。新buildId `20261107-host5-utf8-candidate-01`/1.7.0；实际包/SHA见CURRENT最新节。实现与证据见 docs50（已归档至项目外）。同SHA Tap正常开局和错误按钮显示仍需现场验证，广告/性能未关闭；本轮未上传或修改后台。
 
 ## 2026-11-07 独立验收与最终交付路径（优先）
 

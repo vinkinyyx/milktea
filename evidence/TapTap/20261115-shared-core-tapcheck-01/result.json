@@ -1,0 +1,53 @@
+{
+  "buildId": "20261115-shared-core-tapcheck-01",
+  "startedAt": "2026-11-15T10:24:36.894590+08:00",
+  "originalProject": "D:\\Workspace\\TapTap\\奶茶挤挤\\奶茶挤挤",
+  "stagedProject": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-p1b-build-source\\20261115-shared-core-tapcheck-01",
+  "output": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-taptap-minigame-build\\20261115-shared-core-tapcheck-01",
+  "appIdProvided": true,
+  "miniAppId": "tapmccrbqbepy6dfz3",
+  "gameId": 1021353,
+  "runtimeVerified": false,
+  "status": "LOCAL_CONVERSION_PASS_NOT_HOST_VALIDATED",
+  "sourceManifestCount": 330,
+  "sourceManifestSha256": "bd1dfb0daddf14c903ff7cd7c3b695b7f9aef0b53eab0363a61eefe725347e6f",
+  "tools": {
+    "python": "3.14.3",
+    "node": "v24.13.0",
+    "creator": "C:\\ProgramData\\cocos\\editors\\Creator\\3.8.8\\CocosCreator.exe",
+    "tapExtension": "1.2.2"
+  },
+  "release-assetsExitCode": 0,
+  "release-codeExitCode": 0,
+  "typecheckExitCode": 0,
+  "host-utf8-gateExitCode": 0,
+  "hostUtf8Gate": {
+    "project": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-p1b-build-source\\20261115-shared-core-tapcheck-01",
+    "exitCode": 0,
+    "log": "D:\\Workspace\\TapTap\\奶茶挤挤\\evidence\\TapTap\\20261115-shared-core-tapcheck-01\\host-utf8-gate.log",
+    "status": "PASS",
+    "source": "D:/Workspace/TapTap/奶茶挤挤/build-artifacts/cocos-p1b-build-source/20261115-shared-core-tapcheck-01/assets/scripts/core/Sha256.ts",
+    "sourceSha256": "c3e14dbc9230f8cce5e0747ea9e79a73f515dcc654023ef0a4f04509590c2b72",
+    "hostModes": [
+      "native",
+      "missing",
+      "null",
+      "object",
+      "nonConstructible",
+      "throwing"
+    ],
+    "samples": 110,
+    "comparisons": 660
+  },
+  "creatorExitCode": 36,
+  "bootstrapFatalFetchGuardRemoved": true,
+  "bootstrapPlatformGuardAdded": true,
+  "package": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-taptap-minigame-build\\20261115-shared-core-tapcheck-01\\TapBuild\\game.zip",
+  "packageBytes": 3050332,
+  "packageSha256": "4bd9467194e22623ba86ddfd7a794b9039f5cf79087510fa2930ac376679f124",
+  "uncompressedBytes": 5262451,
+  "fileCount": 394,
+  "pngCount": 77,
+  "originalSourceChanges": [],
+  "finishedAt": "2026-11-15T10:28:55.209075+08:00"
+}

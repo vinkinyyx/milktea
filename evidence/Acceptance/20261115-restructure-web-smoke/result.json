@@ -1,0 +1,42 @@
+{
+  "buildId": "20261115-restructure-web-01",
+  "kind": "web-release-browser-smoke",
+  "date": "2026-11-15",
+  "purpose": "验证目录重构后同一套共用源码仍能构建并进入可玩状态；浏览器证据不等同 Tap 宿主证据",
+  "output": "build-artifacts/cocos-p1b-build/20261115-restructure-web-01",
+  "mode": "release",
+  "indexHtmlSha256": "3ba9d9a28f72987fac665296378dd66293926cbba4c474aebc70fe9b0f6d21c5",
+  "settingsSha256": "ab537d01153f32aa3356517987c4777848479eb4fe1a02615023be11d1161cc3",
+  "outputBytes": 5115351,
+  "releaseSettingsVerified": true,
+  "sourceMapCount": 0,
+  "debugApiStringsVerifiedAbsent": true,
+  "servedAt": "http://127.0.0.1:8765/",
+  "checks": [
+    {
+      "id": "WEB-01",
+      "criterion": "首页渲染且无错误弹窗",
+      "result": "PASS",
+      "evidence": "标题「奶茶挤挤」、个人纪录 0、开始新局／游戏设置／全服排行按钮均渲染；无错误弹窗"
+    },
+    {
+      "id": "WEB-02",
+      "criterion": "进入对局后出现 HUD 与杯体",
+      "result": "PASS",
+      "evidence": "顶部显示 20261115-restructure-web-01 | playing | score:0；分数 50 · 纪录 0；当前 小珍珠 · 最高 小珍珠；杯体与珍珠/布丁/芋泥/麻薯渲染；按钮「夹出 2」「暂停」可见"
+    },
+    {
+      "id": "WEB-03",
+      "criterion": "无应用级报错",
+      "result": "PASS",
+      "evidence": "仅 2 条 Cocos 引擎视口适配告警 Uncaught Error: _updateAdaptResult Invalid size.；无脚本失败；全部静态资源 HTTP 200"
+    }
+  ],
+  "overall": "PASS",
+  "limitations": [
+    "浏览器 WebGL 环境，不是 TapTap 宿主",
+    "未验证真实激励视频、存档跨会话、真机性能与平台审核",
+    "引擎视口适配告警在本次构建中出现，未定位为游戏逻辑缺陷"
+  ],
+  "runtimeVerified": false
+}

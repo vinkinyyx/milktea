@@ -1,0 +1,12 @@
+{
+  "policyVersion": "rewarded-shake-douyin-2026-11-15",
+  "enabled": false,
+  "adUnitId": null,
+  "placement": "extra-shake",
+  "maxExtraShakesPerRun": 5,
+  "maxDailyRewardedShakes": 5,
+  "minForegroundSecondsFirstSession": 60,
+  "requireTutorialComplete": true,
+  "requireFirstNaturalRunCompleted": true,
+  "note": "抖音需先开通流量主并创建激励视频广告位；未取得真实广告位 ID 前保持 enabled=false。"
+}

@@ -36,7 +36,7 @@
 
 RGBA是尺寸预算，不是进程总内存，不等同于400MB平台峰值已降到23MB。DPR3本地对照中画布缓冲均为780×1688，关闭旧retina开关未证明降低缓冲，因此不计入收益。启动采样含测试等待，不用它宣称秒级加速。平台冷启动/进程峰值仍需新包复测。
 
-上述性能对照对应历史0.1.2候选，已归档；当时尚无复活。当前唯一Tap候选及SHA见[平台入口](38-taptap-minigame-current.md)，不能将旧包描述作为当前实现状态。
+上述性能对照对应历史0.1.2候选，已归档；当时尚无复活。当前唯一Tap候选及SHA见[Tap 闭环设计](../platforms/taptap/docs/51-development-closure-masterplan.md)与[候选清单](../output/taptap-upload/CURRENT-CANDIDATE.md)，不能将旧包描述作为当前实现状态。
 
 ## 当前执行顺序
 

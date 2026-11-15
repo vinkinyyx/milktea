@@ -20,14 +20,22 @@ coverage/
 *.key
 
 # Source material and raw acceptance logs are intentional project deliverables.
-!assets/library/
-!assets/library/**
+# common/assets/library is curated source material, not a Cocos cache directory.
+!/common/assets/library/
+!/common/assets/library/**
 !evidence/**/*.log
+
+# Cocos Creator runtime profile caches (regenerable, never commit)
+**/creator-user-data/
+
+# Build outputs are regenerable; only the index README stays tracked.
+build-artifacts/*
+!build-artifacts/README.md
 
 # Local Codex/editor state and Cocos Creator workspace metadata
 /.agents/
 /.codex/
-/奶茶挤挤/.creator/
+/common/game/.creator/
 
 # Local HTML share package cache
 /.trae-html-share-packages/

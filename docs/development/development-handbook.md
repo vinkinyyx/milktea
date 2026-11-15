@@ -7,7 +7,7 @@
 
 # 公共模块合同与开发约定
 
-适用全部阶段。玩法真相来自配置和core；UI、音频、平台回调不得直接改分数或对象集合。字段定义以 [types.ts](../../contracts/types.ts) 为准。
+适用全部阶段。玩法真相来自配置和core；UI、音频、平台回调不得直接改分数或对象集合。字段定义以 [types.ts](../../common/contracts/types.ts) 为准。
 
 ## 1. 模块职责与输出
 
@@ -522,7 +522,7 @@ server/collection/AchievementService.ts consumeVerifiedSettlement；InventorySer
 # P4-C · 可选激励广告
 
 ## 当前决策
-用户接受未来考虑广告，但具体奖励、数额和每天上限未定。config/rewarded-ad-policy.json因此enabled=false，rewardKind=unconfigured，amount/dailyLimit=0。本阶段可以完成能力适配与关闭状态；启用验收需要先确定业务规则，不能由开发者擅自用“再送晃杯”补空白。
+用户接受未来考虑广告，但具体奖励、数额和每天上限未定。platforms/taptap/config/rewarded-ad-policy.json因此enabled=false，rewardKind=unconfigured，amount/dailyLimit=0。本阶段可以完成能力适配与关闭状态；启用验收需要先确定业务规则，不能由开发者擅自用“再送晃杯”补空白。
 
 ## 模块与接口
 platform/DouyinRewardedAdAdapter.ts实现load/show/dispose；AdPresenter管理用户主动点击与状态；server/ads/AdIntentService prepare/claim。契约/v1/rewarded-ads/prepare和claim；未配置策略返回FEATURE_DISABLED。
