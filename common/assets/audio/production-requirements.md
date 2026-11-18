@@ -1,6 +1,6 @@
 # 《奶茶挤挤》音频制作与交付规格
 
-版本2026-11-01。当前经典轻量版音频唯一制作清单：**1首BGM+8个SFX，每个一版，共9个运行文件**。本文给音频制作人/制作工具使用；引擎接线见[运行分册](../../docs/development/p1c-implementation/02-audio-settings-tutorial.md)，原创曲谱见[音乐设计](../../docs/21-music-design.md)。不扩成旧23变体。
+版本2026-11-01。当前经典轻量版音频唯一制作清单：**1首BGM+8个SFX，每个一版，共9个运行文件**。本文给音频制作人/制作工具使用；引擎接线见[运行分册](../../../docs/development/p1c-implementation/02-audio-settings-tutorial.md)，原创曲谱见[音乐设计](../../../docs/art/audio.md#经典杯音乐设计)。不扩成旧23变体。
 
 ## 1. 当前有什么、缺什么
 

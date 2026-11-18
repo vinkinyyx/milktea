@@ -1,10 +1,26 @@
-# 历史归档与清理
+# 文档与构建归档
+
+## 2026-11-18 文档合并
+
+59 份整理前的 Markdown、HTML 和 CSV 已按原相对路径迁至 [项目历史档案](../archive/docs/20261118/README.md)，迁移后逐项核对 SHA256。生成的图像台账和 SVG 保留在原位置。活跃文档从 [分类索引](README.md) 进入。旧作者用语、旧状态、命令和链接在原文中保留供追溯。
+
+## 2026-11-18 候选与缓存清理
+
+清理从项目内移出 21,953 个文件，共 472.18 MiB。归档位于 D:/Workspace/TapTap/_cleanup-backups/奶茶挤挤-20261118-artifact-cleanup，保留原相对路径。归档根目录中的两份旧 ZIP 和 444838 自测图已核对 SHA256，暂存源码、重复解包目录、旧 Web 输出和工具缓存放在其 _regenerable 子目录。
+
+项目内保留最新 TapTap 和抖音 ZIP、最新 Web 调试预览、原始素材、开发依赖、软著资料和验收证据。两个 ZIP 已复核 SHA256 及完整性，Web 入口文件与配置存在。
+
+[旧包与自测图归档清单](../evidence/maintenance/20261118-artifact-cleanup/archive-plan.json) · [缓存移出清单](../evidence/maintenance/20261118-artifact-cleanup/moved-caches.jsonl) · [清理后核验](../evidence/maintenance/20261118-artifact-cleanup/validation.json)
+
+## 既往归档
+
+以下项目外位置来自当时执行记录。本轮盘点时，旧的 _cleanup-backups 路径已不在工作区，记录与校验清单仍可用于追溯。2026-11-18 文档原件现存于本项目的 archive/docs/20261118。
 
 2026-11-07 终版清理归档：
 
 `D:\Workspace\TapTap\_cleanup-backups\奶茶挤挤-20261107-final-cleanup`
 
-目录内保留原相对路径：旧Web调试验收证据（CupAuto/guard04）、旧Tap候选证据（guard02/1.7.3）、已废弃的一键颠杯与强颠杯设计（docs52、docs53）、过期临时进度草稿 progress.md。本轮只移出项目、不删除归档。
+记录中的归档按原相对路径存放：旧Web调试验收证据（CupAuto/guard04）、旧Tap候选证据（guard02/1.7.3）、已废弃的一键颠杯与强颠杯设计（docs52、docs53）、过期临时进度草稿 progress.md。本轮只移出项目、不删除归档。
 
 - 执行记录：[execution.jsonl](../evidence/maintenance/20261107-final-cleanup/execution.jsonl)
 
@@ -16,7 +32,7 @@
 
 `D:\Workspace\TapTap\_cleanup-backups\奶茶挤挤-20261107-guard-closeout-cleanup`
 
-目录内保留原相对路径：旧验收证据（CupAuto bump01/02、guard01–03）、旧 Tap 候选证据（bump01、guard01、host3–6）、Acceptance 全部门禁日志、asset-intake/supplement-2026-10-27、progress-2026-10-27-art-binding、tooling，以及过期评审文档 docs44–50（含 50-host-boot-injection-fix）。本轮只移出项目、不删除归档。
+记录中的归档按原相对路径存放：旧验收证据（CupAuto bump01/02、guard01–03）、旧 Tap 候选证据（bump01、guard01、host3–6）、Acceptance 全部门禁日志、asset-intake/supplement-2026-10-27、progress-2026-10-27-art-binding、tooling，以及过期评审文档 docs44–50（含 50-host-boot-injection-fix）。本轮只移出项目、不删除归档。
 
 - 执行记录：[execution.jsonl](../evidence/maintenance/20261107-guard-closeout-cleanup/execution.jsonl)
 
@@ -28,7 +44,7 @@
 
 `D:\Workspace\TapTap\_cleanup-backups\奶茶挤挤-20261107-project-cleanup`
 
-目录内保留原相对路径：P1-A/CupAuto 旧验收证据、旧 Tap ZIP 证据（1.3.0/1.4.0/1.5.0 之前候选）、旧验收目录、已过期的进度/评审文档、旧设计汇总（complete-design）、旧设计 ZIP、旧 `client/` 工程副本。本轮只移出项目、不删除归档；需要历史材料时按原相对路径取回并核对内容。
+记录中的归档按原相对路径存放：P1-A/CupAuto 旧验收证据、旧 Tap ZIP 证据（1.3.0/1.4.0/1.5.0 之前候选）、旧验收目录、已过期的进度/评审文档、旧设计汇总（complete-design）、旧设计 ZIP、旧 `client/` 工程副本。本轮只移出项目、不删除归档；需要历史材料时按原相对路径取回并核对内容。
 
 - 执行记录（逐项动作与字节数）：[execution.jsonl](../evidence/maintenance/20261107-project-cleanup/execution.jsonl)
 
@@ -40,7 +56,7 @@
 
 `D:\Workspace\TapTap\_cleanup-backups\奶茶挤挤-20261105-project-cleanup`
 
-目录内保留原相对路径：旧文档、旧验收原始证据、旧Tap ZIP和旧交付文件可找回；修改前的现行入口文档位于_active-docs-before-cleanup。此归档位于项目之外，不随当前项目发布。
+记录中的归档按原相对路径存放：旧文档、旧验收原始证据、旧Tap ZIP和旧交付文件可找回；修改前的现行入口文档位于_active-docs-before-cleanup。此归档位于项目之外，不随当前项目发布。
 
 - [清理计划](../evidence/maintenance/20261105-project-cleanup/plan.json)
 - [执行记录](../evidence/maintenance/20261105-project-cleanup/execution.jsonl)
@@ -53,4 +69,4 @@
 
 更早的2026-11-03归档仍位于 `D:\Workspace\TapTap\_cleanup-backups\奶茶挤挤-20261103-review-cleanup`。本轮不删除该归档或父目录其它项目。
 
-当前工作只使用[最新事实](22-current-progress-and-resume.md)、[最新验收](44-tap-host-start-review.md)及[唯一候选](../output/taptap-upload/CURRENT-CANDIDATE.md)。
+当前工作从[最新事实](project/current.md)、[最近一次验证](project/engineering-log.md)及[唯一候选](../output/taptap-upload/CURRENT-CANDIDATE.md)。

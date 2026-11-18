@@ -10,19 +10,24 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');              // common/
 const projectRoot = path.resolve(root, '..');            // 仓库根：生成物与证据
 const project = path.join(root, 'game');
-const outDir = path.join(projectRoot, 'build-artifacts', 'rewarded-tests', 'js');
+const scratch = path.join(projectRoot, 'build-artifacts', 'rewarded-tests');
+fs.mkdirSync(scratch, { recursive: true });
+const runDir = fs.mkdtempSync(path.join(scratch, 'run-'));
+const outDir = path.join(runDir, 'js');
 const configPath = path.join(root, 'config', 'design-baseline.json');
-const testTsconfig = path.join(projectRoot, 'build-artifacts', 'rewarded-tests', 'tsconfig.json');
-const scripts = path.join(project, 'assets', 'scripts');
+const testTsconfig = path.join(runDir, 'tsconfig.json');
+const scripts = path.join(runDir, 'scripts');
+const stage = spawnSync('python', ['-X', 'utf8', path.join(__dirname, 'stage_platform_runtime.py'),
+  '--regression-scripts', scripts], { stdio: 'inherit' });
+if (stage.error) throw stage.error;
+if (stage.status !== 0) process.exit(1);
 const files = [
   'contracts/types.ts', 'core/CloneState.ts', 'core/Sha256.ts', 'core/ConfigLoader.ts', 'core/RunRng.ts', 'core/SpawnRng.ts', 'core/EventIdentity.ts', 'core/RunEngine.ts',
   'persistence/SaveCodec.ts', 'persistence/SaveValidator.ts', 'persistence/SaveMigration.ts', 'persistence/RewardLedger.ts', 'persistence/ReviveLedger.ts', 'persistence/LocalSaveRepository.ts',
-  'application/RewardedShakeService.ts', 'application/RewardedAdCoordinator.ts', 'application/SpillReviveService.ts', 'platform/shared/PlatformHost.ts', 'platform/shared/ClassicLeaderboard.ts', 'platform/shared/RewardedAdProviderFactory.ts', 'platform/taptap/TapRewardedAdProvider.ts', 'platform/taptap/TapClassicLeaderboard.ts', 'platform/douyin/DouyinRewardedAdProvider.ts', 'platform/douyin/DouyinClassicLeaderboard.ts', 'debug/FakeRewardedAdProvider.ts', 'core/RewardedAdPolicyLoader.ts', 'core/SpillRevivePolicyLoader.ts', 'core/Clock.ts', 'core/ArtLoadBudget.ts',
+  'application/RewardedShakeService.ts', 'application/RewardedAdCoordinator.ts', 'application/SpillReviveService.ts', 'platform/shared/PlatformHost.ts', 'platform/shared/ClassicLeaderboard.ts', 'platform/shared/RewardedAdProviderFactory.ts', 'debug/FakeRewardedAdProvider.ts', 'core/RewardedAdPolicyLoader.ts', 'core/SpillRevivePolicyLoader.ts', 'core/Clock.ts', 'core/ArtLoadBudget.ts',
 ].map((file) => path.join(scripts, file));
 
-fs.rmSync(path.dirname(outDir), { recursive: true, force: true });
-fs.mkdirSync(path.dirname(outDir), { recursive: true });
-const stubPath = path.join(projectRoot, 'build-artifacts', 'rewarded-tests', 'cc-env.d.ts');
+const stubPath = path.join(runDir, 'cc-env.d.ts');
 fs.writeFileSync(stubPath, "declare module 'cc/env' { export const DEBUG: boolean; }\n");
 fs.writeFileSync(testTsconfig, JSON.stringify({
   extends: path.join(project, 'tsconfig.json'),
@@ -1260,7 +1265,7 @@ const profileFor = (run, extra = {}) => ({
   globalThis.tt={login(opts){rankCalls.push('login');opts.success&&opts.success();},
     setImRankData(opts){rankCalls.push(`set:${opts.value}:${opts.zoneId}`);opts.success&&opts.success();},
     getImRankList(opts){rankCalls.push(`list:${opts.relationType}:${opts.rankType}`);opts.success&&opts.success();}};
-  const douyinRank=createClassicLeaderboard('tap-id-should-not-win-on-douyin');
+  const douyinRank=createClassicLeaderboard();
   await douyinRank.submit(321);
   check('DY-03 Douyin leaderboard writes the local best then opens the native list',douyinRank.mode==='native'
     &&rankCalls.join('|')==='login|set:321:default|list:all:all',rankCalls.join('|'));

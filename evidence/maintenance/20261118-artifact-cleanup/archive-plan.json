@@ -1,0 +1,50 @@
+{
+  "project_root": "D:\\Workspace\\TapTap\\奶茶挤挤",
+  "backup_root": "D:\\Workspace\\TapTap\\_cleanup-backups\\奶茶挤挤-20261118-artifact-cleanup",
+  "action": "reversible_move_not_permanent_delete",
+  "entries": [
+    {
+      "source": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-taptap-minigame-build\\20261115-restructure-tap-02\\TapBuild\\game.zip",
+      "destination": "D:\\Workspace\\TapTap\\_cleanup-backups\\奶茶挤挤-20261118-artifact-cleanup\\build-artifacts\\cocos-taptap-minigame-build\\20261115-restructure-tap-02\\TapBuild\\game.zip",
+      "reason": "Superseded material with archival value",
+      "files": 1,
+      "bytes": 3050829
+    },
+    {
+      "source": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-douyin-minigame-build\\20261115-douyin-appid-01\\douyin-minigame.zip",
+      "destination": "D:\\Workspace\\TapTap\\_cleanup-backups\\奶茶挤挤-20261118-artifact-cleanup\\build-artifacts\\cocos-douyin-minigame-build\\20261115-douyin-appid-01\\douyin-minigame.zip",
+      "reason": "Superseded material with archival value",
+      "files": 1,
+      "bytes": 2975985
+    },
+    {
+      "source": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\taptap-selftest-444838.png",
+      "destination": "D:\\Workspace\\TapTap\\_cleanup-backups\\奶茶挤挤-20261118-artifact-cleanup\\build-artifacts\\taptap-selftest-444838.png",
+      "reason": "Superseded material with archival value",
+      "files": 1,
+      "bytes": 2766
+    }
+  ],
+  "files": [
+    {
+      "original": "build-artifacts/cocos-taptap-minigame-build/20261115-restructure-tap-02/TapBuild/game.zip",
+      "archived": "D:\\Workspace\\TapTap\\_cleanup-backups\\奶茶挤挤-20261118-artifact-cleanup\\build-artifacts\\cocos-taptap-minigame-build\\20261115-restructure-tap-02\\TapBuild\\game.zip",
+      "sha256": "165de3d74c76b2050b297c88b22e9c5eb6bd92c6df3f9f185d7bcbe9529e36a1",
+      "bytes": 3050829
+    },
+    {
+      "original": "build-artifacts/cocos-douyin-minigame-build/20261115-douyin-appid-01/douyin-minigame.zip",
+      "archived": "D:\\Workspace\\TapTap\\_cleanup-backups\\奶茶挤挤-20261118-artifact-cleanup\\build-artifacts\\cocos-douyin-minigame-build\\20261115-douyin-appid-01\\douyin-minigame.zip",
+      "sha256": "42b7af0b8b5efbf2392c6a5986fe7b95cc28d1d556b096b245c15f38003fec03",
+      "bytes": 2975985
+    },
+    {
+      "original": "build-artifacts/taptap-selftest-444838.png",
+      "archived": "D:\\Workspace\\TapTap\\_cleanup-backups\\奶茶挤挤-20261118-artifact-cleanup\\build-artifacts\\taptap-selftest-444838.png",
+      "sha256": "273a522c61734135f5259937c4fb48b3131229dd47dfe015274358a8247d7dbf",
+      "bytes": 2766
+    }
+  ],
+  "total_files": 3,
+  "total_bytes": 6029580.0
+}

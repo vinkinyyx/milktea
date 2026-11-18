@@ -1,0 +1,26 @@
+{
+  "buildId": "20261118-platform-isolation-tap-01",
+  "startedAt": "2026-11-18T22:30:50.776891+08:00",
+  "originalProject": "D:\\Workspace\\TapTap\\奶茶挤挤\\common\\game",
+  "stagedProject": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-p1b-build-source\\20261118-platform-isolation-tap-01",
+  "output": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-taptap-minigame-build\\20261118-platform-isolation-tap-01",
+  "appIdProvided": true,
+  "miniAppId": "tapmccrbqbepy6dfz3",
+  "gameId": 1021353,
+  "runtimeVerified": false,
+  "status": "FAIL",
+  "sourceManifestCount": 324,
+  "sourceManifestSha256": "20a85ab38bd5c0e5d287b0bfb1b9ead7ac284195ce1b09bb9e08c86ff28ab78c",
+  "tools": {
+    "python": "3.14.3",
+    "node": "v24.13.0",
+    "creator": "C:\\ProgramData\\cocos\\editors\\Creator\\3.8.8\\CocosCreator.exe",
+    "tapExtension": "1.2.2"
+  },
+  "release-assetsExitCode": 0,
+  "release-codeExitCode": 0,
+  "typecheckExitCode": 2,
+  "error": "typecheck failed with exit 2; see D:\\Workspace\\TapTap\\奶茶挤挤\\evidence\\TapTap\\20261118-platform-isolation-tap-01\\typecheck.log",
+  "originalSourceChanges": [],
+  "finishedAt": "2026-11-18T22:31:00.446204+08:00"
+}

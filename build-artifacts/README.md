@@ -10,16 +10,17 @@
 | `cocos-p1b-build-source/` | 隔离源码副本（构建时生成，可随时删除） |
 | `rewarded-tests/` | `verify_rewarded_shake.cjs` 的临时工作区（可随时删除） |
 
-## 当前保留
+## 2026-11-18 本轮构建
 
 | 平台 | buildId | 说明 |
 | --- | --- | --- |
-| TapTap | `20261115-restructure-tap-02` | 结构重构后重建的 Tap 候选，`LOCAL_CONVERSION_PASS_NOT_HOST_VALIDATED` |
-| 抖音 | `20261115-douyin-appid-01` | 已填 AppID `tte1ac97117fd35a1302`，可导入开发者工具，未宿主验证 |
-| Web | `20261115-restructure-web-01` | 重构后浏览器冒烟构建 |
-| Web | `20261108-classic-leaderboard-web-03` | 排行榜回执整改的 UI 验证构建 |
+| TapTap | 20261118-platform-isolation-tap-02 | `cocos-taptap-minigame-build/20261118-platform-isolation-tap-02/TapBuild/game.zip` |
+| 抖音 | 20261118-platform-isolation-douyin-01 | `cocos-douyin-minigame-build/20261118-platform-isolation-douyin-01/douyin-minigame.zip` |
+| Web | 20261118-platform-isolation-web-01 | 共享工程调试预览，已通过浏览器冒烟 |
 
-候选索引与 SHA 见 `../output/taptap-upload/CURRENT-CANDIDATE.md`；抖音状态见 `../platforms/douyin/docs/57-douyin-minigame-port.md`；构建命令见 `../common/tools/README.md`。
+TapTap 和抖音目录保留当前 ZIP。Web 目录保留最新可打开的预览。旧包、隔离工程、重复解包和临时文件的位置见 [2026-11-18 清理归档](../docs/archive-location.md#2026-11-18-候选与缓存清理)。
+
+候选索引与 SHA 见 [TapTap 当前候选](../output/taptap-upload/CURRENT-CANDIDATE.md)，抖音状态见 [抖音平台文档](../platforms/douyin/docs/README.md)，构建命令见 [工具入口](../common/tools/README.md)。
 
 ## 已清理（2026-11-15）
 

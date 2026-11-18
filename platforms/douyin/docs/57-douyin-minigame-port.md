@@ -1,5 +1,7 @@
 # 抖音小游戏移植：共用内核、双平台分层与本地候选
 
+当前适配源码位于 [runtime/](../runtime/)。下文保留 2026-11-15 实施记录，后续状态见 [平台文档入口](README.md)。
+
 ## 1. 目标与边界
 
 用户要求保留现整体玩法与功能，在 TapTap 小游戏之外增加抖音小游戏支持，并把工程整理为「共用底层 / 素材原稿 / TapTap 专属 / 抖音专属」四层。
@@ -43,7 +45,7 @@ build-artifacts/                   # 隔离 staging 与平台构建产物
 evidence/                          # 构建与验收证据
 ```
 
-共用 Cocos 工程只有一份，位于 `common/game/`；平台差异通过 `platforms/` 目录和构建入口区分，而非复制整份工程。2026-11-15 的结构调整见 [docs58](../../../docs/58-project-restructure.md)。
+共用 Cocos 工程只有一份，位于 `common/game/`；平台差异通过 `platforms/` 目录和构建入口区分，而非复制整份工程。2026-11-15 的结构调整见 [docs58](../../../docs/project/engineering-log.md#早期迁移与平台证据)。
 
 ## 4. 代码改动
 

@@ -142,7 +142,7 @@ export class RewardedShakeService {
       grantedThisRun: run?.shake.extraGranted ?? 0, runLimit: this.env.policy.maxExtraShakesPerRun,
       dailyRemaining: RewardLedger.dailyRemaining(ledger, this.env.policy, today),
       pendingAttempt: this.stalePending || !!(ledger.pendingAttempt && run && ledger.pendingAttempt.runId === run.runId),
-      simulated: this.env.provider.providerName !== 'tap' && this.env.provider.providerName !== 'douyin',
+      simulated: this.env.provider.simulated === true,
     };
   }
   canOffer(): boolean { const view = this.getView(); return view.phase === 'IDLE' && view.block === null; }

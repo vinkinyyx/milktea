@@ -4,7 +4,7 @@ from collections import Counter
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 PROJECT_ROOT=ROOT.parent
-PHASES=["p0-planning","p1a-foundation","p1b-gameplay","p1c-presentation","p1d-validation","p2-douyin","p3a-progression-cloud","p3b-reward-ranking","p3c-release","p4a-challenges","p4b-collection","p4c-rewarded-ads","p4d-multiplatform"]
+PHASES = ["P0", "P1-A", "P1-B", "P1-C", "P1-D", "P2", "P3-A", "P3-B", "P3-C", "P4-A", "P4-B", "P4-C", "P4-D"]
 
 def check_value(value,schema,schemas):
     if "$ref" in schema:return check_value(value,schemas[schema["$ref"].split("/")[-1]],schemas)
@@ -39,10 +39,12 @@ def check_value(value,schema,schemas):
     return True
 
 def extended_checks():
-    for stem in PHASES:
-        text=(PROJECT_ROOT/"docs/development"/(stem+".md")).read_text(encoding="utf-8")
-        assert len(text)>800,stem+" lacks substantive stage design"
-        assert "验收" in text
+    roadmap = (PROJECT_ROOT / "docs/project/roadmap.md").read_text(encoding="utf-8")
+    stage_rows = re.findall(r"^\| (P[0-4](?:-[A-D])?) \| ([^|]+)\| ([^|]+)\| ([^|]+)\|$", roadmap, re.M)
+    assert [phase for phase, *_ in stage_rows] == PHASES
+    assert all(len(field.strip()) > 4 for _, *fields in stage_rows for field in fields)
+    douyin = (PROJECT_ROOT / "platforms/douyin/docs/p2-douyin.md").read_text(encoding="utf-8")
+    assert len(douyin) > 800 and "验收" in douyin
     payload=json.loads((ROOT/"assets/image-elements.json").read_text(encoding="utf-8"))
     rows=payload["assets"]; ids={r["asset_id"] for r in rows}
     assert len(ids)==len(rows)==213
@@ -96,27 +98,7 @@ def extended_checks():
     assert [1+sum(y>x for y in scores) for x in scores]==fixture["rank"]["expected_ranks"]
     policy=json.loads((PROJECT_ROOT/"platforms/taptap/config/rewarded-ad-policy.json").read_text(encoding="utf-8"))
     assert not policy["enabled"] and policy["maxExtraShakesPerRun"] == policy["maxDailyRewardedShakes"] == 5
-    assert len(re.findall(r"AC-\d{3}",(PROJECT_ROOT/"docs/16-phase-verification.md").read_text(encoding="utf-8")))==45
+    assert len(re.findall(r"AC-\d{3}",(PROJECT_ROOT/"docs/qa/acceptance.md").read_text(encoding="utf-8")))==45
     return {"phase_designs":len(PHASES),"image_items":len(rows),"image_methods":dict(Counter(r["production_method"] for r in rows)),
         "api_operations":len(ops),"api_local_refs_checked":len(refs),"wire_fixture_checks":12,
         "phase_acceptance_cases":45,"schema_validation_scope":"Authored JSON-schema subset, internal refs and fixtures only; not a full OpenAPI certification"}
-
-def build_handbook():
-    from validate_design import render_markdown
-    docs=PROJECT_ROOT/"docs/development"
-    paths=[docs/"common-contracts.md"]+[docs/(x+".md") for x in PHASES]
-    text="# 奶茶挤挤 · 分阶段开发手册\n\n交接v0.2，游戏尚未实现。修改分册后重新生成。\n\n"
-    sections=[];nav=[]
-    for i,path in enumerate(paths):
-        raw=path.read_text(encoding="utf-8");title=raw.splitlines()[0].lstrip("# ")
-        # Combined Markdown lives beside originals so relative links remain valid.
-        text+="\n---\n\n"+raw
-        nav.append('<a href="#phase-'+str(i)+'">'+title+'</a>')
-        sections.append('<section id="phase-'+str(i)+'">'+render_markdown(raw,"phase-"+str(i))+'</section>')
-    (docs/"development-handbook.md").write_text(text,encoding="utf-8")
-    page='''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>奶茶挤挤 · 开发手册</title><style>
-    *{box-sizing:border-box}body{margin:0;background:#fffaf3;color:#3d2a23;font:16px/1.85 "Microsoft YaHei",sans-serif}nav{position:fixed;width:260px;inset:0 auto 0 0;background:#f0e2d0;padding:24px 16px;overflow:auto}nav a{display:block;padding:8px;font-size:13px}a{color:#78462d}main{margin-left:260px;max-width:1300px;padding:36px 4vw}h1{font-size:32px}h2{font-size:28px}h3{font-size:21px}.table-wrap,pre{overflow:auto}table{border-collapse:collapse;min-width:560px;font-size:14px}td,th{border:1px solid #d7bfa4;padding:10px;text-align:left;vertical-align:top}pre{background:#f3e7d8;padding:18px}code{font:13px/1.6 Consolas,monospace}p,td{overflow-wrap:anywhere}section{padding:25px 0;border-bottom:1px solid #dfc9ae;scroll-margin-top:12px}.bullet{padding-left:10px}
-    @media(max-width:900px){nav{position:static;width:100%;max-height:250px}main{margin:0;padding:24px 18px}h1{font-size:27px}}@media print{nav{display:none}main{margin:0}section{break-before:page}}
-    </style><nav aria-label="阶段目录"><strong>开发阶段</strong>NAV</nav><main><h1>奶茶挤挤 · 分阶段开发手册</h1><p>13个阶段与公共合同 · 交接v0.2 · 当前仅规格，没有游戏实现</p><p><a href="../12-delivery-phases.md">阶段交付验收</a> · <a href="../../common/assets/image-elements.html">逐项图像目录</a> · <a href="../16-phase-verification.md">45项阶段验收操作</a></p>SECTIONS</main></html>'''
-    (docs/"development-handbook.html").write_text(page.replace("NAV","".join(nav)).replace("SECTIONS","".join(sections)),encoding="utf-8")
-

@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "artMappings": 71,
+  "effectMappings": 7,
+  "packageAssetsPresent": 78,
+  "rgbaBefore": 60251896,
+  "rgbaAfter": 24119392,
+  "bytes": 3048289,
+  "sha256": "1e094a539d4f988fdbb1dda18a64749f7597c0b0ac3cd399a26aaf946358cf57",
+  "errors": []
+}

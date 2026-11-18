@@ -1,6 +1,6 @@
 """Build a local Douyin mini-game candidate from the shared Cocos project.
 
-The shared runtime (奶茶挤挤/) is platform-neutral. This script stages it, applies the Douyin
+The shared Cocos project (common/game/) is platform-neutral. This script stages it, applies the Douyin
 ad policies, runs the release gates, then asks the installed Creator 3.8.8 to build the built-in
 bytedance-mini-game target. It does not upload, open Douyin DevTools, or touch the developer console.
 """
@@ -8,9 +8,13 @@ from pathlib import Path
 import argparse, hashlib, json, os, re, shutil, subprocess, sys, datetime, zipfile
 
 ROOT = Path(__file__).resolve().parents[3]
-PLATFORM_CONFIG = Path(__file__).resolve().parents[1] / "config"
+PLATFORM_DIR = Path(__file__).resolve().parents[1]
+PLATFORM_CONFIG = PLATFORM_DIR / "config"
 CREATOR = Path(r"C:\ProgramData\cocos\editors\Creator\3.8.8\CocosCreator.exe")
 IGNORED = {"library", "temp", "build", "local", ".git", "evidence", "profiles", ".creator"}
+
+sys.path.insert(0, str(ROOT / "common/tools"))
+from stage_platform_runtime import stage_runtime
 
 
 def save(path, value):
@@ -71,6 +75,7 @@ def main():
         shutil.copytree(project, staged, ignore=shutil.ignore_patterns(*IGNORED))
         if manifest(staged) != before:
             raise ValueError("Source copy does not match original")
+        stage_runtime(PLATFORM_DIR, staged / "assets/scripts/platform")
         runtime = staged / "assets/scripts/core/AppRuntime.ts"
         text, count = re.subn(r"static readonly buildId = '[^']+';", f"static readonly buildId = '{args.build_id}';", runtime.read_text(encoding="utf-8"))
         if count != 1:

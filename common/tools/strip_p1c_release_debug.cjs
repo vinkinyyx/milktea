@@ -125,7 +125,7 @@ editAst('assets/scripts/core/RunEngine.ts', (node, ast) => {
 }, 2);
 
 // Reward-shake adapter selection keeps a Debug-only mock branch and import; Release/Tap builds must
-// contain only the real Tap adapter. The mock file itself is removed with assets/scripts/debug.
+// keep the staged platform adapter. The mock file itself is removed with assets/scripts/debug.
 editAst('assets/scripts/platform/shared/RewardedAdProviderFactory.ts', (node, ast) => {
   if (typescript.isImportDeclaration(node) && node.moduleSpecifier.getText(ast) === "'cc/env'") return {};
   if (typescript.isImportDeclaration(node) && node.getText(ast).includes('FakeRewardedAdProvider')) return {};

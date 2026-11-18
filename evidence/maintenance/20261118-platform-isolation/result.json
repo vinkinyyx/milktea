@@ -1,0 +1,83 @@
+{
+  "date": "2026-11-18",
+  "packages": {
+    "taptap": {
+      "buildId": "20261118-platform-isolation-tap-02",
+      "buildEvidence": "evidence/TapTap/20261118-platform-isolation-tap-02/result.json",
+      "hostVerified": false,
+      "path": "build-artifacts/cocos-taptap-minigame-build/20261118-platform-isolation-tap-02/TapBuild/game.zip",
+      "sha256": "1e094a539d4f988fdbb1dda18a64749f7597c0b0ac3cd399a26aaf946358cf57",
+      "stagedRuntimeDirectories": [
+        "shared",
+        "taptap"
+      ],
+      "requiredSignalsPresent": true,
+      "foreignAdapterSignalsAbsent": true,
+      "platformPolicyMirrorsMatch": true,
+      "zipIntegrity": "PASS"
+    },
+    "douyin": {
+      "buildId": "20261118-platform-isolation-douyin-01",
+      "buildEvidence": "evidence/Douyin/20261118-platform-isolation-douyin-01/result.json",
+      "hostVerified": false,
+      "path": "build-artifacts/cocos-douyin-minigame-build/20261118-platform-isolation-douyin-01/douyin-minigame.zip",
+      "sha256": "85336dd1d46593aea88c05ec9094aff3fccc43bb6af175f2e800c2245577504d",
+      "stagedRuntimeDirectories": [
+        "douyin",
+        "shared"
+      ],
+      "requiredSignalsPresent": true,
+      "foreignAdapterSignalsAbsent": true,
+      "platformPolicyMirrorsMatch": true,
+      "zipIntegrity": "PASS"
+    }
+  },
+  "wechat": {
+    "status": "INTERFACE_ONLY",
+    "package": null,
+    "isolatedAdapterTypecheck": "PASS",
+    "unavailableHostFallback": "PASS"
+  },
+  "sharedChecks": {
+    "typecheck": "PASS",
+    "runtimeArtImages": 71,
+    "rewardedAndSaveRegression": {
+      "passed": 211,
+      "failed": 0
+    },
+    "designMirror": "PASS",
+    "contractMirror": "PASS",
+    "handoff": "PASS",
+    "utf8PerMiniGameBuild": {
+      "samples": 110,
+      "comparisons": 660,
+      "hostModes": 6
+    }
+  },
+  "web": {
+    "status": "PASS",
+    "mode": "debug",
+    "buildId": "20261118-platform-isolation-web-01",
+    "buildEvidence": "evidence/CupAuto/20261118-platform-isolation-web-01/web/build-result.json",
+    "viewport": [
+      393,
+      852
+    ],
+    "browser": "Microsoft Edge",
+    "flow": [
+      "MENU",
+      "RANKING",
+      "MENU",
+      "PLAYING"
+    ],
+    "rankingUnavailableText": "全服排行榜尚未开放。",
+    "saveMode": "persistent",
+    "saveRevision": 4,
+    "sampledTick": 65,
+    "ingredients": 1,
+    "lastTickFault": null,
+    "consoleErrors": [
+      "favicon.ico HTTP 404"
+    ]
+  }
+}

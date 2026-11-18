@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "date": "2026-11-18",
+  "action": "reversible_move",
+  "movedFiles": 21953,
+  "movedBytes": 495115085,
+  "movedMiB": 472.18,
+  "archive": "D:\\Workspace\\TapTap\\_cleanup-backups\\奶茶挤挤-20261118-artifact-cleanup",
+  "cachedTreesVerified": 21,
+  "archivedHashesVerified": 3,
+  "retained": {
+    "taptap": {
+      "path": "build-artifacts/cocos-taptap-minigame-build/20261118-platform-isolation-tap-02/TapBuild/game.zip",
+      "sha256": "1e094a539d4f988fdbb1dda18a64749f7597c0b0ac3cd399a26aaf946358cf57",
+      "zipIntegrity": "PASS"
+    },
+    "douyin": {
+      "path": "build-artifacts/cocos-douyin-minigame-build/20261118-platform-isolation-douyin-01/douyin-minigame.zip",
+      "sha256": "85336dd1d46593aea88c05ec9094aff3fccc43bb6af175f2e800c2245577504d",
+      "zipIntegrity": "PASS"
+    },
+    "web": {
+      "path": "build-artifacts/cocos-p1b-build/20261118-platform-isolation-web-01",
+      "entryFilesVerified": true
+    }
+  }
+}

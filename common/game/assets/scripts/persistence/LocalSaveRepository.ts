@@ -1,6 +1,6 @@
 import { cloneState } from '../core/CloneState';
 import type { CommitReceipt, IBundleSaveRepository, LocalSaveBundle, LocalSaveEnvelope, Result, SaveReadResult, UUID } from '../contracts/types';
-import { PlatformHost, type SyncStorageApi } from '../platform/shared/PlatformHost';
+import { PlatformHost } from '../platform/shared/PlatformHost';
 import { SaveCodec } from './SaveCodec';
 import { SaveMigration } from './SaveMigration';
 import { SaveValidator } from './SaveValidator';
@@ -18,12 +18,11 @@ export class LocalSaveRepository implements IBundleSaveRepository {
   private static readonly minigameWriters=new Set<string>();
   private minigameStorage=false;
   constructor(private readonly debugNamespace?:string,storage?:StorageLike){
-    // TapTap and Douyin both expose synchronous host storage; neither owns competing browser tabs.
+    // Mini-game adapters provide synchronous storage for the single game context.
     const host=PlatformHost.minigameStorage();
     if(!storage&&host){
       this.minigameStorage=true;
-      const api:SyncStorageApi=host;
-      this.storage={getItem:key=>{const value=api.getStorageSync(key);return value==null||value===''?null:typeof value==='string'?value:JSON.stringify(value);},setItem:(key,value)=>api.setStorageSync(key,value),removeItem:key=>api.removeStorageSync(key)};
+      this.storage={getItem:key=>{const value=host.getStorageSync(key);return value==null||value===''?null:typeof value==='string'?value:JSON.stringify(value);},setItem:(key,value)=>host.setStorageSync(key,value),removeItem:key=>host.removeStorageSync(key)};
     }else{try{this.storage=storage??(typeof localStorage!=='undefined'?localStorage:null);}catch{this.storage=null;}}
   }
   injectFaultOnce(point:string):void{this.failOnce=point;}

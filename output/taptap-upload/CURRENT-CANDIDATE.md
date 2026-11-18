@@ -1,16 +1,24 @@
 # 当前交付候选
 
-## 2026-11-15 目录重构后重建候选（当前构建，未上传）
+## 2026-11-18 三端隔离后的本地候选
+
+| buildId | 产物 | 版本 | 字节 | SHA256 |
+| --- | --- | --- | --- | --- |
+| `20261118-platform-isolation-tap-02` | `build-artifacts/cocos-taptap-minigame-build/20261118-platform-isolation-tap-02/TapBuild/game.zip` | 1.8.0 | 3,048,289 | `1e094a539d4f988fdbb1dda18a64749f7597c0b0ac3cd399a26aaf946358cf57` |
+
+本地转换及包体核验通过，包内包含 TapTap 适配和迁移后的榜单 ID。构建身份与 SHA256 已从 ZIP 回读。宿主真机、真实广告、上传与平台审核待验证。 [构建日志](../../evidence/TapTap/20261118-platform-isolation-tap-02/result.json) · [隔离核验](../../evidence/maintenance/20261118-platform-isolation/result.json)
+
+## 2026-11-15 目录重构候选（历史）
 
 | buildId | 产物 | 版本 | 字节 | SHA256 |
 |---|---|---|---|---|
-| `20261115-restructure-tap-02` | [game.zip](../../build-artifacts/cocos-taptap-minigame-build/20261115-restructure-tap-02/TapBuild/game.zip) | 1.8.0 | 3,050,829 | `165de3d74c76b2050b297c88b22e9c5eb6bd92c6df3f9f185d7bcbe9529e36a1` |
+| `20261115-restructure-tap-02` | [旧 ZIP 已归档](../../docs/archive-location.md#2026-11-18-候选与缓存清理) | 1.8.0 | 3,050,829 | `165de3d74c76b2050b297c88b22e9c5eb6bd92c6df3f9f185d7bcbe9529e36a1` |
 
 - 用途：证明 `common/game` + `platforms/taptap` 新路径能完整走通构建链（隔离副本 → 发布资源 → 调试代码剥离 → typecheck → 宿主 UTF-8 门禁 → Creator Tap 转换 → ZIP 完整性）。源码未改动，`originalSourceChanges=[]`，源清单 330 项，SHA `bd1dfb0d…347e6f`。
 - 包身份：398 条目 / 77 PNG，解压 5,262,447 字节；`hostUtf8Gate=PASS`（110 样本 / 660 比较 / 6 种宿主模式）；`creatorExitCode=36`（3.8.8 BUILD_SUCCESS）。
 - 同一源码另行构建 Web release `20261115-restructure-web-01` 并做浏览器冒烟：首页与对局 HUD 正常，无应用级报错，见 [smoke 证据](../../evidence/Acceptance/20261115-restructure-web-smoke/result.json)。
 - `runtimeVerified=false`，`status=LOCAL_CONVERSION_PASS_NOT_HOST_VALIDATED`。**未上传、未真机、未提审、未发布**。
-- 结构说明见 [docs/58](../../docs/58-project-restructure.md)。
+- 结构说明见 [docs/58](../../docs/project/engineering-log.md#早期迁移与平台证据)。
 
 ## 2026-11-08 经典杯全服排行榜候选（已被取代，包体已于 2026-11-15 清理）
 

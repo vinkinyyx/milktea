@@ -1,22 +1,25 @@
 import { DEBUG } from 'cc/env';
 import type { IRewardedAdProvider, RewardedShakePolicy, SpillRevivePolicy } from '../../contracts/types';
 import { FakeRewardedAdProvider } from '../../debug/FakeRewardedAdProvider';
-import { DouyinRewardedAdProvider } from '../douyin/DouyinRewardedAdProvider';
-import { TapRewardedAdProvider } from '../taptap/TapRewardedAdProvider';
+import type { RewardedAdOptions } from './PlatformAdapter';
 import { PlatformHost } from './PlatformHost';
 
 export interface RewardedAdEnvironment { provider: IRewardedAdProvider; policy: RewardedShakePolicy }
 export interface ReviveAdEnvironment { provider: IRewardedAdProvider; policy: SpillRevivePolicy }
 
-/** Chooses the real host adapter. Release builds keep this branch; only the DEBUG mock block is stripped. */
-function realRewardedAdProvider(policy: { enabled: boolean; adUnitId: string | null }): IRewardedAdProvider {
-  return PlatformHost.isDouyin() ? new DouyinRewardedAdProvider(policy) : new TapRewardedAdProvider(policy);
+function realRewardedAdProvider(policy: RewardedAdOptions): IRewardedAdProvider {
+  return PlatformHost.adapter()?.rewardedAd?.(policy) ?? {
+    providerName: 'unavailable',
+    capability: () => !policy.enabled ? 'DISABLED' : policy.adUnitId ? 'UNSUPPORTED' : 'UNCONFIGURED',
+    prepare: async () => ({
+      ok: false,
+      error: { code: 'REWARD_AD_UNSUPPORTED', message: '当前平台不支持激励视频。', retryable: false },
+    }),
+    show: async attemptId => ({ kind: 'UNAVAILABLE', attemptId, errorCode: 'REWARD_AD_UNSUPPORTED' }),
+    dispose: () => {},
+  };
 }
 
-/**
- * Release builds always use the detected host adapter (TapTap or Douyin). The debug branch is removed by
- * strip_p1c_release_debug.cjs together with the whole debug directory.
- */
 export function createRewardedAdEnvironment(policy: RewardedShakePolicy): RewardedAdEnvironment {
   if (DEBUG) {
     const mode = FakeRewardedAdProvider.modeFromQuery();

@@ -1,0 +1,8 @@
+assets/scripts/platform/shared/RewardedAdProviderFactory.ts(11,3): error TS2322: Type 'IRewardedAdProvider | { providerName: "unavailable"; capability: () => "UNSUPPORTED" | "UNCONFIGURED" | "DISABLED"; prepare: () => Promise<{ ok: false; error: { code: string; message: string; }; }>; show: (attemptId: string) => Promise<...>; dispose: () => void; }' is not assignable to type 'IRewardedAdProvider'.
+  Type '{ providerName: "unavailable"; capability: () => "UNSUPPORTED" | "UNCONFIGURED" | "DISABLED"; prepare: () => Promise<{ ok: false; error: { code: string; message: string; }; }>; show: (attemptId: string) => Promise<...>; dispose: () => void; }' is not assignable to type 'IRewardedAdProvider'.
+    The types returned by 'prepare()' are incompatible between these types.
+      Type 'Promise<{ ok: false; error: { code: string; message: string; }; }>' is not assignable to type 'Promise<Result<void>>'.
+        Type '{ ok: false; error: { code: string; message: string; }; }' is not assignable to type 'Result<void>'.
+          Type '{ ok: false; error: { code: string; message: string; }; }' is not assignable to type '{ ok: false; error: DomainError; }'.
+            Types of property 'error' are incompatible.
+              Property 'retryable' is missing in type '{ code: string; message: string; }' but required in type 'DomainError'.

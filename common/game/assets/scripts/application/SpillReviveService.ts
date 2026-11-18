@@ -141,7 +141,7 @@ export class SpillReviveService {
       capability: this.env.provider.capability(), providerName: this.env.provider.providerName,
       usedThisRun: run?.revive.used ?? 0,
       pendingAttempt: this.stalePending || !!(ledger.pendingAttempt && run && ledger.pendingAttempt.runId === run.runId),
-      simulated: this.env.provider.providerName !== 'tap' && this.env.provider.providerName !== 'douyin', blockingRunId: this.stalePending ? run?.runId ?? null : null,
+      simulated: this.env.provider.simulated === true, blockingRunId: this.stalePending ? run?.runId ?? null : null,
     };
   }
   canOffer(): boolean { const view = this.getView(); return view.phase === 'IDLE' && view.block === null; }

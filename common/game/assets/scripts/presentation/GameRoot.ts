@@ -984,7 +984,7 @@ export class GameRoot extends Component {
     if(!this.resultSaved&&this.activeSaveRepository())this.button('retry-save','重试保存',160,370,430,96,()=>void this.retryResultSave());
     if(this.resultSaved)this.button('rank-results','全服排行',160,370,430,96,()=>this.openRanking('RESULTS'));}
   private rankService(): ClassicLeaderboardService | null {
-    return createClassicLeaderboard(AppRuntime.rules?.tap_leaderboard_id);
+    return createClassicLeaderboard();
   }
   private rankLocalBest(): number {
     const best = this.bundle.profile.classicRankBest;
@@ -1006,7 +1006,7 @@ export class GameRoot extends Component {
     if (page.loading) return;
     const service = this.rankService();
     if (!service) {
-      page.listStatus = classicLeaderboardUnavailableMessage(AppRuntime.rules?.tap_leaderboard_id);
+      page.listStatus = classicLeaderboardUnavailableMessage();
       this.render();
       return;
     }
@@ -1014,7 +1014,7 @@ export class GameRoot extends Component {
       page.loading = false;
       page.rows = [];
       page.selfStatus = '';
-      page.listStatus = '抖音排行榜由平台展示；点击“上榜并查看”写入本机纪录后打开。';
+      page.listStatus = `${service.platformName}排行榜由平台展示；点击“上榜并查看”写入本机纪录后打开。`;
       this.render();
       return;
     }
@@ -1045,7 +1045,7 @@ export class GameRoot extends Component {
     this.render();
     try {
       await service.submit(score);
-      page.submitStatus = service.mode === 'native' ? '已写入成绩并打开抖音排行榜。' : '成绩已提交。';
+      page.submitStatus = service.mode === 'native' ? `已写入成绩并打开${service.platformName}排行榜。` : '成绩已提交。';
     } catch (error) {
       page.submitStatus = error instanceof Error ? error.message : '暂时无法提交，请稍后重试。';
       return;
@@ -1063,15 +1063,15 @@ export class GameRoot extends Component {
     const native = service?.mode === 'native';
     this.themePanel('ui_panel_results',375,683,680,1160,true);
     this.text('rank-title','经典杯 · 全服排行',375,1170,42);
-    if (page.confirming) {
-      this.text('rank-confirm-score',`将本机纪录 ${best} 分${native ? '写入当前抖音账号' : '提交到当前 TapTap 账号'}`,375,905,29);
-      this.text('rank-confirm-privacy',native?'排行榜由抖音展示；上榜后其他玩家可以看到你的昵称、分数和名次。':'上榜后，其他玩家可以看到你的昵称、分数和名次。',375,815,24);
+    if (page.confirming && service) {
+      this.text('rank-confirm-score',`将本机纪录 ${best} 分${native ? '写入当前' : '提交到当前 '}${service.platformName}${native ? '' : ' '}账号`,375,905,29);
+      this.text('rank-confirm-privacy',native?`排行榜由${service.platformName}展示；上榜后其他玩家可以看到你的昵称、分数和名次。`:'上榜后，其他玩家可以看到你的昵称、分数和名次。',375,815,24);
       this.button('rank-confirm','确认上榜',100,590,250,96,()=>void this.submitRanking(page));
       this.button('rank-cancel','取消',400,590,250,96,()=>{page.confirming=false;this.render();});
       return;
     }
     this.text('rank-best',best ? `本机可上榜纪录  ${best} 分` : '本机暂无可上榜纪录',375,1105,27);
-    this.text('rank-rule',native?'标准局最高分 · 抖音总榜 · 仅显示昵称':'标准局最高分 · 永久榜 · 仅显示昵称',375,1057,23);
+    this.text('rank-rule',`标准局最高分 · ${service?.periodLabel ?? '永久榜'} · 仅显示昵称`,375,1057,23);
     if (page.listStatus) this.text('rank-list-status',page.listStatus,375,880,26);
     else page.rows.forEach((row, index) => {
       const y = 987 - index * 47;

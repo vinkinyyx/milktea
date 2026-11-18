@@ -234,7 +234,8 @@ export type RewardedAdOutcome =
   | { kind: 'COMPLETED'; attemptId: UUID }
   | { kind: 'CANCELLED' | 'UNAVAILABLE' | 'FAILED'; attemptId: UUID; errorCode: string };
 export interface IRewardedAdProvider {
-  readonly providerName: 'tap' | 'douyin' | 'debug-mock';
+  readonly providerName: 'tap' | 'douyin' | 'wechat' | 'debug-mock' | 'unavailable';
+  readonly simulated?: true;
   capability(): RewardedAdCapability;
   prepare(): Promise<Result<void>>;
   show(attemptId: UUID): Promise<RewardedAdOutcome>;

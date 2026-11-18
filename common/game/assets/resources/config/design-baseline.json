@@ -1,7 +1,6 @@
 {
   "schema_version": 1,
   "design_rules_version": "design-v0.8-cup-relief-01",
-  "tap_leaderboard_id": "asc4ebjuhpg4o14oyw",
   "status": "implemented_pending_device_acceptance",
   "baseline_date": "2026-10-26",
   "product": {

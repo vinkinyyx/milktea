@@ -8,5 +8,5 @@
   "minForegroundSecondsFirstSession": 60,
   "requireTutorialComplete": true,
   "requireFirstNaturalRunCompleted": true,
-  "note": "未配置真实 TapTap 广告位并完成真机联调前保持 enabled=false；开启条件与验收见 docs/40 和 docs/development/mobile-background-ads。"
+  "note": "共享预览默认关闭激励视频，各端构建使用自己的广告策略。"
 }

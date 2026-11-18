@@ -2,7 +2,6 @@ import type { Result, StageId, Level } from '../contracts/types';
 
 export interface RulesConfig {
   design_rules_version: string;
-  tap_leaderboard_id?: string | null;
   viewport: { width_du: number; height_du: number; world_origin: string; du_per_spec_physics_unit: number };
   physics: {
     fixed_hz: number; gravity: { x: number; y: number }; density_relative: number;

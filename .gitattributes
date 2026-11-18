@@ -5,3 +5,7 @@
 *.zip binary
 *.wav binary
 *.mp3 binary
+
+# Keep archival documents and raw build logs byte-identical.
+archive/docs/** -text -whitespace
+evidence/**/*.log -text -whitespace

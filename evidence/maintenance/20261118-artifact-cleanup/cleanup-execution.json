@@ -1,0 +1,10 @@
+{
+  "status": "pass",
+  "action": "reversible_move",
+  "archived_files": 3,
+  "archived_bytes": 6029580.0,
+  "entries": 3,
+  "archive_hashes_verified": 3,
+  "backup_root": "D:\\Workspace\\TapTap\\_cleanup-backups\\奶茶挤挤-20261118-artifact-cleanup",
+  "permanently_deleted_files": 0
+}

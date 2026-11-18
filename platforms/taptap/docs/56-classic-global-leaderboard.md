@@ -1,5 +1,7 @@
 # 经典杯全服排行榜
 
+当前榜单 ID 的唯一配置为 [config/runtime.json](../config/runtime.json) 的 leaderboardId，构建时写入目标暂存工程。下文所列共用规则 JSON 路径为迁移前的历史记录。
+
 ## 1. 目标与范围
 
 《奶茶挤挤》继续采用 Cocos Creator 3.8.8 与 TapTap 普通小游戏路线。经典杯可以离线游玩和结算，玩家主动查看榜单或确认上榜时才访问 TapTap 排行榜。榜单和账号身份由平台提供，客户端直接使用小游戏排行榜 API。普通小游戏正式上架前在 TapTap 办理小游戏前置备案。此功能仅调用平台内置能力，无需为榜单另购域名、接入云引擎或部署自建服务。 [TapTap 小游戏前置备案](https://developer.taptap.cn/minigameapidoc/quick-start/guide/pre-filing/) · [TapTap 排行榜接入指南](https://developer.taptap.cn/minigameapidoc/dev/tutorial/open-capabilities/leaderboard-tutorial/)
@@ -129,7 +131,7 @@ flowchart TD
 ## 8. 可直接复制的整改提示词
 
 ```text
-在 D:/Workspace/TapTap/奶茶挤挤 按 docs/56-classic-global-leaderboard.md 第 7 节整改「经典杯 · 全服排行榜」。先读 AGENTS.md 和 docs/22-current-progress-and-resume.md，核对工作区现状，保留其他已有改动。沿用 Cocos Creator 3.8.8 和 TapTap 内置公开榜。
+在 D:/Workspace/TapTap/奶茶挤挤 按 docs/56-classic-global-leaderboard.md 第 7 节整改「经典杯 · 全服排行榜」。先读 AGENTS.md 和 docs/project/current.md，核对工作区现状，保留其他已有改动。沿用 Cocos Creator 3.8.8 和 TapTap 内置公开榜。
 
 先复现错误榜单回执和无榜单 ID 回执被接受的问题。收紧 TapClassicLeaderboard.submit()。只有 results 中恰有一条 leaderboardId 精确匹配请求，且该条 scoreResult.rawScore 是大于或等于提交值的正安全整数时，才允许 GameRoot 显示「成绩已提交」并刷新前十和个人名次。移除单条回执、顶层分数、其他分数字段和数字字符串的兜底。未确认时保留本机分数，提示刷新核对或手动重试。保留取消、在途去重、8 秒超时、离开后的回调隔离、现有结算资格和离线存档行为。
 

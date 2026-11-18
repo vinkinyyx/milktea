@@ -4,6 +4,7 @@ import type { IRewardedAdProvider, Result, RewardedAdCapability, RewardedAdOutco
 export type FakeRewardedMode = 'ok' | 'cancel' | 'fail' | 'unavailable';
 export class FakeRewardedAdProvider implements IRewardedAdProvider {
   readonly providerName = 'debug-mock' as const;
+  readonly simulated = true as const;
   private shown = false;
   constructor(private readonly mode: FakeRewardedMode, private readonly policy: {policyVersion:string}) {}
 

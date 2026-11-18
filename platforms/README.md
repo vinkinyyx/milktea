@@ -1,35 +1,20 @@
-# 平台分层
+# 小游戏平台
 
-共用游戏源码、配置、素材与工具在 `../common/`。**不要为单个平台复制整份工程**；平台差异只放在本目录和 `../common/game/assets/scripts/platform/`。
+共享工程位于 [common/game](../common/game/README.md)。三个平台的接入代码、配置与文档各自在自己的目录维护。
 
-| 目录 | 内容 |
-| --- | --- |
-| `taptap/config/` | TapTap MiniApp ID、激励视频与复活策略 |
-| `taptap/tools/` | TapTap 小游戏构建、转换与 ZIP 产出 |
-| `taptap/docs/` | TapTap 专属文档（当前形态、开发闭环、全服排行榜） |
-| `douyin/config/` | 抖音 AppID、激励视频与复活策略、榜单分区 |
-| `douyin/tools/` | 抖音 `bytedance-mini-game` 构建与 ZIP 产出 |
-| `douyin/docs/` | 抖音专属文档（移植设计、官方依据、门禁与阻断） |
+| 平台 | 运行时源码 | 本地构建 | 文档 |
+| --- | --- | --- | --- |
+| TapTap | [runtime/](taptap/runtime/) | Creator 先构建中间包，再用随暂存工程装入的 Tap 扩展转换为 game.zip | [TapTap](taptap/docs/README.md) |
+| 抖音 | [runtime/](douyin/runtime/) | Creator bytedance-mini-game 目标，输出 douyin-minigame.zip | [抖音](douyin/docs/README.md) |
+| 微信 | [runtime/index.ts](wechat/runtime/index.ts) | 预留独立 wechatgame 构建路线 | [微信接入](wechat/docs/README.md) |
 
-## 运行时分层
+共用 [PlatformAdapter](../common/game/assets/scripts/platform/shared/PlatformAdapter.ts) 定义宿主识别、同步存储、激励视频和排行榜接口。各端在 runtime/index.ts 导出 createPlatform。构建脚本先复制共用工程，再由 [stage_platform_runtime.py](../common/tools/stage_platform_runtime.py) 复制目标 runtime（含 .meta），在隔离副本生成静态导入。广告和复活策略也只覆盖目标副本。Creator 编辑器和 Web 使用空的平台入口以及原有的浏览器存档路径。
 
-```
-common/game/assets/scripts/platform/
-  shared/     宿主识别、广告工厂、排行榜契约（平台无关）
-  taptap/     TapTap 激励视频与榜单
-  douyin/     抖音激励视频与 native 榜单
-```
-
-## 命令
+在仓库根运行，每次使用一个新的 buildId。
 
 ```powershell
 python -X utf8 platforms/taptap/tools/build_taptap_minigame.py --build-id NEW_UNIQUE_TAP_ID --version 1.8.0
 python -X utf8 platforms/douyin/tools/build_douyin_minigame.py --build-id NEW_UNIQUE_DOUYIN_ID --version 1.8.0
 ```
 
-每次构建必须使用新 buildId。抖音 AppID 为空时构建会产出本地目录并标记 `requiresAppId=true`，该产物不能导入开发者工具或上传。
-
-## 文档
-
-- [TapTap 小游戏文档](taptap/docs/README.md)
-- [抖音小游戏文档](douyin/docs/README.md)
+[当前平台状态和证据](../docs/project/current.md)

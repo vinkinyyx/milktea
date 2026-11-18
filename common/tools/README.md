@@ -2,7 +2,7 @@
 
 公共工具在 `common/tools/`，平台构建脚本在 [`platforms/*/tools/`](../../platforms/README.md)。所有命令都在**项目根**执行。
 
-当前事实与待办见[当前进度](../../docs/22-current-progress-and-resume.md)，结构与清理见[重构记录](../../docs/58-project-restructure.md)。
+当前事实与待办见[当前进度](../../docs/project/current.md)，结构与验证见[三端隔离日志](../../docs/project/engineering-log.md)。
 
 ## 现有检查
 
@@ -15,7 +15,7 @@ node common/tools/verify_rewarded_shake.cjs
 node common/tools/verify_host_utf8.cjs
 ```
 
-`verify_rewarded_shake` 会重建 `build-artifacts/rewarded-tests`；该目录是缓存。现有 211 项覆盖原场景加抖音广告/榜单/存储 4 项；额外复活故障复现位于 `evidence/Acceptance/20261105-tap-host-review/probe-revive-boundaries.cjs`。
+`verify_rewarded_shake` 在 `build-artifacts/rewarded-tests` 下建独立的回归副本；该目录是缓存。现有 211 项覆盖原场景加抖音广告/榜单/存储 4 项；额外复活故障复现位于 `evidence/Acceptance/20261105-tap-host-review/probe-revive-boundaries.cjs`。
 
 ## 构建
 
@@ -27,7 +27,7 @@ python -X utf8 platforms/taptap/tools/build_taptap_minigame.py --build-id NEW_UN
 python -X utf8 platforms/douyin/tools/build_douyin_minigame.py --build-id NEW_UNIQUE_DOUYIN_ID --version 1.8.0
 ```
 
-版本示例不表示后台已接受。构建使用隔离副本，调用 `prepare_p1c_release_assets`；Tap 还使用 `strip_p1c_release_debug` 与工程内扩展，不修改原始工程和原稿。
+版本示例不表示后台已接受。构建使用隔离副本，调用 `prepare_p1c_release_assets`；发布构建经 `strip_p1c_release_debug` 剥离调试分支。Tap 扩展和各端运行适配分别从其平台目录复制到隔离副本。
 
 ## 派生资源核验
 
@@ -41,4 +41,4 @@ python -X utf8 common/tools/verify_optimized_assets.py --build-id <buildId> --ev
 
 ## 历史
 
-一次性清理脚本、计划、执行日志与复核位于[清理记录](../../evidence/maintenance/20261105-project-cleanup)。历史文档与包体位置见[归档入口](../../docs/archive-location.md)。`validate_design.py` 的文档链接与设计断言为早期阶段脚本，当前配置口径已变化，不作为现行门禁使用。
+一次性清理脚本、计划、执行日志与复核位于[清理记录](../../evidence/maintenance/20261105-project-cleanup)。历史文档与包体位置见[归档入口](../../docs/archive-location.md)。`validate_design.py` 检查现行文档链接、设计配置、契约和阶段用例。加 --build 可将网页版导出到 build-artifacts/document-export/。

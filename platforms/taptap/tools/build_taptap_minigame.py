@@ -3,11 +3,15 @@ from pathlib import Path
 import argparse, hashlib, json, os, re, shutil, subprocess, sys, datetime, zipfile
 
 ROOT = Path(__file__).resolve().parents[3]
-PLATFORM_CONFIG = Path(__file__).resolve().parents[1] / "config"
+PLATFORM_DIR = Path(__file__).resolve().parents[1]
+PLATFORM_CONFIG = PLATFORM_DIR / "config"
 COMMON = ROOT / "common"
 PROJECT = COMMON / "game"
 CREATOR = Path(r"C:\ProgramData\cocos\editors\Creator\3.8.8\CocosCreator.exe")
 IGNORED = {"library", "temp", "build", "local", ".git", "evidence", "profiles", ".creator"}
+
+sys.path.insert(0, str(ROOT / "common/tools"))
+from stage_platform_runtime import stage_runtime
 
 
 def save(path, value):
@@ -68,8 +72,8 @@ def main():
             raise FileExistsError(f"Preserve existing candidate and choose a new build-id: {path}")
     if not CREATOR.is_file():
         raise FileNotFoundError(CREATOR)
-    extension = project / "extensions/taptap-minigame-tools/package.json"
-    if json.loads(extension.read_text(encoding="utf-8"))["version"] != "1.2.2":
+    extension = PLATFORM_DIR / "extensions/taptap-minigame-tools"
+    if json.loads((extension / "package.json").read_text(encoding="utf-8"))["version"] != "1.2.2":
         raise ValueError("Expected the inspected Tap minigame extension 1.2.2")
     evidence.mkdir(parents=True)
     output.mkdir(parents=True)
@@ -96,6 +100,9 @@ def main():
         shutil.copytree(project, staged, ignore=shutil.ignore_patterns(*IGNORED))
         if manifest(staged) != before:
             raise ValueError("Source copy does not match original")
+        stage_runtime(PLATFORM_DIR, staged / "assets/scripts/platform")
+        shutil.copytree(extension, staged / "extensions/taptap-minigame-tools",
+                        ignore=shutil.ignore_patterns("logs"))
         runtime = staged / "assets/scripts/core/AppRuntime.ts"
         text, count = re.subn(r"static readonly buildId = '[^']+';", f"static readonly buildId = '{args.build_id}';", runtime.read_text(encoding="utf-8"))
         if count != 1:

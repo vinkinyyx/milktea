@@ -1,7 +1,7 @@
 # 奶茶挤挤项目约定
 
-- 当前事实入口为 README.md 和 docs/22-current-progress-and-resume.md。目录分工见 `common/`（公共开发）、`platforms/`（TapTap/抖音专属）、`docs/`（公共文档）与 `platforms/*/docs/`（平台文档），重构记录见 docs/58-project-restructure.md。当前试玩设计与执行提示词见 docs/54-cup-relief-and-score-design.md，推荐夹出一颗，并加入高等级小料生成统计和计分调整。历史记录不能覆盖最新验收。
-- 目标是Cocos Creator3.8.8同一套共用内核分别发布Tap小游戏（Tap扩展）与抖音小游戏（内置bytedance-mini-game目标），非H5托管或APK。不得擅自换引擎、恢复APK路线或扩大核心玩法。抖音路线已于2026-11-15由用户明确要求恢复；平台差异只放在 `platforms/{taptap,douyin}` 与 `common/game/assets/scripts/platform/{shared,taptap,douyin}`，不得复制整份游戏逻辑。
+- 从 [README.md](README.md)、[项目记忆](memory/PROJECT_MEMORY.md) 和 [当前进度](docs/project/current.md) 恢复工作。三端目录和构建见 [platforms/README.md](platforms/README.md)，实施与验证见 [迁移日志](docs/project/engineering-log.md)。共享玩法、文档、原稿分别在 common/game、docs、common/assets 与 common/assets2、common/audio。历史记录不能覆盖最新验收。
+- 使用 Cocos Creator 3.8.8。TapTap 经官方扩展转换，抖音用 bytedance-mini-game，微信预留 wechatgame 路线。平台专属代码、配置、工具和文档放 platforms/{taptap,douyin,wechat}。共享工程只依赖 platform/shared 的合同和入口；打包仅在隔离副本装入目标平台，禁止复制整份玩法源码或引入其他平台的适配。
 - 经典窄杯、定时自动落料、按住杯子真实左右移动、同级合成。复活需求是洒出时自愿完整观看激励视频，同局同分继续，每局最多一次成功复活；无授权不添加每日上限。
 - 参数唯一源是common/config/design-baseline.json，类型唯一源是common/contracts/types.ts，修改时校验工程镜像。
 - 物理与表现分离。杯子通过Kinematic刚体移动，动态小料不随节点直接平移。合成在安全物理边界原子提交，事件计分去重；动画不能驱动动态刚体。待验证初值不能宣称已通过平衡或性能验收。
@@ -11,5 +11,5 @@
 - 存档哈希的 UTF-8 编码须兼容缺失或异常的宿主 `TextEncoder`。Tap 构建只对实际 staging 源码运行 `verify:host-utf8` 对应门禁，失败即停止。上传后记录 ZIP SHA256、平台 `package_id`、专属自测入口和手机顶部 buildId。buildId 匹配后才记录实际开局与续局结果。
 - 只修改本项目，保护并发工作、原稿与用户数据。清理先核对绝对范围，历史证据/旧文档可恢复归档，缓存可删；清理入口见docs/archive-location.md。
 - 涉及Tap API、SDK、广告、存档、发布或资质时，先读取对应官方Skill及最新官方文档，区分Cocos小游戏/H5/APK/Maker。不得把H5 MCP工作流套给Cocos小游戏。
-- 构建与上架准备执行项目Skill taptap-release-readiness；每次用新buildId。客户端不含服务器密钥、签名密钥或令牌，报告不写原始敏感数据。
+- Tap 构建与上架准备执行 [taptap-release-readiness](platforms/taptap/skills/taptap-release-readiness/SKILL.md)；每次用新buildId。客户端不含服务器密钥、签名密钥或令牌，报告不写原始敏感数据。
 - 上传、提审、发布、删除线上数据、付费或修改线上应用前，须有用户对具体动作的明确授权；本地检查与构建不代表已上传或平台通过。

@@ -1,6 +1,6 @@
 # 经典局原创作曲草稿
 
-2026-10-28，cue=`bgm_classic`。设计见 [音乐设计](../../../docs/21-music-design.md)。
+2026-10-28，cue=`bgm_classic`。设计见 [音乐设计](../../../../docs/art/audio.md#经典杯音乐设计)。
 
 - `bgm_classic.mid`：Standard MIDI Format 1，4个编配声部+指挥轨，84 BPM，24小节；不是WAV/MP3成品，不含音源。
 - `bgm_classic.music.json`：原创音符、拍位、时值、力度与状态交接；可交给制作人继续编曲。
