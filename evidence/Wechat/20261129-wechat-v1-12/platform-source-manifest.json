@@ -1,0 +1,14 @@
+{
+  "runtime/index.ts": "0398fc2b290b272edebe1ad4d0db1f51e0b9771a990e5602df91971763b914ce",
+  "runtime/index.ts.meta": "7380f44190ad97baa5ae73e53df10d151f18a872b4ab69d29102ffc507716808",
+  "runtime/WechatFriendRankView.ts": "3c006b34a788d4dcb4b5971347862fb6f500d5a52be2b88addb65cb179eed746",
+  "runtime/WechatFriendRankView.ts.meta": "29f363798456247d13473f23522f02e12003ea43400454b8f69746c641fe8a45",
+  "runtime/WechatHost.ts": "c6eac89e50c03374331679142c7c7fc2709527efb8e34ffff1063cb8e7414e93",
+  "runtime/WechatHost.ts.meta": "02dd068df42c5735b8bf632af7f0b96b747b65d9291d8b51c2b21fada00c3e23",
+  "open-data/index.js": "7363a7b96f3e4568b9189b67a9fe10ca235ad1744056faa9913ac53d6f94c745",
+  "config/wechat-minigame.json": "e5a74b67a0589ed77453fbbfb141d29a2de8afaa2f3c363e07bca5cb5af1f416",
+  "materials/marketing-cover-source.png": "4ca7592c32d7036246a1637579d5e0ee117d971277fb147762861a330b5b6c56",
+  "materials/privacy-guide-draft.md": "61f914a262d35826cf6f0654e2f97d592ea738f39a2f7c392c426ed6356b921f",
+  "materials/README.md": "b2e0b5223ee80d283d7579efc7be90680cfbb002583b955b825b2117b302a232",
+  "materials/wechat-share-card.png": "61290e643430949a9521a0440aa9ef33ddc1a725fd718e287f0f84cdce25896b"
+}

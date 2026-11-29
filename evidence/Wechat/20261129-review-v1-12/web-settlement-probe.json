@@ -1,0 +1,9 @@
+{
+  "build": "20261129-wechat-qa-web-a",
+  "fixture": "spill-threshold",
+  "reason": "SPILLED",
+  "clearedRun": true,
+  "formalBest": false,
+  "returnedFromRanking": "RESULTS",
+  "errors": []
+}

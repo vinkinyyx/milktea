@@ -1,9 +1,0 @@
-{
-  "command": [
-    "node.exe",
-    "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-p1b-build-source\\20261108-classic-leaderboard-web-03\\node_modules\\typescript\\bin\\tsc",
-    "--project",
-    "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-p1b-build-source\\20261108-classic-leaderboard-web-03\\tsconfig.json"
-  ],
-  "cwd": "D:\\Workspace\\TapTap\\奶茶挤挤"
-}

@@ -22,6 +22,18 @@ TapTap 和抖音目录保留当前 ZIP。Web 目录保留最新可打开的预�
 
 候选索引与 SHA 见 [TapTap 当前候选](../output/taptap-upload/CURRENT-CANDIDATE.md)，抖音状态见 [抖音平台文档](../platforms/douyin/docs/README.md)，构建命令见 [工具入口](../common/tools/README.md)。
 
+## 2026-11-29 微信榜单视觉候选
+
+| 平台 | buildId | 说明 |
+| --- | --- | --- |
+| 微信 | 20261129-wechat-v1-16 | `cocos-wechat-minigame-build/20261129-wechat-v1-16/wechat-minigame.zip`，按参考图重做榜单；SHA-256 `b006c3648bf6150fc68a031087daf6ca24a2471b3c38d1eb78a43c27a1fc7097` |
+
+上一版 `20261129-wechat-v1-15` 保留作对照；v1-08、v1-12 为复核与整改基线。
+
+## 已清理（2026-11-29）
+
+微信中间候选 `20261129-wechat-v1-01` 至 `v1-07`、`v1-09`、`v1-10`、`v1-11`、`v1-13`、`v1-14` 的包体与证据、`20261129-wechat-qa-web-c`、`qa-wechat-review/`、`output/playwright/` 的 2026-11-08 排行验证已归档；`cocos-p1b-build-source/`、`rewarded-tests/` 与 `__pycache__` 已删除。保留 `20261129-wechat-v1-15`（最终候选）、`v1-12`（整改基线）、`v1-08`（复核样本）及 `20261129-wechat-qa-web-a|b`（拖动对照）。位置见 [2026-11-29 清理归档](../docs/archive-location.md#2026-11-29-微信候选与证据清理)。
+
 ## 已清理（2026-11-15）
 
 `20261107-cup-relief-tap-candidate-01`、`20261107-docs55-fix-tap-candidate-01`、`20261108-classic-leaderboard-tap-candidate-01`、`20261115-douyin-port-01`、`20261115-douyin-port-02`、`20261107-docs55-debug-01|02`、`20261108-classic-leaderboard-web-01|02`、全部隔离源码副本、Creator 用户数据目录。对应证据 JSON 仍在 `../evidence/`。

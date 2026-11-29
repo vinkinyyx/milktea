@@ -9,4 +9,8 @@ export class PlatformHost {
   static minigameStorage(): SyncStorageApi | null {
     return PlatformHost.adapter()?.storage?.() ?? null;
   }
+
+  static prepareAssetBundle(bundleName: string): Promise<void> {
+    return PlatformHost.adapter()?.prepareAssetBundle?.(bundleName) ?? Promise.resolve();
+  }
 }

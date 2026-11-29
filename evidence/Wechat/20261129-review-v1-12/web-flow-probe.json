@@ -1,0 +1,19 @@
+{
+  "build": "20261129-wechat-qa-web-a",
+  "settings": {
+    "musicGain": 0.45,
+    "reducedMotion": true,
+    "readback": true
+  },
+  "pickout": {
+    "used": 1
+  },
+  "pause": {
+    "tick": 131,
+    "stable": true
+  },
+  "naturalResult": {
+    "error": "TimeoutError: page.waitForFunction: Timeout 42000ms exceeded."
+  },
+  "errors": []
+}

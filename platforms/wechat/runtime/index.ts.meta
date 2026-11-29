@@ -1,9 +1,9 @@
 {
-  "uuid": "0b4a19f5-338f-4b5b-bce4-d4ae133cb13a",
-  "userData": {},
+  "ver": "4.0.24",
   "importer": "typescript",
   "imported": true,
-  "subMetas": {},
+  "uuid": "0b4a19f5-338f-4b5b-bce4-d4ae133cb13a",
   "files": [],
-  "ver": "4.0.24"
+  "subMetas": {},
+  "userData": {}
 }

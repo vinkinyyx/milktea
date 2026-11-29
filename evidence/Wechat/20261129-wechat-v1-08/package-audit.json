@@ -1,0 +1,17 @@
+{
+  "buildId": "20261129-wechat-v1-08",
+  "status": "PASS_MAIN_PACKAGE_AND_TOTAL",
+  "mainPackageBytes": 4136521,
+  "mainPackageLimitBytes": 4194304,
+  "subpackageName": "classic",
+  "subpackageBytes": 1006738,
+  "totalBytes": 5143259,
+  "totalLimitBytes": 20971520,
+  "zipBytes": 3219777,
+  "zipSha256": "745b644a473fee481201099124bf6170664bcba700b2b07e479ee7a1ae7a801b",
+  "wechatDevToolsAutomaticAudit": "NOT_AVAILABLE",
+  "notes": [
+    "Cocos Creator helper reports whole output directory against the main-package limit and warns based on total output. The build record separates the generated classic subpackage using game.json and checks the actual main package.",
+    "The optional classic audio subpackage is not required for startup/gameplay and may fail without blocking local save/resume."
+  ]
+}

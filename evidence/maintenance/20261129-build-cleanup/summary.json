@@ -1,0 +1,34 @@
+{
+  "round": "20261129-build-cleanup",
+  "executedAt": "2026-11-29",
+  "archiveRoot": "D:\\Workspace\\TapTap\\_cleanup-backups\\奶茶挤挤-20261129-build-cleanup",
+  "archivedBytes": 191468633,
+  "archivedFiles": 3312,
+  "archivedItems": 27,
+  "deletedBytes": 1428459392,
+  "deletedFiles": 43275,
+  "deletedItems": 6,
+  "projectBefore": { "bytes": 2791955296, "files": 63200 },
+  "projectAfter": { "bytes": 1172027271, "files": 16615 },
+  "kept": [
+    "build-artifacts/cocos-wechat-minigame-build/20261129-wechat-v1-15",
+    "build-artifacts/cocos-wechat-minigame-build/20261129-wechat-v1-12",
+    "build-artifacts/cocos-wechat-minigame-build/20261129-wechat-v1-08",
+    "build-artifacts/cocos-p1b-build/20261118-platform-isolation-web-01",
+    "build-artifacts/cocos-p1b-build/20261129-wechat-qa-web-a",
+    "build-artifacts/cocos-p1b-build/20261129-wechat-qa-web-b",
+    "build-artifacts/cocos-taptap-minigame-build/20261118-platform-isolation-tap-02",
+    "build-artifacts/cocos-douyin-minigame-build/20261118-platform-isolation-douyin-01",
+    "evidence/Wechat/20261129-wechat-v1-15",
+    "evidence/Wechat/20261129-wechat-v1-12",
+    "evidence/Wechat/20261129-wechat-v1-08",
+    "evidence/Wechat/20261129-review-v1-12",
+    "evidence/Wechat/20261129-wechat-qa-web-b"
+  ],
+  "notes": [
+    "v1-15 为最终微信候选，ZIP SHA-256 复核仍为 cb651001c3f1d878f3717af19772b7cfa199c31070519edab4c12f07dae63632。",
+    "v1-08 与 v1-12 保留，因为 platforms/wechat/docs/next-iteration-review-design.md 与 validation-record.md 明确引用。",
+    "qa-web-a 与 qa-web-b 保留，用于 WX-07 杯体拖动的改前/改后对照。",
+    "cocos-p1b-build-source、rewarded-tests、__pycache__、空目录由构建脚本重建，不进入归档。"
+  ]
+}

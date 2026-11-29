@@ -28,7 +28,22 @@ const files = [
 ].map((file) => path.join(scripts, file));
 
 const stubPath = path.join(runDir, 'cc-env.d.ts');
-fs.writeFileSync(stubPath, "declare module 'cc/env' { export const DEBUG: boolean; }\n");
+fs.writeFileSync(stubPath, `declare module 'cc/env' { export const DEBUG: boolean; }
+declare module 'cc' {
+  export class Color { constructor(...args: any[]); }
+  export class Graphics { fillColor: any; rect(...args: any[]): void; roundRect(...args: any[]): void; fill(): void; }
+  export class Label { static Overflow: any; isValid: boolean; string: string; fontSize: number; lineHeight: number; color: any; isBold: boolean; overflow: any; }
+  export class Node { static EventType: any; constructor(name?: string); isValid: boolean; active: boolean; children: Node[]; addChild(node: Node): void; setPosition(...args: any[]): void; addComponent<T>(type: new (...args: any[]) => T): T; on(event: any, callback: (...args: any[]) => void): void; destroy(): void; }
+  export class SubContextView {}
+  export class UITransform { setContentSize(...args: any[]): void; }
+}
+`);
+const ccShim = path.join(runDir, 'node_modules', 'cc');
+fs.mkdirSync(ccShim, { recursive: true });
+fs.writeFileSync(path.join(ccShim, 'index.js'), `class Node { static EventType = { TOUCH_END: 'touch-end' }; constructor(){ this.active = true; this.children = []; } addChild(node){ this.children.push(node); } destroy(){ this.children.length = 0; } }
+class Label { static Overflow = { SHRINK: 0 }; }
+module.exports = { Color: class Color {}, Graphics: class Graphics {}, Label, Node, SubContextView: class SubContextView {}, UITransform: class UITransform {} };
+`);
 fs.writeFileSync(testTsconfig, JSON.stringify({
   extends: path.join(project, 'tsconfig.json'),
   compilerOptions: { noEmit: false, module: 'commonjs', target: 'ES2019', outDir, rootDir: scripts, types: [] },

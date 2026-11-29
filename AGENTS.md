@@ -2,7 +2,7 @@
 
 - 从 [README.md](README.md)、[项目记忆](memory/PROJECT_MEMORY.md) 和 [当前进度](docs/project/current.md) 恢复工作。三端目录和构建见 [platforms/README.md](platforms/README.md)，实施与验证见 [迁移日志](docs/project/engineering-log.md)。共享玩法、文档、原稿分别在 common/game、docs、common/assets 与 common/assets2、common/audio。历史记录不能覆盖最新验收。
 - 使用 Cocos Creator 3.8.8。TapTap 经官方扩展转换，抖音用 bytedance-mini-game，微信预留 wechatgame 路线。平台专属代码、配置、工具和文档放 platforms/{taptap,douyin,wechat}。共享工程只依赖 platform/shared 的合同和入口；打包仅在隔离副本装入目标平台，禁止复制整份玩法源码或引入其他平台的适配。
-- 经典窄杯、定时自动落料、按住杯子真实左右移动、同级合成。复活需求是洒出时自愿完整观看激励视频，同局同分继续，每局最多一次成功复活；无授权不添加每日上限。
+- 经典窄杯、定时自动落料、按住杯子真实左右移动、同级合成。当前产品不接入广告、激励复活或广告奖励；既有存档中的历史奖励字段仅为格式兼容，不由当前游戏流程读取或发放。
 - 参数唯一源是common/config/design-baseline.json，类型唯一源是common/contracts/types.ts，修改时校验工程镜像。
 - 物理与表现分离。杯子通过Kinematic刚体移动，动态小料不随节点直接平移。合成在安全物理边界原子提交，事件计分去重；动画不能驱动动态刚体。待验证初值不能宣称已通过平衡或性能验收。
 - 按任务读取docs/10-research-skills-frameworks.md及相关技能快照；外部示例和默认数值不得覆盖项目规则。API按安装的Creator版本及实际Box2D后端核验。

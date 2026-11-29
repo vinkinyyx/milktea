@@ -1,0 +1,1127 @@
+{
+  "build": "20261129-wechat-qa-web-b",
+  "canvas": {
+    "x": 0,
+    "y": 0,
+    "width": 375,
+    "height": 667
+  },
+  "emptyIngredientCount": 6,
+  "fullIngredientCount": 6,
+  "empty": [
+    {
+      "label": "empty-850",
+      "startYDu": 850,
+      "beforeTargetDu": 0,
+      "beforeCupDu": 0,
+      "heldTargetDu": 110,
+      "heldCupDu": 109.2877745628357,
+      "endCupDu": 110,
+      "targetResponded": true,
+      "maxTrackingErrorDu": 7.197616100311279,
+      "saveRevisions": [
+        3,
+        4
+      ],
+      "worldIds": [
+        1
+      ],
+      "samples": [
+        {
+          "tick": 16,
+          "physicalDu": 4.074073955416679,
+          "targetDu": 11,
+          "ingredients": 0,
+          "saveRevision": 3,
+          "worldId": 1,
+          "ms": 4843.300000000745
+        },
+        {
+          "tick": 23,
+          "physicalDu": 17.367541790008545,
+          "targetDu": 22,
+          "ingredients": 0,
+          "saveRevision": 3,
+          "worldId": 1,
+          "ms": 4960.300000000745
+        },
+        {
+          "tick": 31,
+          "physicalDu": 26.0740727186203,
+          "targetDu": 33,
+          "ingredients": 0,
+          "saveRevision": 3,
+          "worldId": 1,
+          "ms": 5092.300000000745
+        },
+        {
+          "tick": 39,
+          "physicalDu": 39.46816921234131,
+          "targetDu": 44,
+          "ingredients": 0,
+          "saveRevision": 3,
+          "worldId": 1,
+          "ms": 5225.89999999851
+        },
+        {
+          "tick": 47,
+          "physicalDu": 48.07407259941101,
+          "targetDu": 55,
+          "ingredients": 0,
+          "saveRevision": 3,
+          "worldId": 1,
+          "ms": 5359.199999999255
+        },
+        {
+          "tick": 55,
+          "physicalDu": 59.074074029922485,
+          "targetDu": 66,
+          "ingredients": 0,
+          "saveRevision": 3,
+          "worldId": 1,
+          "ms": 5493
+        },
+        {
+          "tick": 63,
+          "physicalDu": 70.07407546043396,
+          "targetDu": 77,
+          "ingredients": 1,
+          "saveRevision": 4,
+          "worldId": 1,
+          "ms": 5625.89999999851
+        },
+        {
+          "tick": 71,
+          "physicalDu": 81.07407093048096,
+          "targetDu": 88,
+          "ingredients": 1,
+          "saveRevision": 4,
+          "worldId": 1,
+          "ms": 5759
+        },
+        {
+          "tick": 79,
+          "physicalDu": 92.07407236099243,
+          "targetDu": 99,
+          "ingredients": 1,
+          "saveRevision": 4,
+          "worldId": 1,
+          "ms": 5892
+        },
+        {
+          "tick": 86,
+          "physicalDu": 102.80238389968872,
+          "targetDu": 110,
+          "ingredients": 1,
+          "saveRevision": 4,
+          "worldId": 1,
+          "ms": 6008.699999999255
+        }
+      ]
+    },
+    {
+      "label": "empty-1000",
+      "startYDu": 1000,
+      "beforeTargetDu": 110,
+      "beforeCupDu": 110,
+      "heldTargetDu": 0,
+      "heldCupDu": 3.5590488463640213,
+      "endCupDu": -4.6566128730773926e-9,
+      "targetResponded": true,
+      "maxTrackingErrorDu": 8.876824140548706,
+      "saveRevisions": [
+        4,
+        5
+      ],
+      "worldIds": [
+        1
+      ],
+      "samples": [
+        {
+          "tick": 115,
+          "physicalDu": 105.9259295463562,
+          "targetDu": 99,
+          "ingredients": 1,
+          "saveRevision": 4,
+          "worldId": 1,
+          "ms": 6492.300000000745
+        },
+        {
+          "tick": 118,
+          "physicalDu": 96.65468335151672,
+          "targetDu": 88,
+          "ingredients": 1,
+          "saveRevision": 4,
+          "worldId": 1,
+          "ms": 6542.300000000745
+        },
+        {
+          "tick": 122,
+          "physicalDu": 85.28609275817871,
+          "targetDu": 77,
+          "ingredients": 2,
+          "saveRevision": 5,
+          "worldId": 1,
+          "ms": 6608.699999999255
+        },
+        {
+          "tick": 126,
+          "physicalDu": 71.66300415992737,
+          "targetDu": 66,
+          "ingredients": 2,
+          "saveRevision": 5,
+          "worldId": 1,
+          "ms": 6675.800000000745
+        },
+        {
+          "tick": 130,
+          "physicalDu": 62.815922498703,
+          "targetDu": 55,
+          "ingredients": 2,
+          "saveRevision": 5,
+          "worldId": 1,
+          "ms": 6742.39999999851
+        },
+        {
+          "tick": 133,
+          "physicalDu": 52.876824140548706,
+          "targetDu": 44,
+          "ingredients": 2,
+          "saveRevision": 5,
+          "worldId": 1,
+          "ms": 6794
+        },
+        {
+          "tick": 137,
+          "physicalDu": 41.321003437042236,
+          "targetDu": 33,
+          "ingredients": 2,
+          "saveRevision": 5,
+          "worldId": 1,
+          "ms": 6859.199999999255
+        },
+        {
+          "tick": 141,
+          "physicalDu": 30.233651399612427,
+          "targetDu": 22,
+          "ingredients": 2,
+          "saveRevision": 5,
+          "worldId": 1,
+          "ms": 6926
+        },
+        {
+          "tick": 145,
+          "physicalDu": 19.21992152929306,
+          "targetDu": 11,
+          "ingredients": 2,
+          "saveRevision": 5,
+          "worldId": 1,
+          "ms": 6992.300000000745
+        },
+        {
+          "tick": 149,
+          "physicalDu": 5.6526068598032,
+          "targetDu": 0,
+          "ingredients": 2,
+          "saveRevision": 5,
+          "worldId": 1,
+          "ms": 7059.89999999851
+        }
+      ]
+    },
+    {
+      "label": "empty-700",
+      "startYDu": 700,
+      "beforeTargetDu": 0,
+      "beforeCupDu": -4.6566128730773926e-9,
+      "heldTargetDu": 109.99999999534339,
+      "heldCupDu": 106.89289569854736,
+      "endCupDu": 110,
+      "targetResponded": true,
+      "maxTrackingErrorDu": 9.166044468991458,
+      "saveRevisions": [
+        5,
+        6,
+        7
+      ],
+      "worldIds": [
+        1
+      ],
+      "samples": [
+        {
+          "tick": 169,
+          "physicalDu": 4.074073955416679,
+          "targetDu": 10.999999995343387,
+          "ingredients": 2,
+          "saveRevision": 5,
+          "worldId": 1,
+          "ms": 7392.199999999255
+        },
+        {
+          "tick": 172,
+          "physicalDu": 13.345320522785187,
+          "targetDu": 21.999999995343387,
+          "ingredients": 2,
+          "saveRevision": 5,
+          "worldId": 1,
+          "ms": 7442.300000000745
+        },
+        {
+          "tick": 176,
+          "physicalDu": 27.279067039489746,
+          "targetDu": 32.99999999534339,
+          "ingredients": 2,
+          "saveRevision": 5,
+          "worldId": 1,
+          "ms": 7508.800000000745
+        },
+        {
+          "tick": 180,
+          "physicalDu": 36.17497682571411,
+          "targetDu": 43.99999999534339,
+          "ingredients": 3,
+          "saveRevision": 6,
+          "worldId": 1,
+          "ms": 7578.800000000745
+        },
+        {
+          "tick": 184,
+          "physicalDu": 46.844297647476196,
+          "targetDu": 54.99999999534339,
+          "ingredients": 3,
+          "saveRevision": 6,
+          "worldId": 1,
+          "ms": 7642.099999997765
+        },
+        {
+          "tick": 188,
+          "physicalDu": 57.79232978820801,
+          "targetDu": 65.99999999534339,
+          "ingredients": 3,
+          "saveRevision": 6,
+          "worldId": 1,
+          "ms": 7708.699999999255
+        },
+        {
+          "tick": 191,
+          "physicalDu": 68.02538633346558,
+          "targetDu": 76.99999999534339,
+          "ingredients": 2,
+          "saveRevision": 6,
+          "worldId": 1,
+          "ms": 7764
+        },
+        {
+          "tick": 194,
+          "physicalDu": 78.83395552635193,
+          "targetDu": 87.99999999534339,
+          "ingredients": 2,
+          "saveRevision": 6,
+          "worldId": 1,
+          "ms": 7809
+        },
+        {
+          "tick": 198,
+          "physicalDu": 93.19869875907898,
+          "targetDu": 98.99999999534339,
+          "ingredients": 2,
+          "saveRevision": 7,
+          "worldId": 1,
+          "ms": 7876.300000000745
+        },
+        {
+          "tick": 202,
+          "physicalDu": 102.16234922409058,
+          "targetDu": 109.99999999534339,
+          "ingredients": 2,
+          "saveRevision": 7,
+          "worldId": 1,
+          "ms": 7942.300000000745
+        }
+      ]
+    },
+    {
+      "label": "empty-420",
+      "startYDu": 420,
+      "beforeTargetDu": 109.99999999534339,
+      "beforeCupDu": 110,
+      "heldTargetDu": 0,
+      "heldCupDu": -6.208836111909477e-9,
+      "endCupDu": 0,
+      "targetResponded": true,
+      "maxTrackingErrorDu": 7.19762110710144,
+      "saveRevisions": [
+        7,
+        8
+      ],
+      "worldIds": [
+        1
+      ],
+      "samples": [
+        {
+          "tick": 226,
+          "physicalDu": 105.9259295463562,
+          "targetDu": 99,
+          "ingredients": 2,
+          "saveRevision": 7,
+          "worldId": 1,
+          "ms": 8342.199999999255
+        },
+        {
+          "tick": 234,
+          "physicalDu": 92.53183603286743,
+          "targetDu": 88,
+          "ingredients": 2,
+          "saveRevision": 7,
+          "worldId": 1,
+          "ms": 8475.89999999851
+        },
+        {
+          "tick": 241,
+          "physicalDu": 83.92592668533325,
+          "targetDu": 77,
+          "ingredients": 3,
+          "saveRevision": 8,
+          "worldId": 1,
+          "ms": 8592.099999997765
+        },
+        {
+          "tick": 248,
+          "physicalDu": 73.19762110710144,
+          "targetDu": 66,
+          "ingredients": 3,
+          "saveRevision": 8,
+          "worldId": 1,
+          "ms": 8708.800000000745
+        },
+        {
+          "tick": 256,
+          "physicalDu": 61.92592978477478,
+          "targetDu": 55,
+          "ingredients": 3,
+          "saveRevision": 8,
+          "worldId": 1,
+          "ms": 8841.89999999851
+        },
+        {
+          "tick": 264,
+          "physicalDu": 50.925928354263306,
+          "targetDu": 44,
+          "ingredients": 3,
+          "saveRevision": 8,
+          "worldId": 1,
+          "ms": 8975.39999999851
+        },
+        {
+          "tick": 272,
+          "physicalDu": 37.5318318605423,
+          "targetDu": 33,
+          "ingredients": 3,
+          "saveRevision": 8,
+          "worldId": 1,
+          "ms": 9109.300000000745
+        },
+        {
+          "tick": 280,
+          "physicalDu": 28.925925493240356,
+          "targetDu": 22,
+          "ingredients": 3,
+          "saveRevision": 8,
+          "worldId": 1,
+          "ms": 9242.39999999851
+        },
+        {
+          "tick": 288,
+          "physicalDu": 15.531831979751587,
+          "targetDu": 11,
+          "ingredients": 3,
+          "saveRevision": 8,
+          "worldId": 1,
+          "ms": 9375.39999999851
+        },
+        {
+          "tick": 297,
+          "physicalDu": 4.36076782643795,
+          "targetDu": 0,
+          "ingredients": 3,
+          "saveRevision": 8,
+          "worldId": 1,
+          "ms": 9526.199999999255
+        }
+      ]
+    },
+    {
+      "label": "empty-350",
+      "startYDu": 350,
+      "beforeTargetDu": 0,
+      "beforeCupDu": 0,
+      "heldTargetDu": 110,
+      "heldCupDu": 104.72806692123413,
+      "endCupDu": 110,
+      "targetResponded": true,
+      "maxTrackingErrorDu": 9.208207368850708,
+      "saveRevisions": [
+        9
+      ],
+      "worldIds": [
+        1
+      ],
+      "samples": [
+        {
+          "tick": 326,
+          "physicalDu": 4.074073955416679,
+          "targetDu": 11,
+          "ingredients": 4,
+          "saveRevision": 9,
+          "worldId": 1,
+          "ms": 10008.300000000745
+        },
+        {
+          "tick": 329,
+          "physicalDu": 13.345320522785187,
+          "targetDu": 22,
+          "ingredients": 4,
+          "saveRevision": 9,
+          "worldId": 1,
+          "ms": 10058.599999997765
+        },
+        {
+          "tick": 332,
+          "physicalDu": 26.478970050811768,
+          "targetDu": 33,
+          "ingredients": 4,
+          "saveRevision": 9,
+          "worldId": 1,
+          "ms": 10109.5
+        },
+        {
+          "tick": 335,
+          "physicalDu": 38.011541962623596,
+          "targetDu": 44,
+          "ingredients": 4,
+          "saveRevision": 9,
+          "worldId": 1,
+          "ms": 10159.89999999851
+        },
+        {
+          "tick": 338,
+          "physicalDu": 49.144476652145386,
+          "targetDu": 55,
+          "ingredients": 4,
+          "saveRevision": 9,
+          "worldId": 1,
+          "ms": 10209.5
+        },
+        {
+          "tick": 342,
+          "physicalDu": 58.1538200378418,
+          "targetDu": 66,
+          "ingredients": 4,
+          "saveRevision": 9,
+          "worldId": 1,
+          "ms": 10275.800000000745
+        },
+        {
+          "tick": 345,
+          "physicalDu": 68.11561584472656,
+          "targetDu": 77,
+          "ingredients": 4,
+          "saveRevision": 9,
+          "worldId": 1,
+          "ms": 10325.89999999851
+        },
+        {
+          "tick": 348,
+          "physicalDu": 78.85647416114807,
+          "targetDu": 88,
+          "ingredients": 4,
+          "saveRevision": 9,
+          "worldId": 1,
+          "ms": 10375.5
+        },
+        {
+          "tick": 351,
+          "physicalDu": 89.79179263114929,
+          "targetDu": 99,
+          "ingredients": 4,
+          "saveRevision": 9,
+          "worldId": 1,
+          "ms": 10425.699999999255
+        },
+        {
+          "tick": 355,
+          "physicalDu": 101.62692070007324,
+          "targetDu": 110,
+          "ingredients": 4,
+          "saveRevision": 9,
+          "worldId": 1,
+          "ms": 10493
+        }
+      ]
+    },
+    {
+      "label": "empty-300",
+      "startYDu": 300,
+      "beforeTargetDu": 110,
+      "beforeCupDu": 110,
+      "heldTargetDu": 110,
+      "heldCupDu": 110,
+      "endCupDu": 110,
+      "targetResponded": false,
+      "maxTrackingErrorDu": 0,
+      "saveRevisions": [
+        10
+      ],
+      "worldIds": [
+        1
+      ],
+      "samples": [
+        {
+          "tick": 375,
+          "physicalDu": 110,
+          "targetDu": 110,
+          "ingredients": 5,
+          "saveRevision": 10,
+          "worldId": 1,
+          "ms": 10825.39999999851
+        },
+        {
+          "tick": 379,
+          "physicalDu": 110,
+          "targetDu": 110,
+          "ingredients": 5,
+          "saveRevision": 10,
+          "worldId": 1,
+          "ms": 10892.39999999851
+        },
+        {
+          "tick": 383,
+          "physicalDu": 110,
+          "targetDu": 110,
+          "ingredients": 5,
+          "saveRevision": 10,
+          "worldId": 1,
+          "ms": 10959.099999997765
+        },
+        {
+          "tick": 385,
+          "physicalDu": 110,
+          "targetDu": 110,
+          "ingredients": 5,
+          "saveRevision": 10,
+          "worldId": 1,
+          "ms": 11008.599999997765
+        },
+        {
+          "tick": 390,
+          "physicalDu": 110,
+          "targetDu": 110,
+          "ingredients": 5,
+          "saveRevision": 10,
+          "worldId": 1,
+          "ms": 11076.300000000745
+        },
+        {
+          "tick": 394,
+          "physicalDu": 110,
+          "targetDu": 110,
+          "ingredients": 5,
+          "saveRevision": 10,
+          "worldId": 1,
+          "ms": 11142
+        },
+        {
+          "tick": 397,
+          "physicalDu": 110,
+          "targetDu": 110,
+          "ingredients": 5,
+          "saveRevision": 10,
+          "worldId": 1,
+          "ms": 11192.599999997765
+        },
+        {
+          "tick": 401,
+          "physicalDu": 110,
+          "targetDu": 110,
+          "ingredients": 5,
+          "saveRevision": 10,
+          "worldId": 1,
+          "ms": 11259
+        },
+        {
+          "tick": 404,
+          "physicalDu": 110,
+          "targetDu": 110,
+          "ingredients": 5,
+          "saveRevision": 10,
+          "worldId": 1,
+          "ms": 11309.5
+        },
+        {
+          "tick": 408,
+          "physicalDu": 110,
+          "targetDu": 110,
+          "ingredients": 5,
+          "saveRevision": 10,
+          "worldId": 1,
+          "ms": 11375.89999999851
+        }
+      ]
+    }
+  ],
+  "full": [
+    {
+      "label": "full-850",
+      "startYDu": 850,
+      "beforeTargetDu": 110,
+      "beforeCupDu": 110,
+      "heldTargetDu": 0,
+      "heldCupDu": 0.4315079189836979,
+      "endCupDu": 0,
+      "targetResponded": true,
+      "maxTrackingErrorDu": 6.925929546356201,
+      "saveRevisions": [
+        11,
+        12,
+        13
+      ],
+      "worldIds": [
+        1
+      ],
+      "samples": [
+        {
+          "tick": 436,
+          "physicalDu": 105.9259295463562,
+          "targetDu": 99,
+          "ingredients": 6,
+          "saveRevision": 11,
+          "worldId": 1,
+          "ms": 11842.699999999255
+        },
+        {
+          "tick": 444,
+          "physicalDu": 94.92592811584473,
+          "targetDu": 88,
+          "ingredients": 6,
+          "saveRevision": 11,
+          "worldId": 1,
+          "ms": 11975.599999997765
+        },
+        {
+          "tick": 452,
+          "physicalDu": 83.92592668533325,
+          "targetDu": 77,
+          "ingredients": 6,
+          "saveRevision": 11,
+          "worldId": 1,
+          "ms": 12109
+        },
+        {
+          "tick": 460,
+          "physicalDu": 72.92592525482178,
+          "targetDu": 66,
+          "ingredients": 6,
+          "saveRevision": 11,
+          "worldId": 1,
+          "ms": 12242.099999997765
+        },
+        {
+          "tick": 467,
+          "physicalDu": 59.63245630264282,
+          "targetDu": 55,
+          "ingredients": 6,
+          "saveRevision": 11,
+          "worldId": 1,
+          "ms": 12359.099999997765
+        },
+        {
+          "tick": 475,
+          "physicalDu": 50.925928354263306,
+          "targetDu": 44,
+          "ingredients": 6,
+          "saveRevision": 11,
+          "worldId": 1,
+          "ms": 12492.5
+        },
+        {
+          "tick": 482,
+          "physicalDu": 37.63245940208435,
+          "targetDu": 33,
+          "ingredients": 7,
+          "saveRevision": 12,
+          "worldId": 1,
+          "ms": 12609
+        },
+        {
+          "tick": 489,
+          "physicalDu": 26.5424907207489,
+          "targetDu": 22,
+          "ingredients": 6,
+          "saveRevision": 12,
+          "worldId": 1,
+          "ms": 12727.199999999255
+        },
+        {
+          "tick": 496,
+          "physicalDu": 17.925925552845,
+          "targetDu": 11,
+          "ingredients": 6,
+          "saveRevision": 13,
+          "worldId": 1,
+          "ms": 12862.699999999255
+        },
+        {
+          "tick": 505,
+          "physicalDu": 6.925925612449646,
+          "targetDu": 0,
+          "ingredients": 6,
+          "saveRevision": 13,
+          "worldId": 1,
+          "ms": 12991.599999997765
+        }
+      ]
+    },
+    {
+      "label": "full-420",
+      "startYDu": 420,
+      "beforeTargetDu": 0,
+      "beforeCupDu": 0,
+      "heldTargetDu": 110,
+      "heldCupDu": 104.19187545776367,
+      "endCupDu": 110,
+      "targetResponded": true,
+      "maxTrackingErrorDu": 12.595567464828491,
+      "saveRevisions": [
+        13,
+        14
+      ],
+      "worldIds": [
+        1
+      ],
+      "samples": [
+        {
+          "tick": 534,
+          "physicalDu": 6.639231741428375,
+          "targetDu": 11,
+          "ingredients": 6,
+          "saveRevision": 13,
+          "worldId": 1,
+          "ms": 13475.800000000745
+        },
+        {
+          "tick": 538,
+          "physicalDu": 16.95389598608017,
+          "targetDu": 22,
+          "ingredients": 6,
+          "saveRevision": 13,
+          "worldId": 1,
+          "ms": 13542.39999999851
+        },
+        {
+          "tick": 542,
+          "physicalDu": 25.28102993965149,
+          "targetDu": 33,
+          "ingredients": 7,
+          "saveRevision": 14,
+          "worldId": 1,
+          "ms": 13608.800000000745
+        },
+        {
+          "tick": 546,
+          "physicalDu": 35.86096465587616,
+          "targetDu": 44,
+          "ingredients": 7,
+          "saveRevision": 14,
+          "worldId": 1,
+          "ms": 13676
+        },
+        {
+          "tick": 549,
+          "physicalDu": 48.60767722129822,
+          "targetDu": 55,
+          "ingredients": 7,
+          "saveRevision": 14,
+          "worldId": 1,
+          "ms": 13726.699999999255
+        },
+        {
+          "tick": 552,
+          "physicalDu": 53.40443253517151,
+          "targetDu": 66,
+          "ingredients": 7,
+          "saveRevision": 14,
+          "worldId": 1,
+          "ms": 13793
+        },
+        {
+          "tick": 557,
+          "physicalDu": 71.39286994934082,
+          "targetDu": 77,
+          "ingredients": 7,
+          "saveRevision": 14,
+          "worldId": 1,
+          "ms": 13858.699999999255
+        },
+        {
+          "tick": 560,
+          "physicalDu": 82.23965764045715,
+          "targetDu": 88,
+          "ingredients": 7,
+          "saveRevision": 14,
+          "worldId": 1,
+          "ms": 13909.39999999851
+        },
+        {
+          "tick": 563,
+          "physicalDu": 93.20141673088074,
+          "targetDu": 99,
+          "ingredients": 7,
+          "saveRevision": 14,
+          "worldId": 1,
+          "ms": 13959.199999999255
+        },
+        {
+          "tick": 566,
+          "physicalDu": 104.19187545776367,
+          "targetDu": 110,
+          "ingredients": 7,
+          "saveRevision": 14,
+          "worldId": 1,
+          "ms": 14009.300000000745
+        }
+      ]
+    },
+    {
+      "label": "full-700",
+      "startYDu": 700,
+      "beforeTargetDu": 110,
+      "beforeCupDu": 110,
+      "heldTargetDu": 0,
+      "heldCupDu": 2.2409675642848015,
+      "endCupDu": -1.5522232388320845e-9,
+      "targetResponded": true,
+      "maxTrackingErrorDu": 9.193893909454346,
+      "saveRevisions": [
+        14,
+        15,
+        16
+      ],
+      "worldIds": [
+        1
+      ],
+      "samples": [
+        {
+          "tick": 585,
+          "physicalDu": 103.36077213287354,
+          "targetDu": 99,
+          "ingredients": 7,
+          "saveRevision": 14,
+          "worldId": 1,
+          "ms": 14325.89999999851
+        },
+        {
+          "tick": 588,
+          "physicalDu": 93.44924688339233,
+          "targetDu": 88,
+          "ingredients": 7,
+          "saveRevision": 14,
+          "worldId": 1,
+          "ms": 14375.599999997765
+        },
+        {
+          "tick": 590,
+          "physicalDu": 86.08618974685669,
+          "targetDu": 77,
+          "ingredients": 7,
+          "saveRevision": 14,
+          "worldId": 1,
+          "ms": 14425.099999997765
+        },
+        {
+          "tick": 593,
+          "physicalDu": 75.19389390945435,
+          "targetDu": 66,
+          "ingredients": 7,
+          "saveRevision": 14,
+          "worldId": 1,
+          "ms": 14475.599999997765
+        },
+        {
+          "tick": 597,
+          "physicalDu": 60.805678367614746,
+          "targetDu": 55,
+          "ingredients": 7,
+          "saveRevision": 14,
+          "worldId": 1,
+          "ms": 14526.099999997765
+        },
+        {
+          "tick": 600,
+          "physicalDu": 49.80989992618561,
+          "targetDu": 44,
+          "ingredients": 8,
+          "saveRevision": 15,
+          "worldId": 1,
+          "ms": 14579.300000000745
+        },
+        {
+          "tick": 604,
+          "physicalDu": 38.273850083351135,
+          "targetDu": 33,
+          "ingredients": 8,
+          "saveRevision": 15,
+          "worldId": 1,
+          "ms": 14643.599999997765
+        },
+        {
+          "tick": 608,
+          "physicalDu": 27.189603447914124,
+          "targetDu": 22,
+          "ingredients": 7,
+          "saveRevision": 15,
+          "worldId": 1,
+          "ms": 14712.599999997765
+        },
+        {
+          "tick": 612,
+          "physicalDu": 16.176363825798035,
+          "targetDu": 11,
+          "ingredients": 5,
+          "saveRevision": 15,
+          "worldId": 1,
+          "ms": 14776.099999997765
+        },
+        {
+          "tick": 615,
+          "physicalDu": 5.652821063995361,
+          "targetDu": 0,
+          "ingredients": 5,
+          "saveRevision": 16,
+          "worldId": 1,
+          "ms": 14828.39999999851
+        }
+      ]
+    },
+    {
+      "label": "full-1000",
+      "startYDu": 1000,
+      "beforeTargetDu": 0,
+      "beforeCupDu": -1.5522232388320845e-9,
+      "heldTargetDu": 109.99999999844778,
+      "heldCupDu": 106.46926164627075,
+      "endCupDu": 110,
+      "targetResponded": true,
+      "maxTrackingErrorDu": 8.906242845890404,
+      "saveRevisions": [
+        17,
+        18
+      ],
+      "worldIds": [
+        1
+      ],
+      "samples": [
+        {
+          "tick": 635,
+          "physicalDu": 4.074073955416679,
+          "targetDu": 10.999999998447777,
+          "ingredients": 4,
+          "saveRevision": 17,
+          "worldId": 1,
+          "ms": 15159
+        },
+        {
+          "tick": 638,
+          "physicalDu": 13.345320522785187,
+          "targetDu": 21.999999998447777,
+          "ingredients": 4,
+          "saveRevision": 17,
+          "worldId": 1,
+          "ms": 15209.099999997765
+        },
+        {
+          "tick": 642,
+          "physicalDu": 27.279067039489746,
+          "targetDu": 32.99999999844778,
+          "ingredients": 4,
+          "saveRevision": 17,
+          "worldId": 1,
+          "ms": 15275.5
+        },
+        {
+          "tick": 645,
+          "physicalDu": 38.21125030517578,
+          "targetDu": 43.99999999844778,
+          "ingredients": 4,
+          "saveRevision": 17,
+          "worldId": 1,
+          "ms": 15325.599999997765
+        },
+        {
+          "tick": 648,
+          "physicalDu": 46.62916660308838,
+          "targetDu": 54.99999999844778,
+          "ingredients": 4,
+          "saveRevision": 17,
+          "worldId": 1,
+          "ms": 15376
+        },
+        {
+          "tick": 652,
+          "physicalDu": 57.75851607322693,
+          "targetDu": 65.99999999844778,
+          "ingredients": 4,
+          "saveRevision": 17,
+          "worldId": 1,
+          "ms": 15442
+        },
+        {
+          "tick": 656,
+          "physicalDu": 68.77884864807129,
+          "targetDu": 76.99999999844778,
+          "ingredients": 4,
+          "saveRevision": 17,
+          "worldId": 1,
+          "ms": 15508.5
+        },
+        {
+          "tick": 659,
+          "physicalDu": 81.58718347549438,
+          "targetDu": 87.99999999844778,
+          "ingredients": 4,
+          "saveRevision": 17,
+          "worldId": 1,
+          "ms": 15558.699999999255
+        },
+        {
+          "tick": 663,
+          "physicalDu": 91.06624126434326,
+          "targetDu": 98.99999999844778,
+          "ingredients": 5,
+          "saveRevision": 18,
+          "worldId": 1,
+          "ms": 15626
+        },
+        {
+          "tick": 666,
+          "physicalDu": 101.09375715255737,
+          "targetDu": 109.99999999844778,
+          "ingredients": 5,
+          "saveRevision": 18,
+          "worldId": 1,
+          "ms": 15675.699999999255
+        }
+      ]
+    }
+  ],
+  "frames": {
+    "count": 724,
+    "p50": 17,
+    "p95": 18,
+    "zeroSteps": 146,
+    "multiSteps": 108,
+    "maxPhysicsMs": 3.300000000745058,
+    "maxSaveMs": 32
+  },
+  "notes": "Cup art uses engine.presentationCupOffsetXDu directly, so rendered X equals the physical cup offset; no interpolation is applied in this build. saveRevision and worldId are sampled every drag step to confirm the drag does not write or replace the active save.",
+  "errors": []
+}

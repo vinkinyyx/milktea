@@ -1,6 +1,6 @@
-import { _decorator, assetManager, AssetManager, AudioClip, Color, Component, Graphics, Input, input, JsonAsset, Label, Node, resources, Sprite, Tween, UITransform, UIOpacity, Vec2, Vec3, tween } from 'cc';
+import { _decorator, assetManager, AssetManager, AudioClip, Color, Component, Graphics, Input, input, Label, Node, resources, Sprite, Tween, UITransform, UIOpacity, Vec2, Vec3, tween } from 'cc';
 import { DEBUG } from 'cc/env';
-import type { CommandOutcome, DomainEvent, IBundleSaveRepository, IngredientState, Level, LocalSaveBundle, Result, RewardedShakePolicy, RunCommand, RunSnapshot, SpillRevivePolicy } from '../contracts/types';
+import type { CommandOutcome, DomainEvent, IngredientState, Level, LocalSaveBundle, Result, RunCommand, RunSnapshot } from '../contracts/types';
 import { FixedClock } from '../core/Clock';
 import type { ArtLoadBudget } from '../core/ArtLoadBudget';
 import { RunEngine, type RunEngineReviveOptions } from '../core/RunEngine';
@@ -11,35 +11,19 @@ import { ArtAssets } from './ArtAssets';
 import { ArtCatalog } from './ArtCatalog';
 import { GameAudio, GameAudioCue } from './GameAudio';
 import { LocalSaveRepository } from '../persistence/LocalSaveRepository';
-import { RewardLedger } from '../persistence/RewardLedger';
 import { SaveCodec } from '../persistence/SaveCodec';
 import { SaveValidator } from '../persistence/SaveValidator';
 import { sha256Utf8 } from '../core/Sha256';
 import { DiagnosticRing } from '../core/DiagnosticRing';
-import { RewardedShakeService, type RewardedShakeHost, type RewardedShakeView } from '../application/RewardedShakeService';
-import { SpillReviveService, type SpillReviveHost, type SpillReviveView } from '../application/SpillReviveService';
-import { RewardedAdCoordinator } from '../application/RewardedAdCoordinator';
-import { ReviveLedger } from '../persistence/ReviveLedger';
-import { RewardedAdPolicyLoader } from '../core/RewardedAdPolicyLoader';
-import { SpillRevivePolicyLoader } from '../core/SpillRevivePolicyLoader';
-import { createRewardedAdEnvironment, createReviveAdEnvironment } from '../platform/shared/RewardedAdProviderFactory';
 import { classicLeaderboardUnavailableMessage, createClassicLeaderboard, type ClassicLeaderboardService, type ClassicRankEntry } from '../platform/shared/ClassicLeaderboard';
+import { PlatformHost } from '../platform/shared/PlatformHost';
+import type { PlatformRankTheme, RankRect } from '../platform/shared/PlatformAdapter';
 import { gameUiPoint, presentationSize } from '../bootstrap/Viewport';
 import { BootDiagnostics } from '../bootstrap/BootDiagnostics';
 import { EffectsController } from '../effects/EffectsController';
 
 const { ccclass } = _decorator;
-type Screen='MENU'|'PLAYING'|'PAUSED'|'SETTINGS'|'CONFIRM_RESTART'|'CONFIRM_MENU'|'RESULTS'|'ERROR'|'REWARD'|'REVIVE'|'RANKING';
-const CLOSED_REWARDED_POLICY:Readonly<RewardedShakePolicy>=Object.freeze({
-  enabled:false,policyVersion:'policy-unavailable',adUnitId:null,placement:'extra-shake' as const,
-  maxExtraShakesPerRun:5,maxDailyRewardedShakes:5,minForegroundSecondsFirstSession:60,
-  requireTutorialComplete:true,requireFirstNaturalRunCompleted:true,
-});
-const CLOSED_SPILL_REVIVE_POLICY:Readonly<SpillRevivePolicy>=Object.freeze({
-  enabled:false,policyVersion:'policy-unavailable',adUnitId:null,placement:'spill-revive' as const,
-  maxRevivesPerRun:1,clearanceDu:40,autoDropDelayTicks:120,
-  minForegroundSecondsFirstSession:60,requireTutorialComplete:true,requireFirstNaturalRunCompleted:true,
-});
+type Screen='MENU'|'PLAYING'|'PAUSED'|'SETTINGS'|'CONFIRM_RESTART'|'CONFIRM_MENU'|'RESULTS'|'ERROR'|'RANKING';
 interface Rect { x:number;y:number;w:number;h:number }
 interface UiButton { id:string;label:string;rect:Rect;action:()=>void;enabled?:boolean }
 interface RankPage {
@@ -93,8 +77,6 @@ export class GameRoot extends Component {
   private classicBundle:AssetManager.Bundle|null=null; private classicBundleLoad:Promise<AssetManager.Bundle|null>|null=null;
   private readonly audioClips:Partial<Record<GameAudioCue|'bgm_classic',AudioClip>>={}; private readonly audioFailures=new Set<GameAudioCue|'bgm_classic'>();
   private repo=new LocalSaveRepository(); private bundle:LocalSaveBundle=LocalSaveRepository.emptyBundle(); private bundleRevision=0;
-  private rewarded:RewardedShakeService|null=null; private rewardedHost:RewardedShakeHost|null=null; private rewardedPolicyError=''; private foregroundSeconds=0;
-  private spillRevive:SpillReviveService|null=null; private spillReviveHost:SpillReviveHost|null=null; private spillRevivePolicyError=''; private adOverlayKind:'extra-shake'|'spill-revive'='extra-shake';
   private debugRepo:LocalSaveRepository|null=null; private debugLease:(()=>void)|null=null; private debugNamespace:string|null=null; private debugMode=false;
   private lease:(()=>void)|null=null; private persistent=false; private loading=false; private saveInFlight=false; private activeSaveTaskId=0; private saveTaskSequence=0; private saveIdleWaiters:Array<()=>void>=[]; private saveDirty=false; private settingsDirty=false; private saveAge=0; private baseTick=0;
   private leaseInitialized=false; private bundleInitialized=false; private artRetryTask:Promise<void>|null=null; private artLoadGeneration=0; private pendingStartRequested=false;
@@ -108,8 +90,13 @@ export class GameRoot extends Component {
   private pauseOwners=new Set<string>(); private lifecycleOff:(()=>void)|null=null; private notice=''; private mode:'drag_release'|'tap_confirm'='drag_release'; private reducedMotion=false;
   private settingsReturnScreen:'MENU'|'PAUSED'='MENU'; private tutorialStep=0; private tutorialReturnScreen:Screen='PLAYING';
   private resultSaved=false; private resultFinalized=false; private resultError=''; private runBestScoreAtStart=0; private uiRoot:Node|null=null;
+  private shareNotice='';
   private rankPage: RankPage | null = null;
   private rankSubmitting = false;
+  private platformPresentation = PlatformHost.adapter()?.presentation?.() ?? null;
+  private platformRankNode: Node | null = null;
+  private platformRankDispose: (() => void) | null = null;
+  private platformRankActive = false;
   private pickOutMode=false; private pickOutHighlightIds=new Set<number>(); private pickOutStartIng:number|null=null;
   // Independent startup state layer: lives under the Canvas node, never destroyed by render(), always on top.
   private overlayRoot:Node|null=null; private overlayButtons:UiButton[]=[]; private overlayVisible=false;
@@ -137,6 +124,7 @@ export class GameRoot extends Component {
     window.addEventListener('keydown',this.keydown);
     window.addEventListener('blur',this.onWindowBlur);
     this.uiRoot=new Node('P1BPlayerUI');this.node.addChild(this.uiRoot);this.uiRoot.setSiblingIndex(this.node.children.length-1);this.effects=new EffectsController(this.uiRoot);
+    this.platformPresentation=PlatformHost.adapter()?.presentation?.() ?? null;this.platformPresentation?.initialize();
     this.overlayRoot=new Node('P1BStartupOverlay');this.node.addChild(this.overlayRoot);this.overlayRoot.setSiblingIndex(this.node.children.length-1);
     BootDiagnostics.mark('gameRoot-onLoad');
     void this.initialize();
@@ -169,15 +157,13 @@ export class GameRoot extends Component {
         else{this.persistent=false;this.notice=`存档不可续用：${stored.error.message}。原始槽保留；为保护存档，当前禁止持久化覆盖。`;
           AppRuntime.startup.stage('SAVE_READ','error',{code:stored.error.code,bundleName:'memory-only'},owner,trace);}this.bundleInitialized=true;}
       this.mode=this.bundle.profile.settings.dropMode;this.reducedMotion=this.bundle.profile.settings.reducedMotion;
-      if(!this.rewarded)await this.initializeRewardedShake();if(!this.isOwner())return;
-      if(!this.spillRevive)await this.initializeSpillRevive();if(!this.isOwner())return;
       await this.art.initialize();if(!this.isOwner()){this.art.dispose();return;}this.artReady=true;
       const ids=this.art.catalog.ids.length, variants=this.art.catalog.variantCount;
       AppRuntime.startup.stage('ART_CATALOG','ok',{assetId:`ids:${ids}`,bundleName:`variants:${variants}`},owner,trace);
       await this.loadRequiredArt();
       if(!this.isOwner()){this.art.dispose();return;}
       this.art.settleLoadScope(artBudget);
-      this.artLoading=false;this.hideOverlay();this.render();this.bindRewardedShake();this.bindSpillRevive();void this.loadAudioClips();if(!this.isOwner())return;
+      this.artLoading=false;this.hideOverlay();this.render();void this.loadAudioClips();if(!this.isOwner())return;
       this.notice='';
       AppRuntime.startup.stage('MENU_READY','ok',{assetId:`loaded:${this.art.loadedCount}`,bundleName:`screen:${this.screen}`},owner,trace);
       if(DEBUG)this.publishDiagnostics();
@@ -190,7 +176,8 @@ export class GameRoot extends Component {
     finally{if(this.isOwner()){this.loading=false;if(this.pendingStartRequested&&this.artReady&&this.screen==='MENU'){this.pendingStartRequested=false;void this.startNew();}}}
   }
   onDestroy():void{
-    this.ownerEpoch++;this.settingsArtBudget=null;this.art.cancelScope('START_ART_CANCELLED');this.clearOverlay();this.lifecycleOff?.();this.lifecycleOff=null;if(this.rewarded&&this.rewardedHost)this.rewarded.unbind(this.rewardedHost);this.rewardedHost=null;if(this.spillRevive&&this.spillReviveHost)this.spillRevive.unbind(this.spillReviveHost);this.spillReviveHost=null;
+    this.platformRankDispose?.();this.platformRankDispose=null;this.platformRankNode?.destroy();this.platformRankNode=null;this.platformRankActive=false;this.platformPresentation?.dispose();this.platformPresentation=null;
+    this.ownerEpoch++;this.settingsArtBudget=null;this.art.cancelScope('START_ART_CANCELLED');this.clearOverlay();this.lifecycleOff?.();this.lifecycleOff=null;
     input.off(Input.EventType.TOUCH_START,this.onTouchStart,this);input.off(Input.EventType.TOUCH_MOVE,this.onTouchMove,this);input.off(Input.EventType.TOUCH_END,this.onTouchEnd,this);input.off(Input.EventType.TOUCH_CANCEL,this.onTouchCancel,this);
     input.off(Input.EventType.MOUSE_DOWN,this.onMouseDown,this);input.off(Input.EventType.MOUSE_MOVE,this.onMouseMove,this);input.off(Input.EventType.MOUSE_UP,this.onMouseUp,this);window.removeEventListener('keydown',this.keydown);window.removeEventListener('blur',this.onWindowBlur);
     this.clock?.pause();this.clock=null;this.engine?.dispose();this.engine=null;this.effects?.dispose();this.effects=null;this.art.dispose();this.audio?.dispose();this.audio=null;
@@ -212,7 +199,7 @@ export class GameRoot extends Component {
     if(this.engine&&this.activeSaveRepository()&&this.engine.tick-this.lastSaveTick>=120)this.saveDirty=true;
     this.saveAge+=Math.max(0,dt)*1000;if(this.saveDirty&&!this.saveInFlight&&this.engine?.phase!=='SETTLING'&&this.saveAge>=250){this.saveAge=0;void this.commitCheckpoint(false);}
     if(this.engine&&this.engine.phase==='SETTLING'&&!this.resultFinalized&&!this.saveInFlight)void this.commitResult();
-    if(probing){const end=performance.now();this.recordFrame(dt,stepCount,before,end-begin,this.engine?.tick??0);}if(!this.pauseOwners.has('HOST_HIDDEN')&&this.screen!=='REWARD'&&this.screen!=='REVIVE')this.foregroundSeconds+=Math.max(0,dt);this.rewarded?.setForegroundSeconds(this.foregroundSeconds);this.spillRevive?.setForegroundSeconds(this.foregroundSeconds);this.effects?.setPaused(this.screen==='PAUSED'||this.screen==='REWARD'||this.screen==='REVIVE'||this.pauseOwners.has('HOST_HIDDEN'));this.effects?.update(Math.max(0,dt));
+    if(probing){const end=performance.now();this.recordFrame(dt,stepCount,before,end-begin,this.engine?.tick??0);}this.effects?.setPaused(this.screen==='PAUSED'||this.pauseOwners.has('HOST_HIDDEN'));this.effects?.update(Math.max(0,dt));
     if(this.uiRefreshElapsed>=.12){this.uiRefreshElapsed=0;this.refreshHud();}else this.uiRefreshElapsed+=Math.max(0,dt);
   }
   private uiRefreshElapsed=0;
@@ -223,176 +210,10 @@ export class GameRoot extends Component {
     if(state.backgrounded){this.pauseOwners.add('HOST_HIDDEN');this.cancelPointer();this.audio?.pauseForHidden();if(this.engine){this.engine.pause('HOST_HIDDEN');this.clock?.pause();if(!terminal&&!this.isModalScreen())this.screen='PAUSED';if(!terminal){this.notice='应用已进入后台；返回后请点击“继续”。';this.saveDirty=true;void this.commitCheckpoint(true);}this.render();}}
     else{this.pauseOwners.delete('HOST_HIDDEN');if(this.engine&&state.resumeRequired){this.engine.pause('RESUME_REQUIRED');this.clock?.pause();if(!terminal&&!this.isModalScreen())this.screen='PAUSED';if(!terminal)this.notice='已返回前台；物理保持暂停，请点击“继续”。';this.render();}}
   }
-  private async initializeRewardedShake():Promise<void>{
-    let policy:Readonly<RewardedShakePolicy>=CLOSED_REWARDED_POLICY;
-    try{
-      const json=await new Promise<unknown>((resolve,reject)=>resources.load('config/rewarded-ad-policy',JsonAsset,(error,asset)=>error||!asset?reject(error??new Error('激励广告策略缺失')):resolve(asset.json)));
-      const validated=RewardedAdPolicyLoader.validate(json);
-      if(validated.ok)policy=validated.data;else{this.rewardedPolicyError=validated.error.message;console.warn('[reward] policy invalid',validated.error.message);}
-    }catch(error){this.rewardedPolicyError=String(error);console.warn('[reward] policy load failed',String(error));}
-    this.rewarded=RewardedShakeService.create(createRewardedAdEnvironment({...policy}),this.adSaveRepository(),()=>Date.now());
-  }
-  private bindRewardedShake():void{
-    if(!this.rewarded)return;if(!this.rewardedHost)this.rewardedHost=this.makeRewardedHost();
-    this.rewarded.setForegroundSeconds(this.foregroundSeconds);this.rewarded.bind(this.rewardedHost);
-  }
-  private makeRewardedHost():RewardedShakeHost{
-    return {
-      getActiveRunSnapshot:()=>this.activeRunSnapshot(),
-      getBundle:()=>this.bundle,
-      getSaveRevision:()=>this.bundleRevision,
-      isTutorialComplete:()=>this.bundle.profile.settings.tutorialCompleted||this.bundle.profile.tutorialRulesVersion===AppRuntime.rules?.design_rules_version,
-      getForegroundSeconds:()=>this.foregroundSeconds,
-      pauseForRewardedAd:()=>{this.adOverlayKind='extra-shake';this.pauseForRewardedAd();},
-      resumeFromRewardedAd:(notice)=>this.resumeFromRewardedAd(notice),
-      onRewardedShakeChanged:()=>this.onRewardedChanged(),
-      onRewardedShakeCommitted:(bundle,revision)=>{this.bundle=bundle;this.bundleRevision=revision;},
-      applyCommittedExtraGrant:(amount:number)=>{
-        if(!this.engine||!Number.isSafeInteger(amount)||amount<=0)return false;
-        const applied=this.engine.commitExtraGrant(amount);
-        if(!applied.ok){this.enterTechnicalError(applied.error.message);return false;}
-        return true;
-      },
-      waitForSaveIdle:()=>this.waitForSaveIdle(),
-    };
-  }
-  private async initializeSpillRevive():Promise<void>{
-    let policy:Readonly<SpillRevivePolicy>=CLOSED_SPILL_REVIVE_POLICY;
-    try{
-      const json=await new Promise<unknown>((resolve,reject)=>resources.load('config/spill-revive-policy',JsonAsset,(error,asset)=>error||!asset?reject(error??new Error('复活广告策略缺失')):resolve(asset.json)));
-      const validated=SpillRevivePolicyLoader.validate(json);
-      if(validated.ok)policy=validated.data;else{this.spillRevivePolicyError=validated.error.message;console.warn('[revive] policy invalid',validated.error.message);}
-    }catch(error){this.spillRevivePolicyError=String(error);console.warn('[revive] policy load failed',String(error));}
-    this.spillRevive=SpillReviveService.create(createReviveAdEnvironment({...policy}),this.adSaveRepository(),()=>Date.now());
-  }
-  private bindSpillRevive():void{
-    if(!this.spillRevive)return;if(!this.spillReviveHost)this.spillReviveHost=this.makeSpillReviveHost();
-    this.spillRevive.setForegroundSeconds(this.foregroundSeconds);this.spillRevive.bind(this.spillReviveHost);
-  }
-  private reviveOptions():Readonly<RunEngineReviveOptions>{
-    const policy=this.spillRevive?.policy;
-    return {enabled:!!policy?.enabled,clearanceDu:policy?.clearanceDu??0,autoDropDelayTicks:policy?.autoDropDelayTicks??0};
-  }
-  private makeSpillReviveHost():SpillReviveHost{
-    return {
-      getActiveRunSnapshot:()=>this.activeRunSnapshot(),
-      getBundle:()=>this.bundle,
-      getSaveRevision:()=>this.bundleRevision,
-      isTutorialComplete:()=>this.bundle.profile.settings.tutorialCompleted||this.bundle.profile.tutorialRulesVersion===AppRuntime.rules?.design_rules_version,
-      getForegroundSeconds:()=>this.foregroundSeconds,
-      pauseForRewardedAd:()=>{this.adOverlayKind='spill-revive';this.pauseForRewardedAd();},
-      resumeFromRewardedAd:(notice)=>this.resumeFromRewardedAd(notice),
-      onSpillReviveChanged:()=>this.onSpillReviveChanged(),
-      onSpillReviveCommitted:(bundle,revision)=>{this.bundle=bundle;this.bundleRevision=revision;},
-      projectRevive:(receiptId)=>this.engine?this.engine.projectRevive(receiptId):{ok:false,error:{code:'NO_RUN',message:'no active run',retryable:false}} as Result<RunSnapshot>,
-      applyCommittedRevive:(receiptId)=>{
-        if(!this.engine)return false;
-        if(this.engine.reviveReceiptId===receiptId)return true;
-        const applied=this.engine.applyRevive(receiptId);
-        if(!applied.ok){this.notice=applied.error.message;return false;}
-        this.pauseOwners.add('AD');this.clock?.pause();
-        return true;
-      },
-      declineSpillRevive:()=>this.declineSpillRevive(),
-      waitForSaveIdle:()=>this.waitForSaveIdle(),
-    };
-  }
-  private reviveView():SpillReviveView|null{return this.spillRevive?.getView()??null;}
-  private onSpillReviveChanged():void{
-    if(!this.spillRevive)return;
-    if(this.screen==='REVIVE'){this.render();return;}
-    const message=this.reviveView()?.message;if(message&&this.screen==='PLAYING'){this.notice=message;this.render();}
-  }
-  private declineSpillRevive():void{
-    const ended=this.engine?.declineRevive()??null;
-    if(ended){this.lastEvents.push(ended);this.processEvents();return;}
-    if(this.engine?.phase==='SETTLING')this.screen='RESULTS';else if(this.engine)this.screen='PAUSED';
-    this.render();
-  }
-  private enterSpillOffer():void{
-    this.clock?.pause();this.cancelPointer();this.screen='REVIVE';this.notice='';this.saveDirty=true;this.render();void this.commitCheckpoint(true);
-  }
-  private activeRunSnapshot():RunSnapshot|null{const live=this.engine?.snapshot();return live&&this.bundle.profile.activeRunId===live.runId?live:this.bundle.run;}
-  private rewardView():RewardedShakeView|null{return this.rewarded?.getView()??null;}
-  private pauseForRewardedAd():void{
-    this.cancelPointer();this.saveDirty=false;this.pauseOwners.add('AD');
-    if(this.engine){this.engine.pause('AD');this.clock?.pause();}
-    this.audio?.pauseForHidden();this.screen=this.adOverlayKind==='spill-revive'?'REVIVE':'REWARD';this.notice='';this.render();
-  }
-  private resumeFromRewardedAd(notice:string|null):void{this.pauseOwners.delete('AD');this.screen=this.engine?'PAUSED':'MENU';this.notice=notice??'';this.render();}
-  private onRewardedChanged():void{
-    if(!this.rewarded)return;
-    if(this.screen==='REWARD'){this.render();return;}
-    const message=this.rewardView()?.message;if(message){this.notice=message;this.render();}
-  }
-  private openRewardedOffer():void{
-    if(!this.rewarded){this.notice='广告奖励暂不可用';this.render();return;}
-    if(RewardedAdCoordinator.busy()){this.notice='另有广告正在进行，请稍后再试。';this.render();return;}
-    if(this.rewardView()?.pendingAttempt){this.rewarded.openPendingReview();return;}
-    this.rewarded.openOffer();
-  }
-  private renderReward():void{
-    const view=this.rewardView();
-    this.themePanel('ui_panel_modal',375,667,660,800,true);
-    if(!view){this.text('reward-title','激励视频',375,930,36);this.text('reward-message','广告组件尚未就绪',375,820,22);this.button('reward-back','返回游戏',185,540,380,96,()=>this.rewarded?.closeOffer());return;}
-    const title=view.phase==='GRANTED'?'奖励已到账':view.phase==='ERROR'?'广告奖励':'额外夹出';
-    this.text('reward-title',title,375,950,38);
-    this.text('reward-stats',`本局奖励 ${view.grantedThisRun}/${view.runLimit}  ·  今日剩余 ${view.dailyRemaining}`,375,870,22);
-    const message=view.phase==='OFFER'?'观看一段激励视频，本局额外获得 1 次夹出。\n广告完整看完并保存成功后才计入本局。':view.phase==='PREPARING'?'正在准备激励视频…':view.phase==='SHOWING'?'广告播放中…':view.phase==='SETTLING'?'正在保存奖励…':view.phase==='GRANTED'?'奖励已保存。返回后点击“继续”恢复本局。':view.message??'广告暂时不可用。';
-    this.text('reward-message',message,375,770,23);
-    if(view.phase==='OFFER'){this.button('reward-watch','观看广告 +1 次',185,610,380,96,()=>void this.rewarded?.watch());this.button('reward-cancel','取消',185,480,380,96,()=>this.rewarded?.closeOffer());}
-    else if(view.phase==='GRANTED'){this.button('reward-continue','继续游戏',185,520,380,96,()=>this.rewarded?.acknowledgeGrant());}
-    else if(view.phase==='ERROR'){
-      if(view.retrySettle)this.button('reward-retry','重试领取',185,610,380,96,()=>void this.rewarded?.retrySettlement());
-      else if(view.pendingAttempt)this.button('reward-abandon','放弃未确认奖励',185,610,380,96,()=>void this.rewarded?.abandonPending());
-      this.button('reward-back','返回游戏',185,470,380,96,()=>this.rewarded?.closeOffer());
-    }
-    if(view.simulated)this.text('reward-mock','Debug 模拟广告：不会展示真实视频',375,370,20,new Color(170,70,40));
-  }
-  private renderRevive():void{
-    const view=this.reviveView();
-    this.themePanel('ui_panel_modal',375,667,660,900,true);
-    this.text('revive-title','小料洒出来了',375,1010,44,new Color(103,58,32));
-    const copy='分数与进度保留。完整观看激励视频可复活本局一次。\n复活时会清理洒出的小料和杯口危险区，\n成功后 2 秒内不会落新料。';
-    this.text('revive-copy',copy,375,900,23);this.labels.get('revive-copy')?.node.getComponent(UITransform)?.setContentSize(560,150);
-    if(!view){this.text('revive-status','复活组件尚未就绪',375,790,22);this.button('revive-end','结束本局',185,540,380,96,()=>this.declineSpillRevive());return;}
-    const status=view.phase==='GRANTED'?'复活成功：分数已保留，点击继续。':view.phase==='PREPARING'?'正在准备激励视频…':view.phase==='SHOWING'?'广告播放中…':view.phase==='SETTLING'?'正在保存复活结果…':view.phase==='ERROR'?(view.message??'复活流程未完成'):view.block===null?'本局可复活一次；完整观看后才发放。':this.reviveBlockText(view.block);
-    this.text('revive-status',status,375,790,22);
-    if(view.phase==='GRANTED'){this.button('revive-continue','继续游戏',185,560,380,96,()=>this.spillRevive?.acknowledgeGrant());return;}
-    if(view.phase==='PREPARING'||view.phase==='SHOWING'||view.phase==='SETTLING')return;
-    if(view.phase==='ERROR'){
-      if(view.retrySettle)this.button('revive-retry','重试领取',185,620,380,96,()=>void this.spillRevive?.retrySettlement());
-      else if(view.pendingAttempt)this.button('revive-abandon','放弃未确认奖励',185,620,380,96,()=>void this.spillRevive?.abandonPending());
-      else if(view.block===null)this.button('revive-rewatch','重新观看复活',185,620,380,96,()=>{this.spillRevive?.retryWatch();void this.spillRevive?.watch();});
-      this.button('revive-end','结束本局',185,490,380,96,()=>this.spillRevive?.closeOffer());
-    }else if(view.pendingAttempt){
-      this.text('revive-status','上次复活广告未得到可信完成确认，未发放。',375,790,22);
-      this.button('revive-abandon','放弃并结算',185,560,380,96,()=>void this.spillRevive?.abandonPending());
-    }else if(view.block===null){
-      this.button('revive-watch','观看广告复活',185,620,380,96,()=>{this.spillRevive?.openOffer();void this.spillRevive?.watch();});
-      this.button('revive-end','结束本局（正常结算）',185,490,380,96,()=>this.spillRevive?.closeOffer());
-    }else{
-      this.button('revive-end','结束本局',185,520,380,96,()=>this.spillRevive?.closeOffer());
-    }
-    if(view.simulated)this.text('revive-mock','Debug 模拟广告：不会展示真实视频',375,340,20,new Color(170,70,40));
-  }
-  private reviveBlockText(block:SpillReviveView['block']):string{
-    switch(block){
-      case 'POLICY_DISABLED':return '洒出复活广告尚未开启';
-      case 'AD_UNCONFIGURED':return '未配置真实复活广告位';
-      case 'AD_UNSUPPORTED':return '当前环境不支持激励广告';
-      case 'NO_ACTIVE_RUN':case 'NOT_SPILL_PENDING':return '当前没有可复活的洒出局';
-      case 'RUN_LIMIT':return '本局已使用过复活';
-      case 'TUTORIAL_REQUIRED':return '完成教程后可观看复活广告';
-      case 'FIRST_RUN_REQUIRED':return '完成一局真实游戏后可观看复活广告';
-      case 'FOREGROUND_REQUIRED':return '游戏时间稍短，暂不可观看复活广告';
-      case 'PENDING_ATTEMPT':return '有未确认的复活奖励';
-      default:return '暂不可复活';
-    }
-  }
+  private reviveOptions():Readonly<RunEngineReviveOptions>{return {enabled:false,clearanceDu:0,autoDropDelayTicks:0};}
   private async startNew(memoryOnly=false,seedOverride?:number,attemptId?:string):Promise<void>{
     while(this.saveInFlight)await this.waitForSaveIdle();if(this.loading||this.screen==='PLAYING')return;this.loading=true;const owner=++this.ownerEpoch,trace=this.startupTraceId=AppRuntime.startup.beginTrace(owner);
-    this.notice='';this.render();
+    this.notice='';this.shareNotice='';this.render();
     AppRuntime.startup.stage('START_REQUEST','start',{code:memoryOnly?'memory-only':'start'},owner,trace);
     this.scheduleOnce(()=>{if(this.loading&&this.isOwner()&&owner===this.ownerEpoch)this.showStartupOverlay('正在准备这杯…','正在加载杯子与小料，请稍候。',[]);},0);
     const artBudget=this.art.beginLoadScope(owner,trace,15000,'GAME_ART');
@@ -409,7 +230,8 @@ export class GameRoot extends Component {
       AppRuntime.startup.stage('RUN_CREATE','ok',{code:runId},owner,trace);
       this.tutorialStep=this.bundle.profile.tutorialRulesVersion===rules.design_rules_version?0:1;this.tutorialReturnScreen='PLAYING';
       this.pauseOwners.clear();const host=HostLifecycleCoordinator.snapshot();if(host.resumeRequired)this.pauseOwners.add('RESUME_REQUIRED');if(host.backgrounded)this.pauseOwners.add('HOST_HIDDEN');if(this.tutorialStep){engine.pause('MODAL');this.pauseOwners.add('MODAL');}
-      const snap=engine.snapshot();const pendingReward=this.bundle.profile.rewardedShake.pendingAttempt;const pendingRevive=this.bundle.profile.rewardedRevive.pendingAttempt;const next={...this.bundle,profile:{...this.bundle.profile,activeRunId:runId,revision:this.bundle.profile.revision+1,rewardedShake:pendingReward&&pendingReward.runId!==runId?RewardLedger.clearPending(this.bundle.profile.rewardedShake):this.bundle.profile.rewardedShake,rewardedRevive:pendingRevive&&pendingRevive.runId!==runId?ReviveLedger.clearPending(this.bundle.profile.rewardedRevive):this.bundle.profile.rewardedRevive},run:snap,lastResult:null};
+      // Keep legacy reward fields intact for save-format compatibility; this game flow never reads or grants them.
+      const snap=engine.snapshot();const next={...this.bundle,profile:{...this.bundle.profile,activeRunId:runId,revision:this.bundle.profile.revision+1},run:snap,lastResult:null};
       const repository=this.activeSaveRepository();
       AppRuntime.startup.stage('INITIAL_SAVE','start',{code:`revision:${this.bundleRevision}`},owner,trace);
       if(!memoryOnly&&repository&&this.persistent){const committed=await repository.commitBundle(this.bundleRevision,this.bundle.run?.runId??null,next);
@@ -424,7 +246,7 @@ export class GameRoot extends Component {
       if(!this.isOwner()||owner!==this.ownerEpoch)return;
       this.clock=new FixedClock(rules.physics.fixed_hz,rules.physics.max_catchup_steps,()=>this.advanceRunTick());
       if(this.pauseOwners.size){if(!this.pauseOwners.has('MODAL')){this.engine.pause(this.pauseOwners.has('HOST_HIDDEN')?'HOST_HIDDEN':'RESUME_REQUIRED');this.screen='PAUSED';}this.clock.pause();}
-      this.previewX=rules.cup.center_x_du;this.lastSaveTick=0;this.resultFinalized=false;this.resultSaved=false;this.resultError='';this.saveDirty=true;this.bindRewardedShake();this.bindSpillRevive();this.render();if(!this.renderFailureShown)this.hideOverlay();
+      this.previewX=rules.cup.center_x_du;this.lastSaveTick=0;this.resultFinalized=false;this.resultSaved=false;this.resultError='';this.saveDirty=true;this.render();if(!this.renderFailureShown)this.hideOverlay();
       AppRuntime.startup.stage('HUD_READY','ok',{assetId:`cup:${this.art.loadedCount}`,bundleName:`screen:${this.screen}`},owner,trace);
     }catch(error){this.art.cancelScope(this.startupErrorCode(error),artBudget);if(this.isOwner()&&owner===this.ownerEpoch){const code=this.startupErrorCode(error);AppRuntime.startup.stage(code==='START_ART_TIMEOUT'?'GAME_ART':'WORLD_CREATE','error',{code,error},owner,trace);this.showStartupFailure(code,String(error),trace,code.startsWith('START_ART')||!this.artReady?'ART':'START');}}
     finally{if(this.isOwner()&&owner===this.ownerEpoch)this.loading=false;}
@@ -488,21 +310,12 @@ export class GameRoot extends Component {
       if(event.kind==='ShakeConsumed'){this.showTextFeedback('颠杯',375,1015,new Color(247,192,115));void this.effects?.play('tap',375,1015,event.eventId,this.reducedMotion);this.audio?.play('shake_start');}
       if(event.kind==='IngredientRemoved'){this.showTextFeedback('已夹出',375,1015,new Color(247,192,115));void this.effects?.play('tap',375,1015,event.eventId,this.reducedMotion);this.audio?.play('ui_tap');}
       if(event.kind==='DangerChanged'&&event.dangerTicks>0&&event.tick-this.lastDangerCueTick>=60){this.lastDangerCueTick=event.tick;void this.effects?.play('danger',375,740,event.eventId,true);this.audio?.play('danger_tick');}
-      if(event.kind==='SpillReviveOffered'){this.audio?.play('result');void this.effects?.play('result',375,805,event.eventId,this.reducedMotion);this.enterSpillOffer();}
+      if(event.kind==='SpillReviveOffered'){const ended=this.engine?.declineRevive()??null;if(ended)this.lastEvents.push(ended);}
       if(event.kind==='RunEnded'){this.audio?.play('result');void this.effects?.play('result',375,805,event.eventId,this.reducedMotion);this.screen='RESULTS';this.clock?.pause();this.resultSaved=false;this.resultFinalized=false;}}
     this.lastEvents.length=0;
   }
   private async waitForSaveIdle():Promise<void>{if(!this.saveInFlight)return;await new Promise<void>(resolve=>this.saveIdleWaiters.push(resolve));}
   private activeSaveRepository():LocalSaveRepository|null{return this.debugMode?this.debugRepo:this.persistent?this.repo:null;}
-  /** Ad services follow the active save repository so debug fixtures persist receipts in their own namespace. */
-  private adSaveRepository():IBundleSaveRepository{
-    const pick=()=>this.activeSaveRepository()??this.repo;
-    return {
-      readBundle:()=>pick().readBundle(),
-      commitBundle:(expectedRevision,expectedRunId,next)=>pick().commitBundle(expectedRevision,expectedRunId,next),
-      acquireWriteLease:()=>pick().acquireWriteLease(),
-    };
-  }
   private beginSaveTask():number|null{if(this.activeSaveTaskId!==0)return null;const id=++this.saveTaskSequence;this.activeSaveTaskId=id;this.saveInFlight=true;return id;}
   private ownsSaveTask(id:number,owner:number):boolean{return this.activeSaveTaskId===id&&owner===this.ownerEpoch&&this.isOwner();}
   private finishSaveTask(id:number):void{
@@ -526,7 +339,7 @@ export class GameRoot extends Component {
   }
   private async commitResult():Promise<void>{
     if(!this.engine||this.saveInFlight||this.resultFinalized)return;const task=this.beginSaveTask();if(task===null)return;const owner=this.ownerEpoch;const runId=this.engine.snapshot().runId;this.screen='RESULTS';this.clock?.pause();this.render();
-    const snap=SaveCodec.sealSnapshot(this.engine.snapshot());const reason=snap.terminalReason??'ABANDONED';const rulesVersion=snap.rulesVersion;const bucket=snap.boardType==='assisted'?'assisted':'standard';const pending=this.bundle.profile.rewardedShake.pendingAttempt;const pendingRevive=this.bundle.profile.rewardedRevive.pendingAttempt;const profile={...this.bundle.profile,activeRunId:null,revision:this.bundle.profile.revision+1,firstNaturalRunCompleted:this.bundle.profile.firstNaturalRunCompleted||(snap.boardType==='standard'&&(reason==='CUP_FULL'||reason==='SPILLED')),rewardedShake:pending&&pending.runId===snap.runId?RewardLedger.clearPending(this.bundle.profile.rewardedShake):this.bundle.profile.rewardedShake,rewardedRevive:pendingRevive&&pendingRevive.runId===snap.runId?ReviveLedger.clearPending(this.bundle.profile.rewardedRevive):this.bundle.profile.rewardedRevive,
+    const snap=SaveCodec.sealSnapshot(this.engine.snapshot());const reason=snap.terminalReason??'ABANDONED';const rulesVersion=snap.rulesVersion;const bucket=snap.boardType==='assisted'?'assisted':'standard';const profile={...this.bundle.profile,activeRunId:null,revision:this.bundle.profile.revision+1,firstNaturalRunCompleted:this.bundle.profile.firstNaturalRunCompleted||(snap.boardType==='standard'&&(reason==='CUP_FULL'||reason==='SPILLED')),
       bestScoresByRules:{...this.bundle.profile.bestScoresByRules,[rulesVersion]:{...this.bundle.profile.bestScoresByRules?.[rulesVersion],classic:{...this.bundle.profile.bestScoresByRules?.[rulesVersion]?.classic,[bucket]:Math.max(this.bundle.profile.bestScoresByRules?.[rulesVersion]?.classic?.[bucket]??0,snap.score)}}}};
     if (this.persistent && !this.debugMode && snap.mode === 'classic' && snap.stageId === 'classic' && snap.boardType === 'standard'
       && (reason === 'CUP_FULL' || reason === 'SPILLED') && rulesVersion === AppRuntime.rules?.design_rules_version
@@ -536,7 +349,7 @@ export class GameRoot extends Component {
     const next:LocalSaveBundle={profile,run:null,lastResult:{runId:snap.runId,reason,score:snap.score,maxLevel:snap.maxLevel,dropIndex:snap.dropIndex,baseUsed:snap.shake.baseUsed,extraUsed:snap.shake.extraUsed,boardType:snap.boardType,rulesVersion,topGenerated:snap.topGenerated}};
     try{const repository=this.activeSaveRepository();if(repository){const result=await repository.commitBundle(this.bundleRevision,this.bundle.run?.runId??null,next);if(!this.ownsSaveTask(task,owner)||this.engine?.snapshot().runId!==runId)return;if(!result.ok)throw new Error(result.error.message);this.bundleRevision=result.data.revision;if(result.data.warning)this.resultError=result.data.warning;}
       if(!this.ownsSaveTask(task,owner)||this.engine?.snapshot().runId!==runId)return;this.bundle=next;this.resultSaved=!!this.activeSaveRepository();this.resultFinalized=true;this.resultError=this.resultSaved?this.resultError:'仅内存模式，结果未保存。';}
-    catch(error){if(this.ownsSaveTask(task,owner)){this.resultError=`结果尚未保存：${String(error)}`;this.notice=this.resultError;this.resultFinalized=true;}}
+    catch(error){if(this.ownsSaveTask(task,owner)){this.notice=`结果尚未保存：${String(error)}`;this.resultError='结算尚未保存，请检查网络或存储空间后重试；原有存档仍保留。';this.resultFinalized=true;}}
     finally{if(this.ownsSaveTask(task,owner)){this.screen='RESULTS';this.render();}this.finishSaveTask(task);}
   }
   private async retryResultSave():Promise<void>{if(this.engine?.phase==='SETTLING'&&!this.saveInFlight&&!this.resultSaved){this.resultFinalized=false;await this.commitResult();}}
@@ -545,7 +358,7 @@ export class GameRoot extends Component {
     if(this.engine?.lastTickFault&&!recoverableFixtureFault){this.notice='本局发生物理事务异常并已冻结。请重新开始；原完整存档边界已保留。';this.render();return;}
     if(this.loading||!this.engine||!this.clock)return;const host=HostLifecycleCoordinator.snapshot();
     if(host.backgrounded||this.pauseOwners.has('HOST_HIDDEN')){this.notice='当前仍在后台，不能继续。';this.render();return;}
-    if(this.pauseOwners.has('AD')||this.pauseOwners.has('MODAL')||(this.pauseOwners.has('TECHNICAL_ERROR')&&!recoverableFixtureFault)||this.pauseOwners.has('RESTORING')){this.notice='请先关闭弹窗或处理错误后再继续。';this.render();return;}
+    if(this.pauseOwners.has('MODAL')||(this.pauseOwners.has('TECHNICAL_ERROR')&&!recoverableFixtureFault)||this.pauseOwners.has('RESTORING')){this.notice='请先关闭弹窗或处理错误后再继续。';this.render();return;}
     if(recoverableFixtureFault)this.pauseOwners.delete('TECHNICAL_ERROR');
     if(host.resumeRequired){const ack=HostLifecycleCoordinator.confirmUserResume(host.hideEpoch,true,true,true);if(!ack.ok){this.notice=`暂时不能继续：${ack.reason}`;this.render();return;}}
     const resumed=this.engine.resume();if(!resumed.ok){this.notice=resumed.error.message;this.render();return;}
@@ -554,7 +367,7 @@ export class GameRoot extends Component {
   }
   private togglePause():void{if(this.screen==='PLAYING'){this.engine?.pause('MANUAL');this.clock?.pause();this.pauseOwners.add('MANUAL');this.cancelPointer();this.screen='PAUSED';this.notice='已暂停。';this.saveDirty=true;void this.commitCheckpoint(true);this.render();}else if(this.screen==='PAUSED')void this.continueRun();}
   private resumeByUser():void{if(this.screen==='PAUSED')void this.continueRun();}
-  private isModalScreen():boolean{return this.screen==='SETTINGS'||this.screen==='CONFIRM_RESTART'||this.screen==='CONFIRM_MENU'||this.screen==='REWARD'||this.screen==='REVIVE';}
+  private isModalScreen():boolean{return this.screen==='SETTINGS'||this.screen==='CONFIRM_RESTART'||this.screen==='CONFIRM_MENU';}
   private openModal(screen:'SETTINGS'|'CONFIRM_RESTART'|'CONFIRM_MENU'):void{this.cancelPointer();if(screen==='SETTINGS')this.settingsReturnScreen=this.engine?'PAUSED':'MENU';this.pauseOwners.add('MODAL');if(this.engine){this.engine.pause('MODAL');this.clock?.pause();}this.screen=screen;this.render();if(screen==='SETTINGS'){
     // The settings panel owns a dedicated scope. Reusing the startup scope would fail with START_ART_CANCELLED
     // because that batch is already settled; keeping the token means a late settings `finally` can never
@@ -684,7 +497,7 @@ export class GameRoot extends Component {
     this.clock=new FixedClock(rules.physics.fixed_hz,rules.physics.max_catchup_steps,()=>this.advanceRunTick());
     if(this.pauseOwners.size){if(!this.pauseOwners.has('MODAL')){this.engine.pause(this.pauseOwners.has('HOST_HIDDEN')?'HOST_HIDDEN':'RESUME_REQUIRED');this.screen='PAUSED';}this.clock.pause();}
     else{engine.resume();this.screen='PLAYING';}
-    this.previewX=rules.cup.center_x_du;this.bindRewardedShake();this.bindSpillRevive();this.notice='新局已保存，接着玩吧。';this.render();if(!this.renderFailureShown)this.hideOverlay();
+    this.previewX=rules.cup.center_x_du;this.notice='新局已保存，接着玩吧。';this.render();if(!this.renderFailureShown)this.hideOverlay();
   }
   /**
    * Leave the error layer for a genuinely usable menu: the overlay, its stale buttons and every pointer/engine
@@ -699,7 +512,7 @@ export class GameRoot extends Component {
     this.ingredientViews.clear();this.shakeArcNodes=[];this.lastEvents=[];this.events.clear();this.commands.clear();this.consumedDomainEventIds.clear();
     this.tutorialStep=0;this.resultFinalized=false;this.resultSaved=false;this.resultError='';this.saveDirty=false;
     this.failureContext=null;this.pendingStart=null;
-    this.renderFailureShown=false;this.screen='MENU';this.notice='';this.render();
+    this.renderFailureShown=false;this.screen='MENU';this.notice='';this.shareNotice='';this.render();
   }
   private showStartupDiagnostics(trace:number):void{
     const rows=AppRuntime.startup.latest(32).map(row=>`#${row.value.traceId} ${row.value.phase} ${row.value.result}${row.value.code?` ${row.value.code}`:''}`);
@@ -727,7 +540,7 @@ export class GameRoot extends Component {
     for(const child of [...this.uiRoot.children])child.destroy();this.labels.clear();
     if(this.artLoading){this.themeBackground(true);if(this.art.getLoadedVariant('ui_title_logo'))this.themeSprite('ui_title_logo',375,900,640,224);else this.text('loading-brand','奶茶挤挤',375,900,72,new Color(103,58,32));this.text('loading','正在准备杯子与小料…',375,480,28);this.button('loading-start','开始新局',135,330,480,104,()=>{this.pendingStartRequested=true;this.notice='已收到开始请求，准备完成后立即进入游戏。';this.render();});if(this.notice){this.themePanel('ui_panel_toast',375,200,670,96);this.text('loading-notice',this.notice,375,200,22);}this.drawButtons();return;}
     if(this.screen==='MENU'||this.screen==='SETTINGS'||this.screen==='ERROR'||this.screen==='RANKING'||!this.world?.isValid)this.themeBackground(this.screen==='MENU');
-    if(this.screen==='MENU')this.renderMenu();else if(this.screen==='PLAYING')this.renderGame();else if(this.screen==='PAUSED')this.renderPause();else if(this.screen==='SETTINGS')this.renderSettings();else if(this.screen==='CONFIRM_RESTART'||this.screen==='CONFIRM_MENU')this.renderConfirm();else if(this.screen==='RESULTS')this.renderResults();else if(this.screen==='REWARD')this.renderReward();else if(this.screen==='REVIVE')this.renderRevive();else if(this.screen==='RANKING')this.renderRanking();else this.renderError();
+    if(this.screen==='MENU')this.renderMenu();else if(this.screen==='PLAYING')this.renderGame();else if(this.screen==='PAUSED')this.renderPause();else if(this.screen==='SETTINGS')this.renderSettings();else if(this.screen==='CONFIRM_RESTART'||this.screen==='CONFIRM_MENU')this.renderConfirm();else if(this.screen==='RESULTS')this.renderResults();else if(this.screen==='RANKING')this.renderRanking();else this.renderError();
     if(this.tutorialStep>0&&this.screen!=='ERROR')this.renderTutorial();this.drawButtons();if(this.screen==='MENU')this.effects?.ensureCat(620,820);else this.effects?.hideCat();
   }
   private themeSprite(id:string,x:number,y:number,w:number,h:number,parent:Node=this.uiRoot!):Node|null{
@@ -767,7 +580,7 @@ export class GameRoot extends Component {
     if(this.bundle.run)this.button('continue',legacyRun?'旧版局已保留':'继续上局',135,354,480,100,()=>{if(legacyRun){this.notice='旧版局已保留，不能放入新杯；开始新杯前可随时返回。';this.render();}else void this.restoreRun();});
     this.button('new','开始新局',135,this.bundle.run?226:354,480,100,()=>legacyRun?this.openModal('CONFIRM_RESTART'):void this.startNew());
     this.button('settings','游戏设置',95,102,260,90,()=>this.openModal('SETTINGS'));
-    this.button('rank-menu','全服排行',395,102,260,90,()=>this.openRanking('MENU'));
+    this.button('rank-menu',this.platformPresentation?'好友排行':'全服排行',395,102,260,90,()=>this.openRanking('MENU'));
     if(legacyRun)this.text('legacy-save','旧局已保留，确认新杯后才替换旧局。',375,530,23);
     if(!this.persistent)this.text('storage','当前仅内存模式，关闭后可能无法续局',375,65,22);
     if(this.notice){this.themePanel('ui_panel_toast',375,485,670,96);this.text('notice',this.notice,375,485,23);}
@@ -787,17 +600,14 @@ export class GameRoot extends Component {
     if(this.pickOutMode){this.themePanel('ui_panel_toast',375,1000,620,52);this.text('pickout-notice','点一颗杯内小料夹出，或点左上按钮取消。',375,1000,20);}
     if(this.notice&&/失败|错误|异常|冲突|无法|杯里|用完|上限|尚未开启|未配置|不支持|稍短/.test(this.notice)){this.themePanel('ui_panel_toast',375,340,650,52);this.text('notice',this.notice,375,340,20);}
   }
-  private shakeControl(snap:import('../contracts/types').RunSnapshot):{label:string;mode:'shake'|'reward'|'pending'|'blocked'|'wait'}{
+  private shakeControl(snap:import('../contracts/types').RunSnapshot):{label:string;mode:'shake'|'blocked'|'wait'}{
     const rules=AppRuntime.rules!,durationTicks=Math.round(rules.shake.duration_seconds*rules.physics.fixed_hz);
     const activeLeft=snap.shake.activeStartTick===null?0:Math.max(0,snap.shake.activeStartTick+durationTicks-snap.tick),cooldownLeft=Math.max(0,snap.shake.cooldownUntilTick-snap.tick);
-    const baseLeft=Math.max(0,2-snap.shake.baseUsed),extraLeft=Math.max(0,snap.shake.extraGranted-snap.shake.extraUsed),view=this.rewarded?.getView();
+    const baseLeft=Math.max(0,2-snap.shake.baseUsed);
     if(activeLeft>0)return {label:'颠杯中…',mode:'wait'};
     if(cooldownLeft>0)return {label:'稍等片刻',mode:'wait'};
     if(this.pickOutMode)return {label:'点小料夹出',mode:'shake'};
     if(baseLeft>0)return {label:`夹出 ${baseLeft}`,mode:'shake'};
-    if(extraLeft>0)return {label:`奖励夹出 ${extraLeft}`,mode:'shake'};
-    if(view?.pendingAttempt)return {label:'奖励待确认',mode:'pending'};
-    if(view?.block===null&&this.rewarded?.policy.enabled)return {label:'看视频 +1 次',mode:'reward'};
     return {label:'本局次数已用完',mode:'blocked'};
   }
   private onShakeControl():void{
@@ -810,8 +620,7 @@ export class GameRoot extends Component {
       if(!this.engine?.hasShakeTarget()){this.notice='杯里还没有可夹出的小料';this.showTextFeedback('杯里还没有可夹出的小料',375,1015,new Color(247,192,115));this.render();return;}
       this.enterPickOutMode();return;
     }
-    if(control.mode==='reward'||control.mode==='pending'){this.openRewardedOffer();return;}
-    if(control.mode==='blocked'){this.notice=this.shakeBlockText(this.rewarded?.getView().block??null);this.render();return;}
+    if(control.mode==='blocked'){this.notice='本局夹出次数已用完';this.render();return;}
     this.showTextFeedback(control.label,375,1015,new Color(247,192,115));
   }
   private enterPickOutMode():void{
@@ -832,12 +641,9 @@ export class GameRoot extends Component {
     if(!this.engine.canPickOut(entityId)){this.notice='只能夹出杯内已落下的小料';this.render();return;}
     this.pickOutMode=false;this.pickOutHighlightIds.clear();
     this.pauseOwners.delete('PICK_OUT');
-    const source=snap.shake.baseUsed<2?'base':'rewarded_ad';
+    const source='base';
     this.engine.resume();this.clock?.resume();
     this.enqueueRemove(entityId,source);
-  }
-  private shakeBlockText(block:string|null):string{
-    switch(block){case 'POLICY_DISABLED':return '广告奖励尚未开启';case 'AD_UNCONFIGURED':return '未配置真实广告位';case 'AD_UNSUPPORTED':return '当前环境不支持激励广告';case 'RUN_LIMIT':return '本局奖励夹出已达上限';case 'DAILY_LIMIT':return '今日广告奖励已达上限';case 'TUTORIAL_REQUIRED':return '完成教程后可观看广告';case 'FIRST_RUN_REQUIRED':return '完成一局真实游戏后可观看广告';case 'FOREGROUND_REQUIRED':return '游戏时间稍短，暂不可观看广告';case 'PENDING_ATTEMPT':return '有未确认的广告奖励';default:return '本局夹出次数已用完';}
   }
   private renderPause():void{
     this.themePanel('ui_panel_modal',375,685,620,850,true);this.text('paused','休息一下',375,1010,44);
@@ -907,7 +713,7 @@ export class GameRoot extends Component {
     const rules=AppRuntime.rules;if(!rules)throw new Error('配置未初始化');
     return (async()=>{
       if(this.art.catalog.ids.includes('ui_title_logo')){await this.art.load('ui_title_logo',750);if(this.artLoading&&this.isOwner())this.render();}
-      const ids=this.art.catalog.ids.filter(id=>id==='bg_brand'||id==='ui_title_logo'||id==='ui_panel_hud'||id==='ui_panel_toast'||id.startsWith('ui_btn_')||['ui_icon_play','ui_icon_continue','ui_icon_settings','ui_icon_warning','ui_icon_close','ui_icon_back'].includes(id));
+      const ids=this.art.catalog.ids.filter(id=>id==='bg_brand'||id==='ui_title_logo'||['ui_panel_hud','ui_panel_toast','ui_panel_results','ui_panel_modal'].includes(id)||id.startsWith('ui_btn_')||['ui_icon_play','ui_icon_continue','ui_icon_settings','ui_icon_warning','ui_icon_close','ui_icon_back'].includes(id));
       await this.loadArtBatch(ids);
     })();
   }
@@ -928,7 +734,7 @@ export class GameRoot extends Component {
   }
   private loadClassicBundle():Promise<AssetManager.Bundle|null>{
     if(this.classicBundle)return Promise.resolve(this.classicBundle);if(this.classicBundleLoad)return this.classicBundleLoad;
-    const task=new Promise<AssetManager.Bundle|null>(resolve=>assetManager.loadBundle('classic',(error,bundle)=>resolve(error||!bundle?null:bundle))).then(bundle=>{this.classicBundle=bundle;return bundle;});
+    const task=(async()=>{try{await PlatformHost.prepareAssetBundle('classic');return await new Promise<AssetManager.Bundle|null>(resolve=>assetManager.loadBundle('classic',(error,bundle)=>resolve(error||!bundle?null:bundle)));}catch{return null;}})().then(bundle=>{this.classicBundle=bundle;return bundle;});
     this.classicBundleLoad=task;const clear=():void=>{if(this.classicBundleLoad===task)this.classicBundleLoad=null;};void task.then(clear,clear);return task;
   }
   private releaseAudioClip(cue:GameAudioCue|'bgm_classic'):void{if(this.classicBundle)this.classicBundle.release(`audio/p1c/${cue}`,AudioClip);else resources.release(`audio/p1c/${cue}`,AudioClip);}
@@ -974,17 +780,67 @@ export class GameRoot extends Component {
   private renderConfirm():void{this.themePanel('ui_panel_modal',375,885,660,470,true);const legacyRun=this.screen==='CONFIRM_RESTART'&&!this.engine&&!!this.bundle.run&&this.bundle.run.rulesVersion!==AppRuntime.rules?.design_rules_version;this.text('confirm',legacyRun?'玩法规则已更新。取消会完整保留旧局；确认后新局使用窄杯自动落料，旧纪录与设置保留。':'确认重新开始？未保存进度将按最近完整保存恢复。',375,930,26);
     this.button('yes','确认',60,790,270,96,()=>this.screen==='CONFIRM_RESTART'?void this.restartConfirmed():void this.returnToMenuConfirmed());
     this.button('no','取消',420,790,270,96,()=>this.closeModal());}
-  private renderResults():void{this.themePanel('ui_panel_results',375,720,650,1000,true);const r=this.bundle.lastResult;const s=this.engine?.snapshot();if((r?.score??s?.score??0)>this.runBestScoreAtStart)this.themeSprite('ui_badge_record',375,1140,170,85);this.text('result-title',r?.reason==='SPILLED'?'小料洒出来了':'这杯加满了',375,1050,44);
-    this.text('result-score',`得分 ${r?.score??s?.score??0}  ·  最高等级 ${r?.maxLevel??s?.maxLevel??1}`,375,940,30);
-    this.text('result-drops',`投放 ${r?.dropIndex??s?.dropIndex??0} 次  ·  夹出 ${r?.baseUsed??s?.shake.baseUsed??0}/2`,375,875,24);
+  private renderResults():void{
+    this.themePanel('ui_panel_modal',375,715,650,1030,true);
+    const r=this.bundle.lastResult;const s=this.engine?.snapshot();
+    if((r?.score??s?.score??0)>this.runBestScoreAtStart)this.themeSprite('ui_badge_record',375,1128,170,85);
+    this.text('result-title',r?.reason==='SPILLED'?'小料洒出来了':'这杯加满了',375,1042,44);
+    this.text('result-score',`得分 ${r?.score??s?.score??0}  ·  最高等级 ${r?.maxLevel??s?.maxLevel??1}`,375,938,30);
+    this.text('result-drops',`投放 ${r?.dropIndex??s?.dropIndex??0} 次  ·  夹出 ${r?.baseUsed??s?.shake.baseUsed??0}/2`,375,874,24);
     const tg=r?.topGenerated??s?.topGenerated??{pudding:0,taro:0,mochi:0};
-    this.text('result-topgen',`布丁 ${tg.pudding}  ·  芋泥 ${tg.taro}  ·  麻薯 ${tg.mochi}`,375,815,24,new Color(103,63,38));
-    this.text('save-status',this.resultSaved?'已保存':this.resultError||'正在保存结算…',375,750,22,this.resultSaved?new Color(49,114,72):new Color(160,74,41));
-    this.button('again','再来一杯',160,650,430,96,()=>void this.restartConfirmed());this.button('menu','回菜单',160,510,430,96,()=>{this.screen='MENU';this.engine?.dispose();this.engine=null;this.clock=null;this.world?.destroy();this.render();});
+    this.text('result-topgen',`布丁 ${tg.pudding}  ·  芋泥 ${tg.taro}  ·  麻薯 ${tg.mochi}`,375,816,24,new Color(103,63,38));
+    this.text('save-status',this.resultSaved?'已保存':this.resultError||'正在保存结算…',375,762,21,this.resultSaved?new Color(49,114,72):new Color(160,74,41));
+    this.labels.get('save-status')?.node.getComponent(UITransform)?.setContentSize(560,64);
+    const saveLabel=this.labels.get('save-status');if(saveLabel){saveLabel.overflow=Label.Overflow.CLAMP;saveLabel.lineHeight=27;}
+    if(this.shareNotice)this.text('share-status',this.shareNotice,375,712,20,new Color(160,74,41));
+    this.button('again','再来一杯',160,640,430,96,()=>void this.restartConfirmed());
+    this.button('menu','回菜单',160,500,430,96,()=>{this.screen='MENU';this.engine?.dispose();this.engine=null;this.clock=null;this.world?.destroy();this.render();});
     if(!this.resultSaved&&this.activeSaveRepository())this.button('retry-save','重试保存',160,370,430,96,()=>void this.retryResultSave());
-    if(this.resultSaved)this.button('rank-results','全服排行',160,370,430,96,()=>this.openRanking('RESULTS'));}
+    if(this.resultSaved){
+      if(this.platformPresentation)this.button('share-results','分享给好友',160,370,430,96,()=>{this.shareNotice='';const message=this.platformPresentation?.shareResult();if(message){this.shareNotice=message;this.render();}});
+      this.button('rank-results',this.platformPresentation?'好友排行':'全服排行',160,this.platformPresentation?250:370,430,96,()=>this.openRanking('RESULTS'));
+    }
+  }
   private rankService(): ClassicLeaderboardService | null {
     return createClassicLeaderboard();
+  }
+  private platformRankTheme(): PlatformRankTheme {
+    const nodeOf = (parent: object): Node => parent as Node;
+    const place = (node: Node, rect: RankRect): void => node.setPosition(rect.x - 375 + rect.width / 2, rect.y - 667 + rect.height / 2, 0);
+    return {
+      background: parent => {
+        const image = this.themeSprite('bg_brand', 375, 667, 750, 1334, nodeOf(parent));
+        if (image) { image.name = 'ScreenBackground:bg_brand'; this.coverBackground(image, 'bg_brand'); }
+      },
+      panel: (parent, rect, modal = false) => {
+        const id = modal ? 'ui_panel_modal' : 'ui_panel_results';
+        this.themeSprite(id, rect.x + rect.width / 2, rect.y + rect.height / 2, rect.width, rect.height, nodeOf(parent));
+      },
+      text: (parent, value, rect, fontSize, tone = 'primary') => {
+        const textNode = new Node(`RankText:${value.slice(0, 12)}`); nodeOf(parent).addChild(textNode); place(textNode, rect);
+        textNode.addComponent(UITransform).setContentSize(rect.width, rect.height);
+        const label = textNode.addComponent(Label); label.string = value; label.fontSize = fontSize; label.lineHeight = fontSize + 8;
+        label.color = tone === 'muted' ? new Color(133, 99, 73) : new Color(103, 58, 32);
+        label.isBold = tone !== 'muted'; label.horizontalAlign = Label.HorizontalAlign.CENTER; label.verticalAlign = Label.VerticalAlign.CENTER;
+        label.overflow = Label.Overflow.SHRINK; label.enableWrapText = true;
+        return { setText: next => { if (label.isValid) label.string = next; } };
+      },
+      button: (parent, title, rect, action, icon) => {
+        const button = new Node(`RankButton:${title}`); nodeOf(parent).addChild(button); place(button, rect);
+        button.addComponent(UITransform).setContentSize(rect.width, rect.height);
+        if (this.art.getLoadedVariant('ui_btn_secondary_normal')) this.art.createSprite(button, 'ui_btn_secondary_normal', rect.width, rect.height, true);
+        else { const graphic = button.addComponent(Graphics); graphic.fillColor = new Color(255, 236, 210); graphic.roundRect(-rect.width / 2, -rect.height / 2, rect.width, rect.height, 22); graphic.fill(); }
+        let labelNode: Node;
+        if (icon && this.art.getLoadedVariant(`ui_icon_${icon}`)) {
+          const badge = this.art.createSprite(button, `ui_icon_${icon}`, 34, 34, true); badge.setPosition(-rect.width / 2 + 29, 0, 0);
+          labelNode = new Node('Label'); button.addChild(labelNode); labelNode.setPosition(17, 0, 0);
+        } else { labelNode = new Node('Label'); button.addChild(labelNode); }
+        labelNode.addComponent(UITransform).setContentSize(rect.width - (icon ? 52 : 16), rect.height - 10);
+        const label = labelNode.addComponent(Label); label.string = title; label.fontSize = 25; label.lineHeight = 32;
+        label.color = new Color(103, 58, 32); label.isBold = true; label.overflow = Label.Overflow.SHRINK;
+        button.on(Node.EventType.TOUCH_END, action, this);
+      },
+    };
   }
   private rankLocalBest(): number {
     const best = this.bundle.profile.classicRankBest;
@@ -992,6 +848,32 @@ export class GameRoot extends Component {
   }
   private openRanking(returnTo: RankPage['returnTo']): void {
     if (this.screen !== returnTo || this.loading) return;
+    if (this.platformPresentation) {
+      this.platformRankDispose?.();
+      this.platformRankDispose=null;
+      this.platformRankNode?.destroy();
+      this.platformRankNode=null;
+      this.platformRankActive=true;
+      const node=new Node('FriendRankPanel');
+      this.node.addChild(node);
+      node.setSiblingIndex(this.node.children.length-1);
+      this.platformRankNode=node;
+      try {
+        this.platformRankDispose=this.platformPresentation.openLeaderboard(node,{
+          score:this.rankLocalBest(),rulesVersion:AppRuntime.rules?.design_rules_version??'unknown',
+          onClose:()=>{this.platformRankActive=false;this.platformRankDispose?.();this.platformRankDispose=null;this.platformRankNode?.destroy();this.platformRankNode=null;},
+          theme:this.platformRankTheme(),
+        });
+      } catch (error) {
+        this.platformRankActive=false;
+        this.platformRankDispose=null;
+        if(node.isValid)node.destroy();
+        this.platformRankNode=null;
+        this.notice=`好友排行暂时无法打开：${String(error).slice(0,120)}`;
+        this.render();
+      }
+      return;
+    }
     const page: RankPage = { returnTo, rows: [], listStatus: '', selfStatus: '', submitStatus: '', loading: false, confirming: false };
     this.rankPage = page;
     this.screen = 'RANKING';
@@ -1104,7 +986,7 @@ export class GameRoot extends Component {
       this.engine?.dispose();this.engine=null;this.adapter=null;const adapter=this.createWorld();let engine:RunEngine;
       try{engine=new RunEngine(adapter,AppRuntime.rules!,snapshot.runId,snapshot.rng.state,snapshot,this.reviveOptions());}catch(error){adapter.dispose();throw error;}
       this.adapter=adapter;this.engine=engine;this.baseTick=snapshot.tick;this.clock=new FixedClock(AppRuntime.rules!.physics.fixed_hz,AppRuntime.rules!.physics.max_catchup_steps,()=>this.advanceRunTick());this.clock.pause();
-      this.bundle={...this.bundle,profile:{...this.bundle.profile,activeRunId:failedRunId},run:engine.snapshot()};this.recoveryUsedRunId=failedRunId;this.pauseOwners.clear();this.bindRewardedShake();this.bindSpillRevive();this.screen=engine.spillPending?'REVIVE':'PAUSED';this.notice=engine.spillPending?'已恢复洒出局面：可观看广告复活一次，或结束本局。':'已恢复本页最近完整局面；点击“继续游戏”后再操作。';this.render();
+      this.bundle={...this.bundle,profile:{...this.bundle.profile,activeRunId:failedRunId},run:engine.snapshot()};this.recoveryUsedRunId=failedRunId;this.pauseOwners.clear();const legacySpill=!!engine.spillPending;if(legacySpill)engine.declineRevive();this.screen=legacySpill?'RESULTS':'PAUSED';this.notice=legacySpill?'洒出局已正常结算。':'已恢复本页最近完整局面；点击“继续游戏”后再操作。';this.render();
     }catch(error){this.clock?.pause();this.screen='ERROR';this.notice=`恢复未完成，请返回菜单；已有存档未覆盖。错误编号 PHYSICS_RECOVERY_FAILED ${String(error).slice(0,120)}`;this.render();}
     finally{if(this.isOwner()&&owner===this.ownerEpoch)this.loading=false;}
   }
@@ -1122,9 +1004,9 @@ export class GameRoot extends Component {
   private button(id:string,label:string,x:number,y:number,w:number,h:number,action:()=>void):void{this.buttons.push({id,label,rect:{x,y,w,h},action});}
   private refreshHud():void{if(this.screen!=='PLAYING')return;const snap=this.engine?.snapshot();if(!snap)return;BootDiagnostics.mark('playing',`score:${snap.score}`);const score=this.labels.get('score'),next=this.labels.get('next'),danger=this.labels.get('danger'),topgen=this.labels.get('topgen');const bucket=snap.boardType==='assisted'?'assisted':'standard';this.setLabelText(score,`分数 ${snap.score}  ·  纪录 ${this.bundle.profile.bestScoresByRules?.[snap.rulesVersion]?.classic?.[bucket]??0}`);this.setLabelText(next,`当前 ${this.levelName(snap.currentLevel)}  ·  最高 ${this.levelName(snap.maxLevel)}`);this.setLabelText(danger,snap.dangerTicks?`快满了 · ${Math.max(1,3-Math.floor(snap.dangerTicks/60))}`:'同级相遇，合成更大颗');if(topgen){const tg=snap.topGenerated??{pudding:0,taro:0,mochi:0};this.setLabelText(topgen,`布丁 ${tg.pudding}  ·  芋泥 ${tg.taro}  ·  麻薯 ${tg.mochi}`);}if(!this.hudShakeLabel?.isValid)this.hudShakeLabel=this.uiRoot?.getChildByName('P1BButton-shake')?.getChildByName('Label')?.getComponent(Label)??null;this.setLabelText(this.hudShakeLabel,this.shakeControl(snap).label);}
   private setLabelText(label:Label|null|undefined,value:string):void{if(label&&label.string!==value)label.string=value;}
-  private enqueue(kind:'DROP'|'SHAKE',x?:number):void{if(!this.engine||this.screen!=='PLAYING')return;const snap=this.engine.snapshot();if(kind==='SHAKE'&&snap.shake.baseUsed>=2&&Math.max(0,snap.shake.extraGranted-snap.shake.extraUsed)===0){this.openRewardedOffer();return;}const commandId=this.makeUuid();const command:any={kind,runId:snap.runId,commandId,sequence:snap.nextCommandSequence,tick:snap.tick+1};if(kind==='DROP')command.xDu=x??this.previewX;else command.source=snap.shake.baseUsed<2?'base':'rewarded_ad';
+  private enqueue(kind:'DROP'|'SHAKE',x?:number):void{if(!this.engine||this.screen!=='PLAYING')return;const snap=this.engine.snapshot();if(kind==='SHAKE'&&snap.shake.baseUsed>=2){this.notice='本局夹出次数已用完';this.render();return;}const commandId=this.makeUuid();const command:any={kind,runId:snap.runId,commandId,sequence:snap.nextCommandSequence,tick:snap.tick+1};if(kind==='DROP')command.xDu=x??this.previewX;else command.source='base';
     const result=this.engine.dispatch({command,ownerEpoch:snap.epoch});if(!result.ok){this.notice=result.error.message;this.render();return;}if(this.probeMode()==='full')this.commands.append(command);}
-  private enqueueRemove(targetEntityId:number,source:'base'|'rewarded_ad'):void{
+  private enqueueRemove(targetEntityId:number,source:'base'):void{
     if(!this.engine||this.screen!=='PLAYING')return;const snap=this.engine.snapshot();
     const commandId=this.makeUuid();const command:any={kind:'REMOVE',runId:snap.runId,commandId,sequence:snap.nextCommandSequence,tick:snap.tick+1,targetEntityId,source};
     const result=this.engine.dispatch({command,ownerEpoch:snap.epoch});if(!result.ok){this.notice=result.error.message;this.render();return;}
@@ -1139,13 +1021,22 @@ export class GameRoot extends Component {
   private onMouseUp(event:any):void{if(Date.now()<this.ignoreMouseUntil)return;if(this.primaryPointer===-1)this.endPointer(event);}
   private updatePressedState(event:any):void{if(this.pointerKind!=='ui'||!this.startedInButton)return;const b=this.buttons.find(v=>v.id===this.startedInButton),p=this.point(event);if(b)this.setButtonState(b.id,this.contains(b.rect,p.x,p.y)?'pressed':'normal');}
   private inDropBand(p:{x:number;y:number}):boolean{return p.x>=80&&p.x<=670&&p.y>=180&&p.y<=320;}
-  private beginPointer(event:any,id:number):void{if(this.primaryPointer!==null)return;const p=this.point(event);
+  private beginPointer(event:any,id:number):void{if(this.primaryPointer!==null||this.platformRankActive)return;const p=this.point(event);
     if(this.overlayVisible){const hit=this.overlayButtons.find(b=>this.contains(b.rect,p.x,p.y));this.primaryPointer=id;this.pointerKind='overlay';this.startedInOverlay=hit?.id??null;return;}
     const hit=this.buttons.find(b=>this.contains(b.rect,p.x,p.y));this.primaryPointer=id;
     if(hit){this.pointerKind='ui';this.startedInButton=hit.id;void this.effects?.play('tap',p.x,p.y,`button:${hit.id}`,this.reducedMotion);if(hit.enabled!==false)this.setButtonState(hit.id,'pressed');return;}
     if(this.pickOutMode){const ingHit=this.hitIngredient(p);this.pointerKind='pickout';this.pickOutStartIng=ingHit;return;}
     if(this.screen==='PLAYING'&&this.hitCup(p)){this.pointerKind='cup';const snap=this.engine!.snapshot();this.cupPointerStartX=p.x;this.cupPointerStartOffset=snap.cupMotion.offsetXDu;return;}this.pointerKind='ui';this.startedInButton=null;}
-  private hitCup(p:{x:number;y:number}):boolean{const cup=AppRuntime.rules!.cup,cx=cup.center_x_du+(this.engine?.snapshot().cupMotion.offsetXDu??0),x=Math.abs(p.x-cx);if(p.y>=180&&p.y<=340)return x<=cup.bottom_width_du/2+16;if(p.y<360||p.y>720)return false;const half=cup.bottom_width_du/2+(p.y-360)*(cup.top_width_du-cup.bottom_width_du)/(2*640);return x<=half+16;}
+  private hitCup(p:{x:number;y:number}):boolean{
+    // The visible classic cup art spans roughly 340..1004 DU; keep the touch
+    // trapezoid on that silhouette instead of stopping at 720 DU.
+    const cup=AppRuntime.rules!.cup,cx=cup.center_x_du+(this.engine?.snapshot().cupMotion.offsetXDu??0),x=Math.abs(p.x-cx);
+    const bottom=cup.inner_bottom_y_du-20,top=cup.inner_top_y_du+4;
+    if(p.y<bottom||p.y>top)return false;
+    const t=Math.max(0,Math.min(1,(p.y-cup.inner_bottom_y_du)/(cup.inner_top_y_du-cup.inner_bottom_y_du)));
+    const half=cup.bottom_width_du/2+(cup.top_width_du-cup.bottom_width_du)/2*t;
+    return x<=half+18;
+  }
   private hitIngredient(p:{x:number;y:number}):number|null{
     if(!this.engine)return null;const snap=this.engine.snapshot();const centerX=AppRuntime.rules!.cup.center_x_du+snap.cupMotion.offsetXDu;
     let best:number|null=null,bestDist=Infinity;
@@ -1178,7 +1069,7 @@ export class GameRoot extends Component {
   private async restoreRun():Promise<void>{if(this.loading||!this.bundle.run)return;this.runBestScoreAtStart=this.bundle.profile.bestScoresByRules?.[this.bundle.run.rulesVersion]?.classic?.standard??this.bundle.profile.bestScores[this.bundle.run.stageId]?.standard??0;if(this.bundle.run.rulesVersion!==AppRuntime.rules?.design_rules_version){this.notice='这是旧杯型的未完成局，已保留但不会载入新杯。确认开始新杯后才替换。';this.render();return;}this.loading=true;this.screen='PAUSED';this.render();const owner=++this.ownerEpoch,trace=this.startupTraceId=AppRuntime.startup.beginTrace(owner),artBudget=this.art.beginLoadScope(owner,trace,15000,'GAME_ART');
     try{const stored=await this.repo.readBundle();if(!this.isOwner()||owner!==this.ownerEpoch)return;if(!stored.ok)throw new Error(stored.error.message);if(!stored.data.envelope)throw new Error('没有可续局档案');this.bundle=stored.data.envelope.payload;this.bundleRevision=stored.data.envelope.revision;
       AppRuntime.startup.stage('GAME_ART','start',{assetId:`count:${this.art.catalog.ids.length}`},owner,trace);await this.loadGameArt();if(!this.isOwner()||owner!==this.ownerEpoch)return;this.art.settleLoadScope(artBudget);AppRuntime.startup.stage('GAME_ART','ok',{assetId:`loaded:${this.art.loadedCount}`},owner,trace);const rules=AppRuntime.rules!;const run=this.bundle.run!;this.adapter=this.createWorld();this.engine=new RunEngine(this.adapter,rules,run.runId,run.rng.state,run,this.reviveOptions());this.engine.setTimingDiagnostics(this.probeMode()!=='off');this.baseTick=run.tick;this.clock=new FixedClock(rules.physics.fixed_hz,rules.physics.max_catchup_steps,()=>this.advanceRunTick());this.clock.pause();this.pauseOwners=new Set(['RESTORING']);
-      this.pauseOwners.delete('RESTORING');if(HostLifecycleCoordinator.snapshot().resumeRequired)this.pauseOwners.add('RESUME_REQUIRED');this.failureContext=null;this.attemptedRunId=null;this.pendingStart=null;this.screen=this.engine.spillPending?'REVIVE':'PAUSED';this.notice=this.engine.spillPending?'已恢复洒出局面：可观看广告复活一次，或结束本局。':'已从最近完整保存恢复；点击“继续”后才推进。';this.bindRewardedShake();this.bindSpillRevive();this.render();if(!this.renderFailureShown)this.hideOverlay();AppRuntime.startup.stage('HUD_READY','ok',{assetId:`screen:${this.screen}`},owner,trace);
+      this.pauseOwners.delete('RESTORING');if(HostLifecycleCoordinator.snapshot().resumeRequired)this.pauseOwners.add('RESUME_REQUIRED');this.failureContext=null;this.attemptedRunId=null;this.pendingStart=null;const legacySpill=!!this.engine.spillPending;if(legacySpill)this.engine.declineRevive();this.screen=legacySpill?'RESULTS':'PAUSED';this.notice=legacySpill?'洒出局已正常结算。':'已从最近完整保存恢复；点击“继续”后才推进。';this.render();if(!this.renderFailureShown)this.hideOverlay();AppRuntime.startup.stage('HUD_READY','ok',{assetId:`screen:${this.screen}`},owner,trace);
     }catch(error){this.art.cancelScope(this.startupErrorCode(error),artBudget);if(this.isOwner()&&owner===this.ownerEpoch){const code=this.startupErrorCode(error);AppRuntime.startup.stage('GAME_ART','error',{code,error},owner,trace);this.showStartupFailure(code,String(error),trace,'RESTORE');}}finally{if(this.isOwner()&&owner===this.ownerEpoch)this.loading=false;}}
   private async persistSettings():Promise<void>{const repository=this.activeSaveRepository();if(!repository){this.notice='设置仅保存在当前页面内存中。';return;}if(this.saveInFlight){this.settingsDirty=true;return;}const task=this.beginSaveTask();if(task===null){this.settingsDirty=true;return;}const owner=this.ownerEpoch,expectedRevision=this.bundleRevision,expectedRunId=this.bundle.run?.runId??null;
     const profile={...this.bundle.profile,settings:{...this.bundle.profile.settings,dropMode:this.mode,reducedMotion:this.reducedMotion},revision:this.bundle.profile.revision+1};const next={...this.bundle,profile};

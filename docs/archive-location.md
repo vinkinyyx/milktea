@@ -1,5 +1,15 @@
 # 文档与构建归档
 
+## 2026-11-29 微信候选与证据清理
+
+清理将 27 项旧版本从项目内移出（3,312 个文件，191,468,633 字节），归档位于 `D:/Workspace/TapTap/_cleanup-backups/奶茶挤挤-20261129-build-cleanup`，保留原相对路径。项目内文件数从 63,200 降到 16,615，占用从 2.60 GB 降到 1.09 GB。
+
+- 归档：微信中间候选 `20261129-wechat-v1-01` 至 `v1-07`、`v1-09`、`v1-10`、`v1-11`、`v1-13`、`v1-14` 的包体与证据；`build-artifacts/cocos-p1b-build/20261129-wechat-qa-web-c`；`build-artifacts/qa-wechat-review`；`output/playwright/20261108-classic-leaderboard-web-01|02|03`。
+- 直接删除、不承诺恢复：`build-artifacts/cocos-p1b-build-source`（19 份隔离源码副本）、`build-artifacts/rewarded-tests`（12 个临时工作区）、`common/tools/__pycache__`、`platforms/wechat/tools/__pycache__`、空目录 `.screenshots` 与 `build-artifacts/document-export`，共 43,275 个文件、1,428,459,392 字节，均可由现用源码与构建/回归脚本重建。
+- 保留：最终微信候选 `20261129-wechat-v1-15`（ZIP SHA-256 复核一致）、整改基线 `v1-12`、被 `next-iteration-review-design.md` 引用的 `v1-08`；杯体拖动改前/改后对照 `20261129-wechat-qa-web-a|b`；当前 TapTap、抖音与 Web 候选；`common/assets`、`common/assets2`、`common/assets/library`、`common/audio` 原稿与许可证；软著申请材料与源码。
+
+[执行记录](../evidence/maintenance/20261129-build-cleanup/execution.jsonl) · [汇总](../evidence/maintenance/20261129-build-cleanup/summary.json)
+
 ## 2026-11-18 文档合并
 
 59 份整理前的 Markdown、HTML 和 CSV 已按原相对路径迁至 [项目历史档案](../archive/docs/20261118/README.md)，迁移后逐项核对 SHA256。生成的图像台账和 SVG 保留在原位置。活跃文档从 [分类索引](README.md) 进入。旧作者用语、旧状态、命令和链接在原文中保留供追溯。

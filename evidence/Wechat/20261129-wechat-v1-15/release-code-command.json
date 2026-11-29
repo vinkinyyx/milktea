@@ -1,0 +1,9 @@
+{
+  "command": [
+    "node.exe",
+    "D:\\Workspace\\TapTap\\奶茶挤挤\\common\\tools\\strip_p1c_release_debug.cjs",
+    "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-p1b-build-source\\20261129-wechat-v1-15",
+    "D:\\Workspace\\TapTap\\奶茶挤挤\\evidence\\Wechat\\20261129-wechat-v1-15\\release-code-staging.json"
+  ],
+  "cwd": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-p1b-build-source\\20261129-wechat-v1-15"
+}

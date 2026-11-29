@@ -1,0 +1,8 @@
+{
+  "gameName": "奶茶挤挤",
+  "appId": "wx71e5cb7fdb6c766e",
+  "orientation": "portrait",
+  "buildTarget": "wechatgame",
+  "version": "0.0.1",
+  "note": "好友榜仅使用 classicRankBest。"
+}

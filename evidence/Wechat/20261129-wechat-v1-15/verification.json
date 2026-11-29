@@ -1,0 +1,135 @@
+{
+  "buildId": "20261129-wechat-v1-15",
+  "baselineBuildId": "20261129-wechat-v1-12",
+  "platform": "wechat",
+  "appId": "wx71e5cb7fdb6c766e",
+  "compileType": "game",
+  "orientation": "portrait",
+  "openDataContext": "openDataContext",
+  "subpackages": ["classic (subpackages/classic/)"],
+  "status": "LOCAL_BUILD_PASS_HOST_PENDING",
+  "package": {
+    "path": "build-artifacts/cocos-wechat-minigame-build/20261129-wechat-v1-15/wechat-minigame.zip",
+    "bytes": 3221018,
+    "sha256": "cb651001c3f1d878f3717af19772b7cfa199c31070519edab4c12f07dae63632"
+  },
+  "packageRoot": "build-artifacts/cocos-wechat-minigame-build/20261129-wechat-v1-15/wechatgame",
+  "sizes": {
+    "mainPackageBytes": 4146184,
+    "mainLimitBytes": 4194304,
+    "mainHeadroomBytes": 48120,
+    "classicSubpackageBytes": 1006738,
+    "uncompressedBytes": 5152922,
+    "fileCount": 213
+  },
+  "hashes": {
+    "openDataSourceSha256": "35814ea916ad1f24d50ac45aa0b2945ac8750401d12a8eda3025f89ed94804a9",
+    "openDataPackagedSha256": "35814ea916ad1f24d50ac45aa0b2945ac8750401d12a8eda3025f89ed94804a9",
+    "sourceManifestCount": 324,
+    "sourceManifestSha256": "45536450ccdb2550f31fd04d6b42382fa2b73c14ede04e55618fd0f03128826f"
+  },
+  "checks": {
+    "typecheck": "PASS",
+    "hostUtf8Gate": "PASS (110 samples / 660 comparisons)",
+    "openDataRegression": "PASS 16/16",
+    "sharedRegression": "PASS 211/211",
+    "designConfigMirror": "PASS",
+    "clientContractsMirror": "PASS",
+    "runtimeArt": "PASS",
+    "appIdReadback": "PASS",
+    "buildIdInPackage": "PASS (assets/main/index.js)",
+    "openDataHashMatch": "PASS"
+  },
+  "issueStatus": {
+    "WX-01": {
+      "status": "FIXED_LOCAL",
+      "evidence": "本人读取改用顶层 KVDataList；官方结构模拟已托管 300、本机 120 时写入次数为 0；异常形状本次未写入。",
+      "artifacts": [
+        "checks-open-data.log",
+        "open-data-preview/new-01-ranked.png",
+        "open-data-preview/new-03-submit-result.png",
+        "open-data-preview/old-03-submit-result.png"
+      ]
+    },
+    "WX-02": {
+      "status": "FIXED_LOCAL",
+      "evidence": "单一可见状态；读取失败保留旧行；写入被接受与回读确认分开显示；空榜隐藏表头。",
+      "artifacts": [
+        "open-data-preview/new-04-empty.png",
+        "open-data-preview/new-05-error.png",
+        "open-data-preview/new-06-confirmed.png"
+      ]
+    },
+    "WX-03": {
+      "status": "FIXED_LOCAL",
+      "evidence": "每次打开独立会话；关闭后重开立即发出第二次读取；旧面板和关闭后的迟到回调被丢弃；读 5s / 写 8s 超时经模拟时钟验证。",
+      "artifacts": ["checks-open-data.log"]
+    },
+    "WX-04": {
+      "status": "FIXED_LOCAL",
+      "evidence": "可见按钮与实际命中矩形同源；空表头隐藏；分页为可见按钮；Cocos viewport 触摸映射经 16 号用例验证。",
+      "artifacts": ["open-data-preview/new-02-menu.png", "checks-open-data.log"]
+    },
+    "WX-05": {
+      "status": "FIXED_LOCAL",
+      "evidence": "关闭先发 close，随后在 finally 销毁节点；共享 GameRoot 打开榜单加同步异常回退并恢复输入拦截。",
+      "artifacts": ["checks-211.log"]
+    },
+    "WX-06": {
+      "status": "CODE_FIXED_RECEIVER_UNVERIFIED",
+      "evidence": "两处分享均省略 path；列表分享 imageUrl 使用包根相对路径。接收方真实打开需账号和设备。",
+      "artifacts": ["result.json"]
+    },
+    "WX-07": {
+      "status": "WEB_PASS_HOST_PENDING",
+      "evidence": "改前 Web 对照（v1-12 源码）从 850 DU 起拖目标与杯体均保持 0，420 DU 起拖到 110 DU；改后 375x667 触摸从 850 DU 与 1000 DU 起拖均响应（850 DU 目标 110 DU、杯体约 109.3 DU），420/700/350 DU 同样响应，300 DU 不响应。首拖时小料 0–1 颗，多料阶段 6–8 颗；P95 帧间隔 18ms，单步跟随误差中位约 8–9 DU、最大 12.6 DU；worldId 保持 1，saveRevision 随自动落料推进。未出现表现阶梯，故未加插值。",
+      "artifacts": [
+        "web-drag/850-before-vs-after.png",
+        "web-drag/before/frames-850.gif",
+        "web-drag/before/before-cup-drag-probe.json",
+        "web-drag/frames-850.gif",
+        "web-drag/frames-420.gif",
+        "web-drag/frames-full-850.gif",
+        "web-drag/frames-850-before-after.png",
+        "web-drag/web-cup-drag-probe.json"
+      ]
+    },
+    "WX-08": {
+      "status": "WEB_PASS_HOST_PENDING",
+      "evidence": "375x667、390x844、360x800 三档结算页均给保存状态独立行；长错误改为两行可读文案并设置 CLAMP，未压住操作按钮。",
+      "artifacts": [
+        "results-layout/results-375x667.png",
+        "results-layout/results-390x844.png",
+        "results-layout/results-360x800.png",
+        "results-layout/results-error-375x667.png"
+      ]
+    }
+  },
+  "unverified": [
+    {
+      "id": "SIMULATOR_STATES",
+      "detail": "微信开发者工具在非交互会话中启动后退出；CLI 服务端口未启用。拒绝授权、设置后回流、空榜、有榜、确认、错误状态的同包模拟器截图未取得。",
+      "needed": "在已登录的微信开发者工具打开 packageRoot，启用服务端口或人工导出六种状态截图。"
+    },
+    {
+      "id": "TWO_FRIEND_ACCOUNTS",
+      "detail": "未取得两个互为好友的微信账号，无法核对真实上榜、本人回读、低分保护、撤下和对端刷新。",
+      "needed": "两个互为微信好友且可登录小游戏的体验账号。"
+    },
+    {
+      "id": "SHARE_RECEIVER",
+      "detail": "右上角菜单与结算页分享卡片已按要求省略 path，未由接收方真实打开。",
+      "needed": "至少一个接收方账号，记录卡片标题、图片和打开后的游戏入口。"
+    },
+    {
+      "id": "REAL_DEVICE_DRAG",
+      "detail": "杯体拖动已在 Web 对照包验证，微信开发者工具、iOS、Android 未测；开放数据域触摸使用 clientX/clientY 配合 Cocos viewport 换算，宿主是否二次换算未在真机记录。",
+      "needed": "安装 v1-15 的 iPhone 与 Android 手机，各记录空杯和多料拖动视频与帧数据，并抓取 viewport、Canvas 尺寸、原始触点和换算后坐标。"
+    }
+  ],
+  "notes": [
+    "creatorExitCode=36 为本机 Creator 3.8.8 构建成功后的既有退出码；build 脚本以产物、typecheck、开放数据回归和 host-utf8 门禁判定通过。",
+    "v1-14 与更早的 v1-13 为本地中间候选，最终验收以 v1-15 为准。",
+    "本轮未上传、未提审、未修改线上配置。"
+  ]
+}

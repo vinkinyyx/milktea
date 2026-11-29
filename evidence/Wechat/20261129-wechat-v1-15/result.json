@@ -1,0 +1,71 @@
+{
+  "buildId": "20261129-wechat-v1-15",
+  "platform": "wechat",
+  "status": "LOCAL_BUILD_PASS_HOST_PENDING",
+  "startedAt": "2026-11-29T22:44:52.285541+08:00",
+  "originalProject": "D:\\Workspace\\TapTap\\奶茶挤挤\\common\\game",
+  "stagedProject": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-p1b-build-source\\20261129-wechat-v1-15",
+  "output": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-wechat-minigame-build\\20261129-wechat-v1-15\\wechatgame",
+  "appId": "wx71e5cb7fdb6c766e",
+  "version": "0.0.1",
+  "creator": "C:\\ProgramData\\cocos\\editors\\Creator\\3.8.8\\CocosCreator.exe",
+  "buildTarget": "wechatgame",
+  "sourceManifestCount": 324,
+  "sourceManifestSha256": "45536450ccdb2550f31fd04d6b42382fa2b73c14ede04e55618fd0f03128826f",
+  "release-assetsExitCode": 0,
+  "release-codeExitCode": 0,
+  "open-data-regressionExitCode": 0,
+  "typecheckExitCode": 0,
+  "host-utf8-gateExitCode": 0,
+  "hostUtf8Gate": {
+    "status": "PASS",
+    "source": "D:/Workspace/TapTap/奶茶挤挤/build-artifacts/cocos-p1b-build-source/20261129-wechat-v1-15/assets/scripts/core/Sha256.ts",
+    "sourceSha256": "c3e14dbc9230f8cce5e0747ea9e79a73f515dcc654023ef0a4f04509590c2b72",
+    "hostModes": [
+      "native",
+      "missing",
+      "null",
+      "object",
+      "nonConstructible",
+      "throwing"
+    ],
+    "samples": 110,
+    "comparisons": 660
+  },
+  "creatorExitCode": 36,
+  "projectConfigAppId": "wx71e5cb7fdb6c766e",
+  "compileType": "game",
+  "gameJson": {
+    "deviceOrientation": "portrait",
+    "networkTimeout": {
+      "request": 5000,
+      "connectSocket": 5000,
+      "uploadFile": 5000,
+      "downloadFile": 500000
+    },
+    "subpackages": [
+      {
+        "name": "classic",
+        "root": "subpackages/classic/"
+      }
+    ],
+    "openDataContext": "openDataContext"
+  },
+  "openDataContextEntry": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-wechat-minigame-build\\20261129-wechat-v1-15\\wechatgame\\openDataContext\\index.js",
+  "shareCard": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-wechat-minigame-build\\20261129-wechat-v1-15\\wechatgame\\share-card.png",
+  "package": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-wechat-minigame-build\\20261129-wechat-v1-15\\wechat-minigame.zip",
+  "packageBytes": 3221018,
+  "packageSha256": "cb651001c3f1d878f3717af19772b7cfa199c31070519edab4c12f07dae63632",
+  "uncompressedBytes": 5152922,
+  "mainPackageBytes": 4146184,
+  "subpackages": [
+    {
+      "name": "classic",
+      "root": "subpackages/classic/"
+    }
+  ],
+  "fileCount": 213,
+  "packageRoot": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-wechat-minigame-build\\20261129-wechat-v1-15\\wechatgame",
+  "originalSourceChanges": [],
+  "finishedAt": "2026-11-29T22:46:01.439721+08:00"
+}

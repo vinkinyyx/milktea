@@ -1,15 +1,11 @@
 # 微信小游戏接入
 
-当前状态为接口预留。[runtime/index.ts](../runtime/index.ts) 提供可装入隔离副本的 createPlatform，宿主识别默认返回 false。微信存档、广告、排行榜和包体构建均待接入。
+《奶茶挤挤》微信首版提供微信本地存档、同玩好友排行榜与微信转发。实现和独立构建入口位于 `runtime/`、`open-data/` 与 `tools/`。最终本地候选为 `20261129-wechat-v1-16`，包体清单、回归记录和未验项按 buildId 保存在仓库根 `build-artifacts/`、`evidence/Wechat/`；体验权限与双账号真机回读仍需实际账号和微信客户端完成。
 
-| 能力 | 接入位置 |
-| --- | --- |
-| 宿主识别与本地存档 | 实现 PlatformAdapter.matchesHost 和 storage，绑定微信宿主的同步存储并复用共用双槽存档 |
-| 激励视频与复活 | 实现 PlatformAdapter.rewardedAd，通过共用 IRewardedAdProvider 返回真实状态；完整观看的宿主回执才能进入奖励流程 |
-| 排行榜 | 实现 PlatformAdapter.leaderboard，按实际获批能力选择展示方案；没有平台能力时保留本机纪录 |
-| 配置与打包 | 把微信 AppID 和平台策略放在本平台目录，由独立构建入口装入微信 runtime；使用 Creator 3.8 的 wechatgame 目标 |
-| 验收 | 微信开发者工具导入、真机开局和续局，按已启用能力验收广告与榜单 |
+- [微信首版技术设计](development-design.md) 包含共享层边界、微信目录职责、好友榜协议、隐私与分享行为、构建及验收。
+- [好友排行榜界面精简改版说明](friend-rank-ui-redesign.md) 基于当前菜单截图，规定与菜单一致的视觉、唯一返回按钮、成绩行内操作和所需素材标准。
+- [微信两轮复核与下一轮改进设计](next-iteration-review-design.md) 记录现有候选问题、改进规格与回归矩阵，附 [给开发负责人的交接提示词](next-iteration-prompt.md)。
+- [个人主体上架清单](release-checklist.md) 包含注册、软著核实、适龄提示、隐私指引、版本审核、两项备案及双方材料。
+- [本地候选与真机待验记录](validation-record.md) 记录 buildId、包体摘要、静态与宿主验收状态。
 
-微信和 TapTap 分别装配。TapTap 使用 wechatgame 作为转换过程中的 Creator 构建目标，微信路线直接生成微信包。
-
-[平台适配合同](../../../common/game/assets/scripts/platform/shared/PlatformAdapter.ts) · [Creator 3.8 小游戏平台文档](https://docs.cocos.com/creator/3.8/manual/zh/editor/publish/publish-mini-game.html)
+微信使用 Cocos Creator 3.8.8 的独立 `wechatgame` 构建，在隔离副本装入本端代码。 [三端构建入口](../../README.md) · [Cocos 微信发布](https://docs.cocos.com/creator/3.8/manual/zh/editor/publish/publish-wechatgame.html)

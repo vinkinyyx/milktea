@@ -1,0 +1,56 @@
+{
+  "buildId": "20261129-wechat-v1-16",
+  "platform": "wechat",
+  "appId": "wx71e5cb7fdb6c766e",
+  "compileType": "game",
+  "status": "LOCAL_BUILD_PASS_HOST_PENDING",
+  "package": {
+    "zip": "wechat-minigame.zip",
+    "bytes": 3222633,
+    "sha256": "b006c3648bf6150fc68a031087daf6ca24a2471b3c38d1eb78a43c27a1fc7097",
+    "uncompressedBytes": 5158980,
+    "fileCount": 213,
+    "mainPackageBytes": 4152242,
+    "mainPackageLimitBytes": 4194304,
+    "subpackageBytes": 1006738
+  },
+  "checks": {
+    "openDataRegression": {
+      "status": "PASS",
+      "checks": 16,
+      "log": "open-data-regression.log",
+      "covers": [
+        "official-kvdata-shape",
+        "low-score-protection",
+        "write-accepted-and-readback",
+        "read-failure-keeps-rows",
+        "session-isolation",
+        "read-write-timeouts",
+        "remove",
+        "empty-state",
+        "paging",
+        "viewport-touch-mapping"
+      ]
+    },
+    "typecheck": { "status": "PASS", "exitCode": 0, "log": "typecheck.log" },
+    "hostUtf8Gate": { "status": "PASS", "samples": 110, "comparisons": 660, "log": "host-utf8-gate.log" },
+    "creator": { "exitCode": 36, "version": "3.8.8", "log": "creator.log" }
+  },
+  "ui": {
+    "change": "榜单按参考图重做：奶油面板、我的成绩卡、上榜/撤下/取消胶囊按钮、头像行、页脚说明、底部返回与翻页；面板高度随内容收紧",
+    "authFix": "wx.authorize 能力缺失不再按用户拒绝处理，只有明确 deny/cancel 才显示未授权",
+    "previews": [
+      "open-data-preview/01-ranked.png",
+      "open-data-preview/02-menu.png",
+      "open-data-preview/03-empty.png",
+      "open-data-preview/04-error.png"
+    ],
+    "previewMethod": "Node 夹具之外用 Chromium headless 渲染同一 open-data/index.js，画布 750×1334，背景使用 bg_brand.jpg；非微信真机截图"
+  },
+  "unverified": [
+    "微信开发者工具模拟器的六种状态与点按",
+    "两个互为好友账号的写入、回读、低分保护、撤下和对端刷新",
+    "分享卡片由接收方真实打开",
+    "iOS/Android 真机拖动、续局与帧数据"
+  ]
+}

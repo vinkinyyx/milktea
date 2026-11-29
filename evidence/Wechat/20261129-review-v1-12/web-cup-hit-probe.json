@@ -1,0 +1,22 @@
+{
+  "build": "20261129-wechat-qa-web-a",
+  "attempts": [
+    {
+      "touchStartYDu": 850,
+      "beforeTargetDu": 0,
+      "beforeCupDu": 0,
+      "heldTargetDu": 0,
+      "heldCupDu": 0,
+      "endCupDu": 0
+    },
+    {
+      "touchStartYDu": 420,
+      "beforeTargetDu": 0,
+      "beforeCupDu": 0,
+      "heldTargetDu": 72,
+      "heldCupDu": 66.39952063560486,
+      "endCupDu": 72.00000286102295
+    }
+  ],
+  "errors": []
+}

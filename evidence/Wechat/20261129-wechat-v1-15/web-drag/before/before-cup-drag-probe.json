@@ -1,0 +1,168 @@
+{
+  "build": "20261129-wechat-qa-web-a",
+  "ingredients": 0,
+  "drags": [
+    {
+      "startYDu": 850,
+      "beforeTargetDu": 0,
+      "beforeCupDu": 0,
+      "heldTargetDu": 0,
+      "heldCupDu": 0,
+      "endCupDu": 0,
+      "responded": false,
+      "samples": [
+        {
+          "tick": 19,
+          "physicalDu": 0,
+          "targetDu": 0,
+          "ingredients": 0,
+          "ms": 7149.599999997765
+        },
+        {
+          "tick": 29,
+          "physicalDu": 0,
+          "targetDu": 0,
+          "ingredients": 0,
+          "ms": 7316.39999999851
+        },
+        {
+          "tick": 38,
+          "physicalDu": 0,
+          "targetDu": 0,
+          "ingredients": 0,
+          "ms": 7466
+        },
+        {
+          "tick": 47,
+          "physicalDu": 0,
+          "targetDu": 0,
+          "ingredients": 0,
+          "ms": 7615.79999999702
+        },
+        {
+          "tick": 57,
+          "physicalDu": 0,
+          "targetDu": 0,
+          "ingredients": 0,
+          "ms": 7782.599999997765
+        },
+        {
+          "tick": 66,
+          "physicalDu": 0,
+          "targetDu": 0,
+          "ingredients": 1,
+          "ms": 7948.79999999702
+        },
+        {
+          "tick": 76,
+          "physicalDu": 0,
+          "targetDu": 0,
+          "ingredients": 1,
+          "ms": 8099.39999999851
+        },
+        {
+          "tick": 86,
+          "physicalDu": 0,
+          "targetDu": 0,
+          "ingredients": 1,
+          "ms": 8265.79999999702
+        },
+        {
+          "tick": 96,
+          "physicalDu": 0,
+          "targetDu": 0,
+          "ingredients": 1,
+          "ms": 8449.39999999851
+        },
+        {
+          "tick": 106,
+          "physicalDu": 0,
+          "targetDu": 0,
+          "ingredients": 1,
+          "ms": 8599.5
+        }
+      ]
+    },
+    {
+      "startYDu": 420,
+      "beforeTargetDu": 0,
+      "beforeCupDu": 0,
+      "heldTargetDu": 110,
+      "heldCupDu": 110,
+      "endCupDu": 110,
+      "responded": true,
+      "samples": [
+        {
+          "tick": 145,
+          "physicalDu": 6.639231741428375,
+          "targetDu": 11,
+          "ingredients": 2,
+          "ms": 9249.29999999702
+        },
+        {
+          "tick": 154,
+          "physicalDu": 15.074074268341064,
+          "targetDu": 22,
+          "ingredients": 2,
+          "ms": 9415.699999999255
+        },
+        {
+          "tick": 163,
+          "physicalDu": 26.0740727186203,
+          "targetDu": 33,
+          "ingredients": 2,
+          "ms": 9565.599999997765
+        },
+        {
+          "tick": 173,
+          "physicalDu": 37.074074149131775,
+          "targetDu": 44,
+          "ingredients": 2,
+          "ms": 9732.699999999255
+        },
+        {
+          "tick": 184,
+          "physicalDu": 50.63923001289368,
+          "targetDu": 55,
+          "ingredients": 3,
+          "ms": 9899.29999999702
+        },
+        {
+          "tick": 194,
+          "physicalDu": 61.63923144340515,
+          "targetDu": 66,
+          "ingredients": 3,
+          "ms": 10066.5
+        },
+        {
+          "tick": 204,
+          "physicalDu": 72.63923287391663,
+          "targetDu": 77,
+          "ingredients": 3,
+          "ms": 10233.5
+        },
+        {
+          "tick": 214,
+          "physicalDu": 81.07407093048096,
+          "targetDu": 88,
+          "ingredients": 3,
+          "ms": 10399.29999999702
+        },
+        {
+          "tick": 223,
+          "physicalDu": 94.6392297744751,
+          "targetDu": 99,
+          "ingredients": 3,
+          "ms": 10549.599999997765
+        },
+        {
+          "tick": 231,
+          "physicalDu": 103.0740737915039,
+          "targetDu": 110,
+          "ingredients": 3,
+          "ms": 10699.099999997765
+        }
+      ]
+    }
+  ]
+}
