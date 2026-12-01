@@ -102,6 +102,7 @@ def main():
         configure_wechat_release_bundles(staged, evidence)
         run("release-code", ["node.exe", str(ROOT / "common/tools/strip_p1c_release_debug.cjs"), str(staged), str(evidence / "release-code-staging.json")], staged, evidence, record)
         run("open-data-regression", ["node.exe", str(PLATFORM / "tools/verify_wechat_open_data.cjs")], ROOT, evidence, record)
+        run("rank-host-regression", ["node.exe", str(PLATFORM / "tools/verify_wechat_rank_host.cjs")], ROOT, evidence, record)
         tsc = staged / "node_modules/typescript/bin/tsc"
         run("typecheck", ["node.exe", str(tsc), "--project", str(staged / "tsconfig.json")], staged, evidence, record)
         utf_log = run("host-utf8-gate", ["node.exe", str(ROOT / "common/tools/verify_host_utf8.cjs"), "--project", str(staged)], staged, evidence, record)
@@ -128,12 +129,12 @@ def main():
         game_json_path = package_root / "game.json"; game_json = json.loads(game_json_path.read_text(encoding="utf-8")); game_json["openDataContext"] = "openDataContext"
         save(game_json_path, game_json)
         shutil.copytree(PLATFORM / "open-data", package_root / "openDataContext")
-        shutil.copyfile(PLATFORM / "materials/wechat-share-card.png", package_root / "share-card.png")
+        shutil.copyfile(PLATFORM / "materials/wechat-share-card.jpg", package_root / "share-card.jpg")
         project_config_path = package_root / "project.config.json"; project_config = json.loads(project_config_path.read_text(encoding="utf-8-sig"))
         if project_config.get("appid") != APP_ID: raise ValueError(f"project.config.json appid mismatch: {project_config.get('appid')!r}")
         if project_config.get("compileType") != "game": raise ValueError(f"expected WeChat mini-game compileType 'game', got {project_config.get('compileType')!r}")
         record.update({"projectConfigAppId": project_config.get("appid"), "compileType": project_config.get("compileType"), "gameJson": game_json,
-                       "openDataContextEntry": str(package_root / "openDataContext/index.js"), "shareCard": str(package_root / "share-card.png")})
+                       "openDataContextEntry": str(package_root / "openDataContext/index.js"), "shareCard": str(package_root / "share-card.jpg")})
         if not (package_root / "openDataContext/index.js").is_file(): raise ValueError("openDataContext/index.js missing")
         active = (staged / "assets/scripts/platform/shared/ActivePlatforms.ts").read_text(encoding="utf-8")
         if "../wechat/index" not in active or "../douyin/" in active or "../taptap/" in active: raise ValueError("staged platform isolation check failed")
@@ -147,7 +148,7 @@ def main():
         with zipfile.ZipFile(zip_path) as archive:
             if archive.testzip() is not None: raise ValueError("candidate ZIP integrity failure")
             entries = archive.infolist()
-            if not {"game.js", "game.json", "project.config.json", "openDataContext/index.js", "share-card.png"} <= set(archive.namelist()): raise ValueError("candidate ZIP missing WeChat entry/resources")
+            if not {"game.js", "game.json", "project.config.json", "openDataContext/index.js", "share-card.jpg"} <= set(archive.namelist()): raise ValueError("candidate ZIP missing WeChat entry/resources")
         all_files = [p for p in package_root.rglob("*") if p.is_file()]
         total = sum(p.stat().st_size for p in all_files)
         subpackages = game_json.get("subPackages", game_json.get("subpackages", []))
@@ -163,7 +164,7 @@ def main():
                        "uncompressedBytes": total, "mainPackageBytes": main_bytes, "subpackages": subpackages, "fileCount": len(entries), "packageRoot": str(package_root),
                        "status": "LOCAL_BUILD_PASS_HOST_PENDING"})
         save(evidence / "package-manifest.json", {p.relative_to(package_root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in package_root.rglob("*") if p.is_file()})
-        platform_files = [p for folder in ("runtime", "open-data", "config", "materials") for p in (PLATFORM / folder).rglob("*") if p.is_file()]
+        platform_files = [p for folder in ("runtime", "open-data", "config", "materials", "tools") for p in (PLATFORM / folder).rglob("*") if p.is_file()]
         save(evidence / "platform-source-manifest.json", {p.relative_to(PLATFORM).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in platform_files})
         save(evidence / "result.json", record)
     except Exception as error:

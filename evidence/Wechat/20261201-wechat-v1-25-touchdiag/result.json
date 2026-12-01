@@ -1,0 +1,72 @@
+{
+  "buildId": "20261201-wechat-v1-25-touchdiag",
+  "platform": "wechat",
+  "status": "LOCAL_BUILD_PASS_HOST_PENDING",
+  "startedAt": "2026-12-01T01:35:53.962500+08:00",
+  "originalProject": "D:\\Workspace\\TapTap\\奶茶挤挤\\common\\game",
+  "stagedProject": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-p1b-build-source\\20261201-wechat-v1-25-touchdiag",
+  "output": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-wechat-minigame-build\\20261201-wechat-v1-25-touchdiag\\wechatgame",
+  "appId": "wx71e5cb7fdb6c766e",
+  "version": "0.0.1",
+  "creator": "C:\\ProgramData\\cocos\\editors\\Creator\\3.8.8\\CocosCreator.exe",
+  "buildTarget": "wechatgame",
+  "sourceManifestCount": 324,
+  "sourceManifestSha256": "179e97917d80585f2994d6e179216e55f00a3b3c3682618df305b3a2ad1e4598",
+  "release-assetsExitCode": 0,
+  "release-codeExitCode": 0,
+  "open-data-regressionExitCode": 0,
+  "rank-host-regressionExitCode": 0,
+  "typecheckExitCode": 0,
+  "host-utf8-gateExitCode": 0,
+  "hostUtf8Gate": {
+    "status": "PASS",
+    "source": "D:/Workspace/TapTap/奶茶挤挤/build-artifacts/cocos-p1b-build-source/20261201-wechat-v1-25-touchdiag/assets/scripts/core/Sha256.ts",
+    "sourceSha256": "c3e14dbc9230f8cce5e0747ea9e79a73f515dcc654023ef0a4f04509590c2b72",
+    "hostModes": [
+      "native",
+      "missing",
+      "null",
+      "object",
+      "nonConstructible",
+      "throwing"
+    ],
+    "samples": 110,
+    "comparisons": 660
+  },
+  "creatorExitCode": 36,
+  "projectConfigAppId": "wx71e5cb7fdb6c766e",
+  "compileType": "game",
+  "gameJson": {
+    "deviceOrientation": "portrait",
+    "networkTimeout": {
+      "request": 5000,
+      "connectSocket": 5000,
+      "uploadFile": 5000,
+      "downloadFile": 500000
+    },
+    "subpackages": [
+      {
+        "name": "classic",
+        "root": "subpackages/classic/"
+      }
+    ],
+    "openDataContext": "openDataContext"
+  },
+  "openDataContextEntry": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-wechat-minigame-build\\20261201-wechat-v1-25-touchdiag\\wechatgame\\openDataContext\\index.js",
+  "shareCard": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-wechat-minigame-build\\20261201-wechat-v1-25-touchdiag\\wechatgame\\share-card.jpg",
+  "package": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-wechat-minigame-build\\20261201-wechat-v1-25-touchdiag\\wechat-minigame.zip",
+  "packageBytes": 3066248,
+  "packageSha256": "b5c347914b0af34ba11098c67b279fc92916e45acc5499b3ff8419a839c6f715",
+  "uncompressedBytes": 5015882,
+  "mainPackageBytes": 4009144,
+  "subpackages": [
+    {
+      "name": "classic",
+      "root": "subpackages/classic/"
+    }
+  ],
+  "fileCount": 213,
+  "packageRoot": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-wechat-minigame-build\\20261201-wechat-v1-25-touchdiag\\wechatgame",
+  "originalSourceChanges": [],
+  "finishedAt": "2026-12-01T01:37:13.724066+08:00"
+}

@@ -1,0 +1,1 @@
+{"status":"PASS","checks":5,"result":["deferred-destroy-bounded-and-detached","first-timeout-second-auth-success-single-open","explicit-denial-settings-return-success","old-session-callback-isolation","ten-enter-fast-close-cycles"]}

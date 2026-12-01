@@ -8,10 +8,21 @@
 | --- | --- |
 | [TapTap](platforms/taptap/docs/README.md) | 小游戏本地转换、ZIP 与平台适配检查通过。真机开局、续局、广告及榜单待验。 |
 | [抖音](platforms/douyin/docs/README.md) | 小游戏本地构建、AppID 与 ZIP 检查通过。开发者工具导入、真机、广告及榜单待验。 |
-| [微信](platforms/wechat/docs/README.md) | 好友榜视觉改版及本地候选 `20261129-wechat-v1-12` 构建通过；开发者工具模拟器导入后视觉/点按验收、体验权限和双账号真机验收待完成。 |
+| [微信](platforms/wechat/docs/README.md) | 候选 `20261201-wechat-v1-31-share-cover` 本地构建通过：AppID、ZIP 与新分享封面回读，主域 9/9、子域 16/16、共享 211/211；v1-30 已在微信开发者工具验证进入与返回。真实好友榜授权与双账号成绩、分享接收方、iOS/Android 拖动和续局待验。 |
 | Web | 共享工程可在 Creator 中预览。已在 Edge 实测开局、榜单降级和本地存档。 |
 
 候选身份、已验证范围和后续工作见 [当前进度](docs/project/current.md)。
+
+## 当前候选
+
+| 平台 | buildId | 状态 |
+| --- | --- | --- |
+| TapTap | `20261118-platform-isolation-tap-02` | 本地转换与完整性检查通过，待上传真机 |
+| 抖音 | `20261118-platform-isolation-douyin-01` | 本地构建与完整性检查通过，待开发者工具导入 |
+| 微信 | `20261201-wechat-v1-31-share-cover` | 主包 4,139,321 / 4,194,304 字节，ZIP SHA-256 `993c2aeda4294098716ece6d4d73f61ebee3b7dd2a5cd71a1064b49f5f719486`，待真机与双账号验证 |
+| Web | `20261118-platform-isolation-web-01` | 浏览器调试预览 |
+
+构建产物、Creator 缓存和 `node_modules` 不入库，按 [三端构建入口](platforms/README.md) 在本地重建。
 
 ## 本地开发
 
@@ -21,6 +32,7 @@
 npm ci --prefix common/game
 npm run typecheck --prefix common/game
 npm run verify:art --prefix common/game
+node platforms/wechat/tools/verify_wechat_open_data.cjs
 python -B -X utf8 common/tools/validate_design.py
 ```
 

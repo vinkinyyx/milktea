@@ -1,0 +1,22 @@
+2026-11-30 local WeChat DevTools open attempt
+
+Candidate: build-artifacts/cocos-wechat-minigame-build/20261130-wechat-v1-20/wechatgame
+CLI: D:\微信web开发者工具\cli.bat
+Command: cli open --project <candidate> --port 3799 --lang zh
+Result: NOT OPENED
+Reason returned by WeChat DevTools: "IDE service port disabled"; CLI requires enabling CLI capability in DevTools Settings > Security Settings (服务端口).
+No simulator screenshot, page interaction, or gameplay sample was produced.
+No upload or publish command was run.
+
+Follow-up attempt after enabling the WeChat DevTools service port:
+
+Command: cli open --project <candidate> --port 17432 --lang zh
+Result: OPEN command succeeded. WeChat DevTools reported IDE started at http://127.0.0.1:17432 and "open".
+Scope: this confirms the candidate was handed to the IDE; no screenshot, menu interaction, ranking state, or gameplay verification was performed in this session.
+
+2026-12-01 MCP and simulator verification:
+
+- WeChat DevTools MCP status check succeeded; skill version matched 0.3.11; local login active. No account identifier or token recorded.
+- Existing project window reused successfully. Simulator screenshot and tap tools worked.
+- WeChat DevTools 2.02.2609250, simulator iPhone 17, WeChat 8.0.5, base library 3.18.0; window 402x874, safeArea top=54, bottom=840.
+- Menu and friend-rank screenshots captured under this build evidence directory. Friend authorization scope was absent from simulator settings; check timed out. Back tap was not reliable on the final fresh run. See simulator-regression.md.

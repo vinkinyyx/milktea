@@ -81,7 +81,7 @@ flowchart LR
 
 ## 4. 分享、构建和交付
 
-1. **分享**。右上角菜单由 `wx.showShareMenu` 和 `wx.onShareAppMessage` 配置，结算页按钮用 `wx.shareAppMessage`。先复用现有游戏美术拟定 5:4 通用转发图和中文文案，功能可用平台默认卡验证；若采用后台审核图，由管理员在「游戏能力地图 → 运营素材管理 → 分享图片」提交后提供核准的图 ID 和 URL。首版卡片直接打开游戏，路由无玩家标识、分数或好友信息。取消分享后能继续操作，分享无奖励。 [微信转发](https://developers.weixin.qq.com/minigame/dev/guide/open-ability/share/share)
+1. **分享**。右上角菜单由 `wx.showShareMenu` 和 `wx.onShareAppMessage` 配置，结算页按钮用 `wx.shareAppMessage`。5:4 通用卡使用「接小料 · 同级合成 · 挑战高分」首版文案；素材仍需运营方审定并按微信后台规范核验。首版卡片直接打开游戏，路由无玩家标识、分数或好友信息。取消分享后能继续操作，分享无奖励。 [微信转发](https://developers.weixin.qq.com/minigame/dev/guide/open-ability/share/share)
 2. **微信独立构建**。仿照现有 [抖音构建脚本](../../douyin/tools/build_douyin_minigame.py) 的隔离步骤和证据结构，复用通用 staging、资源准备和可适用的发布清理工具。以新的 `buildId` 创建目录，复制 `common/game`，装入微信 runtime；副本不包含广告策略配置，游戏中不提供广告奖励或复活入口。使用 Creator 3.8.8 `wechatgame` 构建并保持项目现有 2D 物理后端；应用竖屏、微信小游戏 AppID、发行版配置。开放数据域按团队选定的模板或产物装配步骤放入输出目录，用 JSON 结构化更新 `game.json`，校验入口和资源引用。
 3. **产物**。输出目录建议 `build-artifacts/wechat/<buildId>/`，包含可以直接导入微信开发者工具的目录、可留存的 ZIP、主包／分包大小、清单、SHA-256 和构建证明。微信源目录按第 2 节维护。先用本地分包和资源裁剪解决体积，主包、分包和总包以当前微信开发者工具上传校验为准。如果必须使用远程资源，先确认域名、备案和合法下载域名，再增加 CDN；脚本继续随包发布。 [Cocos 微信构建选项](https://docs.cocos.com/creator/3.8/manual/zh/editor/publish/publish-wechatgame.html) · [微信网络与域名](https://developers.weixin.qq.com/minigame/dev/guide/base-ability/network)
 4. **包校验**。检查 `game.js`、`game.json`、`project.config.json`、`compileType`、实际 AppID、`openDataContext/index.js`、微信配置和分享素材引用。拒绝正式包使用测试占位 AppID。检查仅装入微信适配，包内没有其他平台运行时、广告模拟器、调试夹具、密钥或身份材料。保存包构建标识，真机验收与提审使用同一候选。

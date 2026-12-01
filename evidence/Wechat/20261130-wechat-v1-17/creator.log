@@ -1,0 +1,1343 @@
+
+init **** success
+Arguments:
+  C:\ProgramData\cocos\editors\Creator\3.8.8\CocosCreator.exe: true
+  user-data-dir: D:\Workspace\TapTap\奶茶挤挤\evidence\Wechat\20261130-wechat-v1-17\creator-user-data
+  project: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17
+  build: configPath=D:\Workspace\TapTap\奶茶挤挤\evidence\Wechat\20261130-wechat-v1-17\creator-build-config.json
+  dev: false
+  home: C:\Users\vinki\.CocosCreator
+ 
+[Package] metrics@1.0.0 enable
+[Package] menu@1.0.0 enable
+[Package] profile@1.0.0 enable
+[Package] project@1.0.6 enable
+[Package] messages@1.0.0 enable
+[Package] utils@1.0.0 enable
+[Package] program@1.0.4 enable
+[Package] tester@1.0.0 enable
+[Package] information@1.0.1 enable
+[Package] preferences@1.0.0 enable
+[EditorQuickCompiler]Version information looks good.
+Note, quick compiler does not get launched.
+engine:compile-builtin-engine-success (374ms)
+Load engine in C:\ProgramData\cocos\editors\Creator\3.8.8\resources\resources\3d\engine
+Register native engine in C:\ProgramData\cocos\editors\Creator\3.8.8\resources\resources\3d\engine\native
+[Package] engine@1.0.12 enable
+[Package] programming@1.0.0 enable
+[Package] window@1.0.0 enable
+Request namespace: device-list
+[Package] Profile migrateLocal: device(0.0.0)...
+[Package] device@1.0.1 enable
+[Package] ui-kit@1.0.1 enable
+[Package] asset-db@1.0.0 enable
+[Package] scene@1.0.3 enable
+[Package] server@1.0.0 enable
+[Package] preview@1.0.1 enable
+[Package] animator@1.0.0 enable
+Preview import map: {
+  "imports": {
+    "cc": "cce:/internal/x/cc",
+    "cc/env": "cc/editor/populate-internal-constants",
+    "cce.env": "cc/editor/populate-internal-constants",
+    "cc/userland/macro": "./userland/macro"
+  }
+}
+[Build] internalRegister pkg(scene) in android platform success!
+[Package] builder@1.3.9 enable
+[Build] internalRegister pkg(scene) in google-play platform success!
+[Build] internalRegister pkg(scene) in ohos platform success!
+[Build] internalRegister pkg(scene) in harmonyos-next platform success!
+[Build] internalRegister pkg(scene) in huawei-agc platform success!
+[Build] internalRegister pkg(scene) in ios platform success!
+[Build] internalRegister pkg(scene) in windows platform success!
+[Build] internalRegister pkg(scene) in mac platform success!
+平台 linux 不存在，不支持向该平台注册任何内容
+[Build] internalRegister pkg(scene) in openpaas platform success!
+[Build] internalRegister pkg(scene) in alipay-mini-game platform success!
+平台 taobao-creative-app 不存在，不支持向该平台注册任何内容
+[Build] internalRegister pkg(scene) in taobao-mini-game platform success!
+[Build] internalRegister pkg(scene) in bytedance-mini-game platform success!
+[Build] internalRegister pkg(scene) in oppo-mini-game platform success!
+[Build] internalRegister pkg(scene) in huawei-quick-game platform success!
+[Build] internalRegister pkg(scene) in migu-mini-game platform success!
+[Build] internalRegister pkg(scene) in honor-mini-game platform success!
+[Build] internalRegister pkg(scene) in vivo-mini-game platform success!
+[Build] internalRegister pkg(scene) in xiaomi-quick-game platform success!
+平台 baidu-mini-game 不存在，不支持向该平台注册任何内容
+[Build] internalRegister pkg(scene) in wechatgame platform success!
+平台 wechatprogram 不存在，不支持向该平台注册任何内容
+平台 link-sure 不存在，不支持向该平台注册任何内容
+平台 qtt 不存在，不支持向该平台注册任何内容
+[Build] internalRegister pkg(scene) in fb-instant-games platform success!
+[Build] internalRegister pkg(scene) in web-desktop platform success!
+[Build] internalRegister pkg(scene) in web-mobile platform success!
+[Build] internalRegister pkg(scene) in cocos-runtime platform success!
+[Build] internalRegister pkg(scene) in platform-example platform success!
+[Build] internalRegister pkg(scene) in online platform success!
+[Build] internalRegister pkg(scene) in xr-meta platform success!
+[Build] internalRegister pkg(scene) in xr-huaweivr platform success!
+[Build] internalRegister pkg(scene) in xr-pico platform success!
+[Build] internalRegister pkg(scene) in xr-rokid platform success!
+[Build] internalRegister pkg(scene) in xr-monado platform success!
+[Build] internalRegister pkg(scene) in xr-spaces platform success!
+[Build] internalRegister pkg(scene) in xr-seed platform success!
+[Build] internalRegister pkg(scene) in ar-android platform success!
+[Build] internalRegister pkg(scene) in ar-ios platform success!
+[Build] internalRegister pkg(scene) in xr-gsxr platform success!
+[Build] internalRegister pkg(scene) in xr-yvr platform success!
+[Build] internalRegister pkg(scene) in xr-htc platform success!
+[Build] internalRegister pkg(scene) in xr-iqiyi platform success!
+[Build] internalRegister pkg(scene) in xr-skyworth platform success!
+[Build] internalRegister pkg(scene) in xr-ffalcon platform success!
+[Build] internalRegister pkg(scene) in xr-nreal platform success!
+[Build] internalRegister pkg(scene) in xr-inmo platform success!
+[Build] internalRegister pkg(scene) in xr-lenovo platform success!
+平台 android-hmi 不存在，不支持向该平台注册任何内容
+[Build-plugin] register pkg scene: 59ms
+Builder PluginManager init: 61ms
+[Package] shortcuts@1.0.1 enable
+[Package] animation-graph@1.0.0 enable
+[Package] about@1.0.0 enable
+[Package] assets@1.0.0 enable
+[Package] console@1.0.0 enable
+[Package] crash-reporter@1.0.0 enable
+[Package] extension@3.1.4 enable
+[Package] feedback@1.0.0 enable
+[Package] hierarchy@1.0.0 enable
+[Package] inspector@1.0.0 enable
+[Package] light-probe@1.0.4 enable
+[Package] lightmap@1.0.4 enable
+[Package] node-library@1.0.1 enable
+[Package] package-asset@1.0.3 enable
+[Package] process@1.0.0 enable
+[Package] reference-image@1.0.0 enable
+[Package] reflection-probe@1.0.4 enable
+[Package] engine-extends@1.0.0 enable
+[Package] adsense-h5g-plugin@1.0.1 enable
+[Build] internalRegister pkg(adsense-h5g-plugin) in android platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in google-play platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in ohos platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in harmonyos-next platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in huawei-agc platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in ios platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in windows platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in mac platform success!
+平台 linux 不存在，不支持向该平台注册任何内容
+[Build] internalRegister pkg(adsense-h5g-plugin) in openpaas platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in alipay-mini-game platform success!
+平台 taobao-creative-app 不存在，不支持向该平台注册任何内容
+[Build] internalRegister pkg(adsense-h5g-plugin) in taobao-mini-game platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in bytedance-mini-game platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in oppo-mini-game platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in huawei-quick-game platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in migu-mini-game platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in honor-mini-game platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in vivo-mini-game platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xiaomi-quick-game platform success!
+平台 baidu-mini-game 不存在，不支持向该平台注册任何内容
+[Build] internalRegister pkg(adsense-h5g-plugin) in wechatgame platform success!
+平台 wechatprogram 不存在，不支持向该平台注册任何内容
+平台 link-sure 不存在，不支持向该平台注册任何内容
+平台 qtt 不存在，不支持向该平台注册任何内容
+[Build] internalRegister pkg(adsense-h5g-plugin) in fb-instant-games platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in web-desktop platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in web-mobile platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in cocos-runtime platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in platform-example platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in online platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-meta platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-huaweivr platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-pico platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-rokid platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-monado platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-spaces platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-seed platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in ar-android platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in ar-ios platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-gsxr platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-yvr platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-htc platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-iqiyi platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-skyworth platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-ffalcon platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-nreal platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-inmo platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in xr-lenovo platform success!
+平台 android-hmi 不存在，不支持向该平台注册任何内容
+[Build] internalRegister pkg(adsense-h5g-plugin) in web-desktop platform success!
+[Build] internalRegister pkg(adsense-h5g-plugin) in web-mobile platform success!
+[Build-plugin] register pkg adsense-h5g-plugin: 6ms
+[Package] alipay-mini-game@1.0.2 enable
+[Build] internalRegister pkg(alipay-mini-game) in alipay-mini-game platform success!
+[Build-plugin] register pkg alipay-mini-game: 8ms
+[Package] android@1.0.1 enable
+[Build] internalRegister pkg(android) in android platform success!
+[Build] internalRegister pkg(android) in huawei-agc platform success!
+[Build-plugin] register pkg android: 14ms
+[Package] bytedance-mini-game@1.0.3 enable
+[Build] internalRegister pkg(bytedance-mini-game) in bytedance-mini-game platform success!
+[Build-plugin] register pkg bytedance-mini-game: 6ms
+[Package] certificate@1.0.0 enable
+[Package] channel-upload-tools@1.0.0 enable
+[Package] fb-instant-games@1.0.0 enable
+[Build] internalRegister pkg(fb-instant-games) in fb-instant-games platform success!
+[Build-plugin] register pkg fb-instant-games: 6ms
+[Package] google-play@1.0.1 enable
+[Build] internalRegister pkg(google-play) in google-play platform success!
+[Build-plugin] register pkg google-play: 7ms
+[Package] harmonyos-next@1.0.0 enable
+[Build] internalRegister pkg(harmonyos-next) in harmonyos-next platform success!
+[Build-plugin] register pkg harmonyos-next: 6ms
+[Package] honor-mini-game@1.0.0 enable
+[Build] internalRegister pkg(honor-mini-game) in honor-mini-game platform success!
+[Build-plugin] register pkg honor-mini-game: 5ms
+[Package] huawei-agc@1.0.0 enable
+[Build] internalRegister pkg(huawei-agc) in huawei-agc platform success!
+[Build-plugin] register pkg huawei-agc: 4ms
+[Package] huawei-quick-game@1.0.3 enable
+[Build] internalRegister pkg(huawei-quick-game) in huawei-quick-game platform success!
+[Build-plugin] register pkg huawei-quick-game: 6ms
+[Package] ios@1.0.1 enable
+The provided project name "奶茶挤挤" is not suitable for use as an executable name. 'CocosGame' is applied instead.
+[Build-plugin] register pkg ios: 6ms
+[Package] linux@1.0.0 enable
+平台 linux 不存在，无法添加该平台
+[Package] mac@1.0.0 enable
+[Build-plugin] register pkg mac: 6ms
+[Package] migu-mini-game@1.0.0 enable
+[Build] internalRegister pkg(migu-mini-game) in migu-mini-game platform success!
+[Build-plugin] register pkg migu-mini-game: 5ms
+[Package] native@1.0.2 enable
+[Build] internalRegister pkg(native) in ios platform success!
+[Build] internalRegister pkg(native) in android platform success!
+[Build] internalRegister pkg(native) in huawei-agc platform success!
+[Build] internalRegister pkg(native) in windows platform success!
+[Build] internalRegister pkg(native) in mac platform success!
+[Build] internalRegister pkg(native) in google-play platform success!
+[Build] internalRegister pkg(native) in ohos platform success!
+[Build] internalRegister pkg(native) in harmonyos-next platform success!
+平台 linux 不存在，不支持向该平台注册任何内容
+[Build] internalRegister pkg(native) in xr-huaweivr platform success!
+[Build] internalRegister pkg(native) in xr-meta platform success!
+[Build] internalRegister pkg(native) in xr-pico platform success!
+[Build] internalRegister pkg(native) in xr-rokid platform success!
+[Build] internalRegister pkg(native) in xr-monado platform success!
+[Build] internalRegister pkg(native) in ar-android platform success!
+[Build] internalRegister pkg(native) in ar-ios platform success!
+[Build] internalRegister pkg(native) in xr-spaces platform success!
+[Build] internalRegister pkg(native) in xr-seed platform success!
+[Build] internalRegister pkg(native) in xr-gsxr platform success!
+[Build] internalRegister pkg(native) in xr-yvr platform success!
+[Build] internalRegister pkg(native) in xr-htc platform success!
+[Build] internalRegister pkg(native) in xr-iqiyi platform success!
+[Build] internalRegister pkg(native) in xr-skyworth platform success!
+[Build] internalRegister pkg(native) in xr-ffalcon platform success!
+[Build] internalRegister pkg(native) in xr-nreal platform success!
+[Build] internalRegister pkg(native) in xr-inmo platform success!
+[Build] internalRegister pkg(native) in xr-lenovo platform success!
+[Build-plugin] register pkg native: 9ms
+[Package] ohos@1.0.0 enable
+[Build] internalRegister pkg(ohos) in ohos platform success!
+[Build-plugin] register pkg ohos: 4ms
+[Package] oppo-mini-game@1.0.3 enable
+[Build] internalRegister pkg(oppo-mini-game) in oppo-mini-game platform success!
+[Build-plugin] register pkg oppo-mini-game: 6ms
+[Package] runtime-dev-tools@1.0.0 enable
+[Package] taobao-mini-game@1.0.1 enable
+[Build] internalRegister pkg(taobao-mini-game) in taobao-mini-game platform success!
+[Build-plugin] register pkg taobao-mini-game: 4ms
+[Package] vivo-mini-game@1.0.3 enable
+[Build] internalRegister pkg(vivo-mini-game) in vivo-mini-game platform success!
+[Build-plugin] register pkg vivo-mini-game: 4ms
+[Package] web-desktop@1.0.1 enable
+[Build] internalRegister pkg(web-desktop) in web-desktop platform success!
+[Build-plugin] register pkg web-desktop: 4ms
+[Package] web-mobile@1.0.1 enable
+[Build] internalRegister pkg(web-mobile) in web-mobile platform success!
+[Build-plugin] register pkg web-mobile: 5ms
+[Package] wechatgame@1.0.4 enable
+[Build] internalRegister pkg(wechatgame) in wechatgame platform success!
+[Build-plugin] register pkg wechatgame: 5ms
+[Package] wechatprogram@1.0.2 enable
+平台 wechatprogram 不存在，无法添加该平台
+[Package] windows@1.0.1 enable
+[Build] internalRegister pkg(windows) in windows platform success!
+[Build-plugin] register pkg windows: 7ms
+[Package] xiaomi-quick-game@1.0.2 enable
+[Build] internalRegister pkg(xiaomi-quick-game) in xiaomi-quick-game platform success!
+[Build-plugin] register pkg xiaomi-quick-game: 7ms
+[builder-ui] card-page 本地服务已启动: http://127.0.0.1:33648/builder-home/
+[builder-ui][ota] {"stage":"schedule","status":"started","env":"prod","intervalMs":3600000,"id":1,"at":"2026-11-30T23:06:26.823+08:00"}
+[Package] builder-ui@1.1.56 enable
+[Package] cocos-service@3.0.9 enable
+[Build] internalRegister pkg(cocos-service) in android platform success!
+[Build] internalRegister pkg(cocos-service) in google-play platform success!
+[Build] internalRegister pkg(cocos-service) in ohos platform success!
+[Build] internalRegister pkg(cocos-service) in harmonyos-next platform success!
+[Build] internalRegister pkg(cocos-service) in huawei-agc platform success!
+[Build] internalRegister pkg(cocos-service) in ios platform success!
+[Build] internalRegister pkg(cocos-service) in windows platform success!
+[Build] internalRegister pkg(cocos-service) in mac platform success!
+平台 linux 不存在，不支持向该平台注册任何内容
+[Build] internalRegister pkg(cocos-service) in openpaas platform success!
+[Build] internalRegister pkg(cocos-service) in alipay-mini-game platform success!
+平台 taobao-creative-app 不存在，不支持向该平台注册任何内容
+[Build] internalRegister pkg(cocos-service) in taobao-mini-game platform success!
+[Build] internalRegister pkg(cocos-service) in bytedance-mini-game platform success!
+[Build] internalRegister pkg(cocos-service) in oppo-mini-game platform success!
+[Build] internalRegister pkg(cocos-service) in huawei-quick-game platform success!
+[Build] internalRegister pkg(cocos-service) in migu-mini-game platform success!
+[Build] internalRegister pkg(cocos-service) in honor-mini-game platform success!
+[Build] internalRegister pkg(cocos-service) in vivo-mini-game platform success!
+[Build] internalRegister pkg(cocos-service) in xiaomi-quick-game platform success!
+平台 baidu-mini-game 不存在，不支持向该平台注册任何内容
+[Build] internalRegister pkg(cocos-service) in wechatgame platform success!
+平台 wechatprogram 不存在，不支持向该平台注册任何内容
+平台 link-sure 不存在，不支持向该平台注册任何内容
+平台 qtt 不存在，不支持向该平台注册任何内容
+[Build] internalRegister pkg(cocos-service) in fb-instant-games platform success!
+[Build] internalRegister pkg(cocos-service) in web-desktop platform success!
+[Build] internalRegister pkg(cocos-service) in web-mobile platform success!
+[Build] internalRegister pkg(cocos-service) in cocos-runtime platform success!
+[Build] internalRegister pkg(cocos-service) in platform-example platform success!
+[Build] internalRegister pkg(cocos-service) in online platform success!
+[Build] internalRegister pkg(cocos-service) in xr-meta platform success!
+[Build] internalRegister pkg(cocos-service) in xr-huaweivr platform success!
+[Build] internalRegister pkg(cocos-service) in xr-pico platform success!
+[Build] internalRegister pkg(cocos-service) in xr-rokid platform success!
+[Build] internalRegister pkg(cocos-service) in xr-monado platform success!
+[Build] internalRegister pkg(cocos-service) in xr-spaces platform success!
+[Build] internalRegister pkg(cocos-service) in xr-seed platform success!
+[Build] internalRegister pkg(cocos-service) in ar-android platform success!
+[Build] internalRegister pkg(cocos-service) in ar-ios platform success!
+[Build] internalRegister pkg(cocos-service) in xr-gsxr platform success!
+[Build] internalRegister pkg(cocos-service) in xr-yvr platform success!
+[Build] internalRegister pkg(cocos-service) in xr-htc platform success!
+[Build] internalRegister pkg(cocos-service) in xr-iqiyi platform success!
+[Build] internalRegister pkg(cocos-service) in xr-skyworth platform success!
+[Build] internalRegister pkg(cocos-service) in xr-ffalcon platform success!
+[Build] internalRegister pkg(cocos-service) in xr-nreal platform success!
+[Build] internalRegister pkg(cocos-service) in xr-inmo platform success!
+[Build] internalRegister pkg(cocos-service) in xr-lenovo platform success!
+平台 android-hmi 不存在，不支持向该平台注册任何内容
+[Build-plugin] register pkg cocos-service: 5ms
+[Package] im-plugin@3.0.14 enable
+[Package] openpaas@1.0.1 enable
+[Build] internalRegister pkg(openpaas) in openpaas platform success!
+[Build-plugin] register pkg openpaas: 8ms
+[openpaas-debugger] runtime {"adapter":"electron31-chromium126","electron":"31.3.1","chromium":"126.0.6478.185","node":"20.15.1","devToolsBundle":"modern91","verification":"pending-creator-verification"}
+[Package] openpaas-debugger@0.1.4 enable
+[codex-editor-bridge] disabled for this build process
+[Package] codex-editor-bridge@0.1.0 enable
+[Package] placeholder@1.0.0 enable
+[builder-ui][ota] {"stage":"check","status":"started","env":"prod","dataEnvironment":"prod","dataVersion":"R010","reason":"data-check","id":2,"at":"2026-11-30T23:06:28.875+08:00"}
+[builder-ui][ota] {"stage":"check","status":"success","url":"https://download.sudden.ltd/restricted-assets/pink-ide-web/prod/R029/builder-home-0.1.101.zip","version":"1.0.28","channel":"stable","durationMs":2823,"id":3,"at":"2026-11-30T23:06:29.647+08:00"}
+[builder-ui][ota] {"stage":"download","status":"started","url":"https://download.sudden.ltd/restricted-assets/pink-ide-web/prod/R029/builder-home-0.1.101.zip","version":"1.0.28","channel":"stable","id":4,"at":"2026-11-30T23:06:29.671+08:00"}
+Start enter command build with options {"configPath":"D:\\Workspace\\TapTap\\奶茶挤挤\\evidence\\Wechat\\20261130-wechat-v1-17\\creator-build-config.json"}
+Read config from path D:\Workspace\TapTap\奶茶挤挤\evidence\Wechat\20261130-wechat-v1-17\creator-build-config.json...
+wechatgame 插件构建配置无版本号，将跳过数据迁移
+init builder manager success
+[builder-ui][ota] {"stage":"download","status":"success","url":"https://download.sudden.ltd/restricted-assets/pink-ide-web/prod/R029/builder-home-0.1.101.zip","version":"1.0.28","channel":"stable","durationMs":14445,"bytes":2081663,"id":5,"at":"2026-11-30T23:06:44.115+08:00"}
+[builder-ui][ota] {"stage":"verify","status":"success","version":"1.0.28","channel":"stable","id":6,"at":"2026-11-30T23:06:44.128+08:00"}
+[builder-ui][ota] {"stage":"activate","status":"success","version":"1.0.28","channel":"stable","durationMs":18948,"pluginVersion":"1.1.56","hostTarget":"creator3/3.8.8","hostCompatibilityId":"8ec0718c9e041349c1db2dbbff44e1d7936feecd5a64b3249ab5db6c743e924a","currentCodeVersion":"0.1.101","candidateCodeVersion":"0.1.101","dataContractId":"90ef7c81b197cc1d93fc662dc9a6926bef431cf8435a3eaa270dac4edd3ea888","dataContractVersion":"1.0.0","updateKind":"full","dataEnvironment":"prod","dataVersion":"R029","id":7,"at":"2026-11-30T23:06:48.617+08:00"}
+Request timeout, aborting...
+Failed to connect to login server: socket hang up
+[[Facet.reload]], before lock, count: 1
+[[Facet.reload]], after lock, count: 1
+[[Facet.reload]], before unlock, count: 1
+[[Facet.reload]], after unlock, count: 1
+auto refresh because script compiled or scene changed
+trackTimeEnd failed! Can not find the track time asset-db:worker-startup-database[internal] start
+trackTimeEnd failed! Can not find the track time asset-db:worker-startup-database[assets] start
+asset-db is ready!
+Check and complete build options {
+  platform: 'wechatgame',
+  name: '奶茶挤挤',
+  buildPath: 'D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-wechat-minigame-build\\20261130-wechat-v1-17',
+  outputName: 'wechatgame',
+  debug: false,
+  sourceMaps: false,
+  startScene: '44e30fdb-084f-5609-8283-4fdd8d2fab81',
+  scenes: [
+    {
+      uuid: '44e30fdb-084f-5609-8283-4fdd8d2fab81',
+      url: 'db://assets/scenes/Boot.scene'
+    }
+  ],
+  packages: {
+    wechatgame: { appid: 'wx71e5cb7fdb6c766e', orientation: 'portrait' }
+  },
+  taskName: 'wechatgame',
+  buildMode: 'normal'
+}
+构建参数 mainBundleCompressionType (merge_dep) 校验失败,  compression type(undefined) is invalid for this platform!, 将会使用默认值 "merge_dep"
+start preview settings manager
+2026-11-30 23:07:44 - debug: =================================== build Task (wechatgame) Start ================================
+
+2026-11-30 23:07:44 - debug: Start build task, options:{"platform":"wechatgame","name":"奶茶挤挤","buildPath":"D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-wechat-minigame-build\\20261130-wechat-v1-17","outputName":"wechatgame","debug":false,"sourceMaps":false,"startScene":"44e30fdb-084f-5609-8283-4fdd8d2fab81","scenes":[{"uuid":"44e30fdb-084f-5609-8283-4fdd8d2fab81","url":"db://assets/scenes/Boot.scene"}],"packages":{"wechatgame":{"appid":"wx71e5cb7fdb6c766e","orientation":"portrait","buildOpenDataContextTemplate":"","separateEngine":false,"highPerformanceMode":false}},"taskName":"wechatgame","buildMode":"normal","mainBundleCompressionType":"merge_dep","server":"","engineModulesConfigKey":"defaultConfig","mangleProperties":false,"md5Cache":false,"skipCompressTexture":false,"overwriteProjectSettings":{"macroConfig":{"cleanupImageCache":"on"},"includeModules":{"physics":"inherit-project-setting","physics-2d":"inherit-project-setting","gfx-webgl2":"off"}},"nativeCodeBundleMode":"wasm","polyfills":{"asyncFunctions":false},"experimentalEraseModules":false,"startSceneAssetBundle":false,"bundleConfigs":[],"inlineEnum":true,"useBuiltinServer":false,"md5CacheOptions":{"excludes":[],"includes":[],"replaceOnly":[],"handleTemplateMd5Link":true},"mainBundleIsRemote":false,"useSplashScreen":true,"bundleCommonChunk":false,"packAutoAtlas":true,"wasmCompressionMode":false,"binGroupConfig":{"threshold":16,"enable":false},"logDest":"project://temp/builder/log/wechatgame2026-11-30 23-06.log"}
+
+2026-11-30 23:07:44 - debug: Build with Cocos Creator 3.8.8
+
+[[Facet.reload]], before lock, count: 2
+[[Facet.reload]], after lock, count: 2
+[[Facet.reload]], before unlock, count: 2
+[[Facet.reload]], after unlock, count: 2
+Warn: [Assets] 'BaseNode' is deprecated since v3.7.0, please use 'Node' instead.
+    at console.warn (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\node_modules\@sentry\core\src\utils-hoist\instrument\console.ts:40:14)
+    at NewConsole.warn (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\asset-db\dist\worker\console.ccc:1:1637)
+    at warn (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\resources\3d\engine\bin\.cache\dev\editor\bundled\index.js:162864:12)
+    at warnID (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\resources\3d\engine\bin\.cache\dev\editor\bundled\index.js:163052:5)
+    at _checkObsoleteByName (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\resources\3d\engine\bin\.cache\dev\editor\bundled\index.js:168465:7)
+    at __checkObsolete__ (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\resources\3d\engine\bin\.cache\dev\editor\bundled\index.js:168484:7)
+    at Object.execute (file:///D:/Workspace/TapTap/%E5%A5%B6%E8%8C%B6%E6%8C%A4%E6%8C%A4/build-artifacts/cocos-p1b-build-source/20261130-wechat-v1-17/temp/programming/packer-driver/targets/editor/chunks/6e/6e5751615dde9006dc7adb6c72437207b61935c7.js:66:7)
+    at doExec (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\node_modules\@editor\lib-programming\static\executor\systemjs-bridge\out\index.js:517:30)
+    at postOrderExec (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\node_modules\@editor\lib-programming\static\executor\systemjs-bridge\out\index.js:508:21)
+    at C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\node_modules\@editor\lib-programming\static\executor\systemjs-bridge\out\index.js:440:12
+    at file:///D:/Workspace/TapTap/%E5%A5%B6%E8%8C%B6%E6%8C%A4%E6%8C%A4/build-artifacts/cocos-p1b-build-source/20261130-wechat-v1-17/temp/programming/packer-driver/targets/editor/chunks/6d/6d8fd2b0177941b032ddc0733af48a561fb60657.js:13:13
+    at Object.execute (file:///D:/Workspace/TapTap/%E5%A5%B6%E8%8C%B6%E6%8C%A4%E6%8C%A4/build-artifacts/cocos-p1b-build-source/20261130-wechat-v1-17/temp/programming/packer-driver/targets/editor/chunks/6d/6d8fd2b0177941b032ddc0733af48a561fb60657.js:8:7)
+    at Executor._importPrerequisiteModules (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\node_modules\@editor\lib-programming\src\executor\index.ts:358:13)
+    at Executor.reload (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\node_modules\@editor\lib-programming\src\executor\index.ts:235:13)
+    at C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\builder\asset-handler\script\load-script.ccc:1:2605
+    at C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\builder\asset-handler\script\load-script.ccc:1:1309
+    at GlobalEnv.processQueue (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\builder\asset-handler\script\load-script.ccc:1:1706)
+    at GlobalEnv.record (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\builder\asset-handler\script\load-script.ccc:1:1477)
+    at loadScript (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\builder\asset-handler\script\load-script.ccc:1:1858)
+    at BundleManager.loadScript (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\builder\asset-handler\bundle\index.ccc:1:3083)
+    at BundleManager.initAsset (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\builder\asset-handler\bundle\index.ccc:1:4524)
+    at BuildTask.handle (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\builder\tasks\data-task\asset.ccc:1:43)
+    at BuildTask.runBuildTask (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\builder\index.ccc:1:13628)
+    at BuildTask.run (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\builder\index.ccc:1:4127)
+    at build (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\index.ccc:1:4763)
+    at Ipc.<anonymous> (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\msg-util.ccc:1:210)
+2026-11-30 23:07:44 - debug: wechatgame:(onBeforeBuild) start..., progress: 0%
+
+2026-11-30 23:07:44 - debug: // ---- build task wechatgame：onBeforeBuild ----
+
+2026-11-30 23:07:44 - debug: // ---- build task wechatgame：onBeforeBuild ---- (3ms)
+
+2026-11-30 23:07:44 - debug: wechatgame:(onBeforeBuild) in 3 ms ✓, progress: 2%
+
+2026-11-30 23:07:44 - debug: cocos-service:(onBeforeBuild) start..., progress: 2%
+
+2026-11-30 23:07:44 - debug: // ---- build task cocos-service：onBeforeBuild ----
+
+2026-11-30 23:07:44 - debug: // ---- build task cocos-service：onBeforeBuild ---- (4ms)
+
+2026-11-30 23:07:44 - debug: cocos-service:(onBeforeBuild) in 4 ms ✓, progress: 4%
+
+2026-11-30 23:07:44 - debug: scene:(onBeforeBuild) start..., progress: 4%
+
+2026-11-30 23:07:44 - debug: // ---- build task scene：onBeforeBuild ----
+
+2026-11-30 23:07:44 - debug: // ---- build task scene：onBeforeBuild ---- (2ms)
+
+2026-11-30 23:07:44 - debug: scene:(onBeforeBuild) in 2 ms ✓, progress: 5%
+
+2026-11-30 23:07:44 - debug: Start lock asset db..., progress: 5%
+
+2026-11-30 23:07:44 - log: Asset DB is paused with build!
+
+2026-11-30 23:07:44 - debug: Query all assets info in project
+
+2026-11-30 23:07:44 - debug: init custom config: keepNodeUuid: false, useCache: true
+
+2026-11-30 23:07:44 - debug: wechatgame:(onAfterInit) start..., progress: 5%
+
+2026-11-30 23:07:44 - debug: // ---- build task wechatgame：onAfterInit ----
+
+2026-11-30 23:07:44 - debug: // ---- build task wechatgame：onAfterInit ---- (7ms)
+
+2026-11-30 23:07:44 - debug: wechatgame:(onAfterInit) in 7 ms ✓, progress: 7%
+
+2026-11-30 23:07:44 - debug: cocos-service:(onAfterInit) start..., progress: 7%
+
+2026-11-30 23:07:44 - debug: // ---- build task cocos-service：onAfterInit ----
+
+2026-11-30 23:07:44 - debug: // ---- build task cocos-service：onAfterInit ---- (6ms)
+
+2026-11-30 23:07:44 - debug: cocos-service:(onAfterInit) in 6 ms ✓, progress: 9%
+
+2026-11-30 23:07:44 - debug: Skip compress image, progress: 0%
+
+2026-11-30 23:07:44 - debug: wechatgame:(onBeforeBundleInit) start..., progress: 9%
+
+2026-11-30 23:07:44 - debug: wechatgame:(onBeforeBundleInit) start..., progress: 0%
+
+2026-11-30 23:07:44 - debug: // ---- build task wechatgame：onBeforeBundleInit ----
+
+2026-11-30 23:07:44 - debug: // ---- build task wechatgame：onBeforeBundleInit ---- (3ms)
+
+2026-11-30 23:07:44 - debug: wechatgame:(onBeforeBundleInit) in 3 ms ✓, progress: 9%
+
+2026-11-30 23:07:44 - debug: wechatgame:(onBeforeBundleInit) in 3 ms ✓, progress: 7%
+
+2026-11-30 23:07:44 - debug: adsense-h5g-plugin:(onBeforeBundleInit) start..., progress: 9%
+
+2026-11-30 23:07:44 - debug: adsense-h5g-plugin:(onBeforeBundleInit) start..., progress: 7%
+
+2026-11-30 23:07:44 - debug: // ---- build task adsense-h5g-plugin：onBeforeBundleInit ----
+
+2026-11-30 23:07:44 - debug: [adsense-h5g-plugin] remove script success
+
+2026-11-30 23:07:44 - debug: // ---- build task adsense-h5g-plugin：onBeforeBundleInit ---- (3ms)
+
+2026-11-30 23:07:44 - debug: adsense-h5g-plugin:(onBeforeBundleInit) in 3 ms ✓, progress: 9%
+
+2026-11-30 23:07:44 - debug: adsense-h5g-plugin:(onBeforeBundleInit) in 3 ms ✓, progress: 13%
+
+2026-11-30 23:07:44 - debug: Init all bundles start..., progress: 9%
+
+2026-11-30 23:07:44 - debug: Init all bundles start..., progress: 13%
+
+2026-11-30 23:07:44 - debug: Num of bundles: 5..., progress: 9%
+
+2026-11-30 23:07:44 - debug: Num of bundles: 5..., progress: 13%
+
+2026-11-30 23:07:44 - debug: 查询 Asset Bundle start, progress: 9%
+
+2026-11-30 23:07:44 - debug: // ---- build task 查询 Asset Bundle ----
+
+2026-11-30 23:07:44 - debug: Init bundle root assets start..., progress: 9%
+
+2026-11-30 23:07:44 - debug: Init bundle root assets start..., progress: 13%
+
+2026-11-30 23:07:44 - debug: Query preload assets/scripts from cc.config.json: 60f7195c-ec2a-45eb-ba94-8955f60e81d0,1c02ae6f-4492-4915-b8f8-7492a3b1e4cd,810e96e4-e456-4468-9b59-f4e8f39732c0,efe8e2a3-eace-427b-b4f1-cb8a937ec77d,e9aa9a3e-5b2b-4ac7-a2c7-073de2b2b24f,8bbdbcdd-5cd4-4100-b6d5-b7c9625b6107,50f4348b-c883-4e2f-8f11-ce233b859fa1,fda095cb-831d-4601-ad94-846013963de8,f92806d7-1768-443f-afe8-12bcde84d0f0,dd3a144d-ab7f-41f0-82b8-2e43a090d496,f0416e68-0200-4b77-a926-4f9d16e494da,970b0598-bcb0-4714-91fb-2e81440dccd8,bcd64cc6-2dd9-43f6-abbe-66318d332032,d930590d-bb92-4cc8-8bd1-23cd027f9edf,a3cd009f-0ab0-420d-9278-b9fdab939bbc,6a2d0734-bd9e-4ddf-946e-caa52498cb75,ff9b0199-ce04-4cfe-86cc-6c719f08d6e4,de1c2107-70c8-4021-8459-6399f24d01c6,cbf30902-517f-40dc-af90-a550bac27cf1,5c601d96-e4c7-4698-991b-7ee674b11079
+
+2026-11-30 23:07:44 - debug:   Number of all scenes: 1
+
+2026-11-30 23:07:44 - debug:   Number of all scripts: 52
+
+2026-11-30 23:07:44 - debug:   Number of other assets: 482
+
+2026-11-30 23:07:44 - debug: Init bundle root assets success..., progress: 9%
+
+2026-11-30 23:07:44 - debug: Init bundle root assets success..., progress: 13%
+
+2026-11-30 23:07:44 - debug: reload all scripts.
+
+2026-11-30 23:07:44 - log: creating executor ...
+
+2026-11-30 23:07:44 - debug: [[Executor]] reload before lock
+
+2026-11-30 23:07:44 - debug: Set detail map pack:///resolution-detail-map.json: {}
+
+2026-11-30 23:07:44 - groupCollapsed: Invalidate all modules
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\93\93ba276ea7b26ffcdc433fab14afc1ed6f05647b.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\93\93ba276ea7b26ffcdc433fab14afc1ed6f05647b.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/base" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-webgl" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-webgl2" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-empty" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-webgpu" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/3d" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/animation" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/skeletal-animation" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/2d" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/sorting" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/rich-text" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/mask" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/graphics" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/ui-skew" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/ui" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/affine-transform" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/sorting-2d" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/particle" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/particle-2d" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-framework" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-cannon" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-physx" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-ammo" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-builtin" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-framework" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-box2d-jsb" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-box2d" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-builtin" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-box2d-wasm" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/intersection-2d" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/primitive" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/profiler" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/geometry-renderer" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/audio" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/video" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/xr" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/light-probe" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/terrain" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/webview" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/tween" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/tiled-map" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/vendor-google" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/spine" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/dragon-bones" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/custom-pipeline" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/custom-pipeline-post-process" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/legacy-pipeline" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/base" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-webgl" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-webgl2" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-empty" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/gfx-webgpu" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/3d" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/animation" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/skeletal-animation" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/2d" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/sorting" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/rich-text" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/mask" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/graphics" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/ui-skew" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/ui" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/affine-transform" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/sorting-2d" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/particle" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/particle-2d" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-framework" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-cannon" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-physx" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-ammo" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-builtin" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-framework" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-box2d" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-builtin" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-box2d-wasm" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/intersection-2d" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/primitive" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/profiler" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/geometry-renderer" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/audio" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/video" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/xr" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/light-probe" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/terrain" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/webview" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/tween" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/tiled-map" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/spine" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/dragon-bones" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/custom-pipeline" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/custom-pipeline-post-process" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/legacy-pipeline" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/vendor-google" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/cc-fu/physics-2d-box2d-jsb" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/93/93ba276ea7b26ffcdc433fab14afc1ed6f05647b.js" loaded.
+
+2026-11-30 23:07:44 - debug: Invalidating 'pack:///chunks/93/93ba276ea7b26ffcdc433fab14afc1ed6f05647b.js'
+
+2026-11-30 23:07:44 - groupEnd: Invalidate all modules
+
+2026-11-30 23:07:44 - groupCollapsed: Imports all modules
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/93/93ba276ea7b26ffcdc433fab14afc1ed6f05647b.js" loaded.
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\6d\6d8fd2b0177941b032ddc0733af48a561fb60657.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\6d\6d8fd2b0177941b032ddc0733af48a561fb60657.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/6d/6d8fd2b0177941b032ddc0733af48a561fb60657.js" loaded.
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\50\50ec684ab28702df18cf262b25c26ec6d899c3a5.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\50\50ec684ab28702df18cf262b25c26ec6d899c3a5.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\6a\6a5019a719a9014c047e67aa1cf34453ab8392ce.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\6a\6a5019a719a9014c047e67aa1cf34453ab8392ce.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\e2\e2831fde95d58c09916d0f882742b7597544b8d1.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\e2\e2831fde95d58c09916d0f882742b7597544b8d1.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\b1\b18130d786bcadd1d0cb653401afdf2ede79b799.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\b1\b18130d786bcadd1d0cb653401afdf2ede79b799.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\fd\fd74c742a972dbbcd3691d204a338b19a4515b62.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\fd\fd74c742a972dbbcd3691d204a338b19a4515b62.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\7d\7dd5f1b51da4ae6cb44c6f9d41d8fc719b109223.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\7d\7dd5f1b51da4ae6cb44c6f9d41d8fc719b109223.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/6a/6a5019a719a9014c047e67aa1cf34453ab8392ce.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/engine-export-to-editor/cc/editor/populate-internal-constants" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/7d/7dd5f1b51da4ae6cb44c6f9d41d8fc719b109223.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "cce:/internal/x/engine-export-to-editor/cc/editor/populate-internal-constants" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Register BuiltinPipelineSettings
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/e2/e2831fde95d58c09916d0f882742b7597544b8d1.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/fd/fd74c742a972dbbcd3691d204a338b19a4515b62.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Register BuiltinPipelinePassBuilder
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/b1/b18130d786bcadd1d0cb653401afdf2ede79b799.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Register BuiltinDepthOfFieldPass
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/50/50ec684ab28702df18cf262b25c26ec6d899c3a5.js" loaded.
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\62\621a159ce4a7bac550092546e00c97e12458f12b.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\62\621a159ce4a7bac550092546e00c97e12458f12b.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: [[Executor]] Register DebugViewRuntimeControl
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/62/621a159ce4a7bac550092546e00c97e12458f12b.js" loaded.
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\6e\6e5751615dde9006dc7adb6c72437207b61935c7.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\6e\6e5751615dde9006dc7adb6c72437207b61935c7.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/6e/6e5751615dde9006dc7adb6c72437207b61935c7.js" loaded.
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\57\5741f4f66fe4361215284d675b7fcb87de7dda48.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\57\5741f4f66fe4361215284d675b7fcb87de7dda48.js is not in module cache!
+
+auto refresh because script compiled or scene changed
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/57/5741f4f66fe4361215284d675b7fcb87de7dda48.js" loaded.
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\53\538cbff6d8280cae4613ace7cec5f99612627141.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\53\538cbff6d8280cae4613ace7cec5f99612627141.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\2a\2a9cb75282b775b07d0cb49eb096cd736134aee8.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\2a\2a9cb75282b775b07d0cb49eb096cd736134aee8.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/2a/2a9cb75282b775b07d0cb49eb096cd736134aee8.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/53/538cbff6d8280cae4613ace7cec5f99612627141.js" loaded.
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\54\5400be62b6ed7c3c9b3bf32e8dc8d4fe8e17ab42.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\54\5400be62b6ed7c3c9b3bf32e8dc8d4fe8e17ab42.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\4f\4fb26cb1e0233629b456d2d55a3a29e5d56f6dc1.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\4f\4fb26cb1e0233629b456d2d55a3a29e5d56f6dc1.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/4f/4fb26cb1e0233629b456d2d55a3a29e5d56f6dc1.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/54/5400be62b6ed7c3c9b3bf32e8dc8d4fe8e17ab42.js" loaded.
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\82\82bfadd04ebf4a6871ee280429b6b515695c7efe.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\82\82bfadd04ebf4a6871ee280429b6b515695c7efe.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\cf\cf695f6e0e16ddf06bbcbb15ea7be2a29ba45b2a.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\cf\cf695f6e0e16ddf06bbcbb15ea7be2a29ba45b2a.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\93\938a76f803a3b3a599340a6822662560428d9d51.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\93\938a76f803a3b3a599340a6822662560428d9d51.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\23\239328c43aa4bfc55f3a87f425cb8e26ba9205af.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\23\239328c43aa4bfc55f3a87f425cb8e26ba9205af.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\a7\a7ce725829b89df01a4faa7bfb78ccc60af18935.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\a7\a7ce725829b89df01a4faa7bfb78ccc60af18935.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\77\778d712bd4a10085f70e72701caf25b954eacfb6.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\77\778d712bd4a10085f70e72701caf25b954eacfb6.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\7b\7b772a17a405aea612e30fd5a00e95e6fb2b6fdf.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\7b\7b772a17a405aea612e30fd5a00e95e6fb2b6fdf.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\7c\7c8a4347ea78a4e78ae2d150c478a887cca19d15.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\7c\7c8a4347ea78a4e78ae2d150c478a887cca19d15.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\7f\7f5d4a30004525ecb91d588ef6923a2c5df57173.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\7f\7f5d4a30004525ecb91d588ef6923a2c5df57173.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\1a\1adc8588877fffefab2e364ae9f2f3a45f2bd65f.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\1a\1adc8588877fffefab2e364ae9f2f3a45f2bd65f.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\00\00f0f2d2f21408a475279a2a1b0799f1d0065aca.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\00\00f0f2d2f21408a475279a2a1b0799f1d0065aca.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\d9\d9fcf23ea9dd81f4d40fafea68d5e8d14340639c.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\d9\d9fcf23ea9dd81f4d40fafea68d5e8d14340639c.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\34\34b897bbe1fd6b58782e19d9dff10d9d4ebaa1e1.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\34\34b897bbe1fd6b58782e19d9dff10d9d4ebaa1e1.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\27\27aa0d56db9179af39e90864acd15b1e218bc962.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\27\27aa0d56db9179af39e90864acd15b1e218bc962.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\e0\e0195c21d7c467b378673b24376c7c84b63b7107.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\e0\e0195c21d7c467b378673b24376c7c84b63b7107.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\be\be388f17bb8c64003b857def419913fa6b3f608c.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\be\be388f17bb8c64003b857def419913fa6b3f608c.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\2c\2cd896039ce6c58c1ff3bac38392f30395551e99.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\2c\2cd896039ce6c58c1ff3bac38392f30395551e99.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\97\97e22125153633afcec3b8075eae6409a39764f3.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\97\97e22125153633afcec3b8075eae6409a39764f3.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\11\11cd3403902a351bc87d16669661735b2c0377c9.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\11\11cd3403902a351bc87d16669661735b2c0377c9.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\44\4464e94d5b8dccc3d03f3e89e668870d0511675b.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\44\4464e94d5b8dccc3d03f3e89e668870d0511675b.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\80\8028441037a4fd5282dd5fef208aaf41079bdc1c.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\80\8028441037a4fd5282dd5fef208aaf41079bdc1c.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\24\24031ae798f74808e1d7441e106bcd8df6962a6a.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\24\24031ae798f74808e1d7441e106bcd8df6962a6a.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\84\847e1997c614e19450787dc196aa52178cdfdeed.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\84\847e1997c614e19450787dc196aa52178cdfdeed.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\1b\1b257fa7cb66a1011b7928420b23369f699c0475.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\1b\1b257fa7cb66a1011b7928420b23369f699c0475.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\b2\b2ecf2bafa94cac0664c3a0303b31a41e31b3e17.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\b2\b2ecf2bafa94cac0664c3a0303b31a41e31b3e17.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\2b\2b7d2a781bd1987800a2ac4f274c9514900b0c72.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\2b\2b7d2a781bd1987800a2ac4f274c9514900b0c72.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\be\bef643257671e12280e541f5daa0d5fd7ce902f3.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\be\bef643257671e12280e541f5daa0d5fd7ce902f3.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\36\36ae8ed0674609f2d180b0e6ca6ada439d9e50e7.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\36\36ae8ed0674609f2d180b0e6ca6ada439d9e50e7.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\e7\e7cd49dcdc18f6c058798fad619896d53e890616.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\e7\e7cd49dcdc18f6c058798fad619896d53e890616.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\bf\bf75b3d1929a397c19691121c4e07985382b06f3.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\bf\bf75b3d1929a397c19691121c4e07985382b06f3.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\3b\3bf88399b9015c1aff427137430f844eee16c84c.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\3b\3bf88399b9015c1aff427137430f844eee16c84c.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\ec\ec0b9676d6fd55417d40ed23726c89a27491984b.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\ec\ec0b9676d6fd55417d40ed23726c89a27491984b.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\4c\4c33823f333509218da4884959c15b2fcd735cd2.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\4c\4c33823f333509218da4884959c15b2fcd735cd2.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\d3\d3deac30c1967e95d5d0f8b0f7ab60f7bfadf03e.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\d3\d3deac30c1967e95d5d0f8b0f7ab60f7bfadf03e.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/cf/cf695f6e0e16ddf06bbcbb15ea7be2a29ba45b2a.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/93/938a76f803a3b3a599340a6822662560428d9d51.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/77/778d712bd4a10085f70e72701caf25b954eacfb6.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/23/239328c43aa4bfc55f3a87f425cb8e26ba9205af.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/3b/3bf88399b9015c1aff427137430f844eee16c84c.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/80/8028441037a4fd5282dd5fef208aaf41079bdc1c.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/7c/7c8a4347ea78a4e78ae2d150c478a887cca19d15.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Register BootDiagnostics
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/a7/a7ce725829b89df01a4faa7bfb78ccc60af18935.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/7f/7f5d4a30004525ecb91d588ef6923a2c5df57173.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/1b/1b257fa7cb66a1011b7928420b23369f699c0475.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/36/36ae8ed0674609f2d180b0e6ca6ada439d9e50e7.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/b2/b2ecf2bafa94cac0664c3a0303b31a41e31b3e17.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/be/bef643257671e12280e541f5daa0d5fd7ce902f3.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/2b/2b7d2a781bd1987800a2ac4f274c9514900b0c72.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/24/24031ae798f74808e1d7441e106bcd8df6962a6a.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/d9/d9fcf23ea9dd81f4d40fafea68d5e8d14340639c.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/1a/1adc8588877fffefab2e364ae9f2f3a45f2bd65f.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/be/be388f17bb8c64003b857def419913fa6b3f608c.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/84/847e1997c614e19450787dc196aa52178cdfdeed.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/00/00f0f2d2f21408a475279a2a1b0799f1d0065aca.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/34/34b897bbe1fd6b58782e19d9dff10d9d4ebaa1e1.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/d3/d3deac30c1967e95d5d0f8b0f7ab60f7bfadf03e.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/4c/4c33823f333509218da4884959c15b2fcd735cd2.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/ec/ec0b9676d6fd55417d40ed23726c89a27491984b.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/bf/bf75b3d1929a397c19691121c4e07985382b06f3.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/97/97e22125153633afcec3b8075eae6409a39764f3.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/e0/e0195c21d7c467b378673b24376c7c84b63b7107.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/e7/e7cd49dcdc18f6c058798fad619896d53e890616.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/2c/2cd896039ce6c58c1ff3bac38392f30395551e99.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/27/27aa0d56db9179af39e90864acd15b1e218bc962.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/11/11cd3403902a351bc87d16669661735b2c0377c9.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/44/4464e94d5b8dccc3d03f3e89e668870d0511675b.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Register GameRoot
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/7b/7b772a17a405aea612e30fd5a00e95e6fb2b6fdf.js" loaded.
+
+2026-11-30 23:07:44 - debug: [[Executor]] Register AppRoot
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/82/82bfadd04ebf4a6871ee280429b6b515695c7efe.js" loaded.
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\c9\c9f9346f2b6678d7559426f2219a2a6eebb782d8.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\c9\c9f9346f2b6678d7559426f2219a2a6eebb782d8.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/c9/c9f9346f2b6678d7559426f2219a2a6eebb782d8.js" loaded.
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\4d\4d64b3cd225ec7a364270903889574d08dbd81d6.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\4d\4d64b3cd225ec7a364270903889574d08dbd81d6.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/4d/4d64b3cd225ec7a364270903889574d08dbd81d6.js" loaded.
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\4e\4ecf899f61a62f482b70d67cc0a78ae5dcc5064e.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\4e\4ecf899f61a62f482b70d67cc0a78ae5dcc5064e.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/4e/4ecf899f61a62f482b70d67cc0a78ae5dcc5064e.js" loaded.
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\ff\ff90a7b768682687c6892b19c47cb5c6dfa6bf7a.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\ff\ff90a7b768682687c6892b19c47cb5c6dfa6bf7a.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/ff/ff90a7b768682687c6892b19c47cb5c6dfa6bf7a.js" loaded.
+
+2026-11-30 23:07:44 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\7f\7f263039750249127f6ac14a9148ed3735ff4afb.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\7f\7f263039750249127f6ac14a9148ed3735ff4afb.js is not in module cache!
+
+2026-11-30 23:07:44 - debug: [[Executor]] Module "pack:///chunks/7f/7f263039750249127f6ac14a9148ed3735ff4afb.js" loaded.
+
+2026-11-30 23:07:45 - debug: D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\13\1301b31e23ccce18cc81d1a8661bc72e1d1f2fd3.js resolved to D:\Workspace\TapTap\奶茶挤挤\build-artifacts\cocos-p1b-build-source\20261130-wechat-v1-17\temp\programming\packer-driver\targets\editor\chunks\13\1301b31e23ccce18cc81d1a8661bc72e1d1f2fd3.js is not in module cache!
+
+2026-11-30 23:07:45 - debug: [[Executor]] Module "pack:///chunks/13/1301b31e23ccce18cc81d1a8661bc72e1d1f2fd3.js" loaded.
+
+2026-11-30 23:07:45 - debug: [[Executor]] Module "pack:///chunks/6d/6d8fd2b0177941b032ddc0733af48a561fb60657.js" loaded.
+
+2026-11-30 23:07:45 - groupEnd: Imports all modules
+
+2026-11-30 23:07:45 - debug: [[Executor]] after unlock
+
+2026-11-30 23:07:45 - debug: Incremental keys: regeneratorRuntime,b2jsb
+
+2026-11-30 23:07:45 - debug: Init bundle share assets start..., progress: 9%
+
+2026-11-30 23:07:45 - debug: Init bundle share assets start..., progress: 13%
+
+2026-11-30 23:07:45 - debug: Init bundle share assets success..., progress: 9%
+
+2026-11-30 23:07:45 - debug: Init bundle share assets success..., progress: 13%
+
+2026-11-30 23:07:45 - debug: handle json group in bundle internal
+
+2026-11-30 23:07:45 - debug: handle json group in bundle internal success
+
+2026-11-30 23:07:45 - debug: handle json group in bundle common
+
+2026-11-30 23:07:45 - debug: handle json group in bundle resources
+
+2026-11-30 23:07:45 - debug: handle json group in bundle classic
+
+2026-11-30 23:07:45 - debug: handle json group in bundle main
+
+2026-11-30 23:07:45 - debug: init image compress task 0 in bundle internal
+
+2026-11-30 23:07:45 - debug: handle json group in bundle main success
+
+2026-11-30 23:07:45 - debug: init image compress task 0 in bundle main
+
+2026-11-30 23:07:45 - debug: handle json group in bundle classic success
+
+2026-11-30 23:07:45 - debug: init image compress task 0 in bundle classic
+
+2026-11-30 23:07:45 - debug: handle json group in bundle resources success
+
+2026-11-30 23:07:45 - debug: init image compress task 0 in bundle resources
+
+2026-11-30 23:07:45 - debug: handle json group in bundle common success
+
+2026-11-30 23:07:45 - debug: init image compress task 0 in bundle common
+
+2026-11-30 23:07:45 - debug: // ---- build task 查询 Asset Bundle ---- (712ms)
+
+2026-11-30 23:07:45 - log: run build task 查询 Asset Bundle success in 712 ms√, progress: 14%
+
+2026-11-30 23:07:45 - debug: [Build Memory track]: 查询 Asset Bundle start:243.80MB, end 266.99MB, increase: 23.19MB
+
+2026-11-30 23:07:45 - debug: 查询 Asset Bundle start, progress: 14%
+
+2026-11-30 23:07:45 - debug: // ---- build task 查询 Asset Bundle ----
+
+2026-11-30 23:07:45 - debug: // ---- build task 查询 Asset Bundle ---- (4ms)
+
+2026-11-30 23:07:45 - log: run build task 查询 Asset Bundle success in 4 ms√, progress: 19%
+
+2026-11-30 23:07:45 - debug: [Build Memory track]: 查询 Asset Bundle start:267.04MB, end 267.21MB, increase: 177.35KB
+
+2026-11-30 23:07:45 - debug: 打包脚本 start, progress: 19%
+
+2026-11-30 23:07:45 - debug: // ---- build task 打包脚本 ----
+
+2026-11-30 23:07:46 - log: [buildPolyfillsCommand]enter sub process 4896, 9229, see: chrome://inspect/#devices
+
+2026-11-30 23:07:50 - debug: execute-script-end with buildPolyfillsCommand 5341ms
+
+2026-11-30 23:07:50 - debug: Generate systemJs..., progress: 19%
+
+2026-11-30 23:07:54 - debug: execute-script-end with buildSystemJsCommand 3728ms
+
+2026-11-30 23:07:54 - debug: 构建项目脚本 start..., progress: 19%
+
+2026-11-30 23:07:54 - debug: 构建项目脚本 start..., progress: 13%
+
+2026-11-30 23:08:01 - log: [buildScriptCommand]Number of non-entry chunks: 5
+
+2026-11-30 23:08:01 - debug: execute-script-end with buildScriptCommand 7780ms
+
+2026-11-30 23:08:01 - debug: Copy externalScripts success!
+
+2026-11-30 23:08:01 - debug: 构建项目脚本 in (7847 ms) √, progress: 19%
+
+2026-11-30 23:08:01 - debug: 构建项目脚本 in (7847 ms) √, progress: 13%
+
+2026-11-30 23:08:01 - debug: 构建引擎脚本 start..., progress: 19%
+
+2026-11-30 23:08:01 - debug: mangleProperties is enabled, found engine-mangle-config.json, use it
+
+2026-11-30 23:08:02 - debug: Error: Exit process with code:null, signal:SIGTERM in task build-script    at ChildProcess.<anonymous> (C:\ProgramData\cocos\editors\Creator\3.8.8\resources\app.asar\builtin\builder\dist\worker\worker-pools\sub-process-manager.ccc:1:2409)    at ChildProcess.emit (node:events:519:28)    at Process.ChildProcess._handle.onexit (node:internal/child_process:294:12)
+
+2026-11-30 23:08:02 - debug: Use cache engine: {link(C:\Users\vinki\AppData\Local\Temp\CocosCreator\3.8.8\builder\engine\a8fd0d8d6dad11e81de1c7ed9238dcca)}
+
+2026-11-30 23:08:02 - debug: Use cache, md5String: debug=false,sourceMaps=false,includeModules=["2d","affine-transform","audio","base","custom-pipeline","gfx-webgl","graphics","physics-2d-box2d","rich-text","tween","ui","ui-skew","custom-pipeline-builtin-scripts"],engineVersion="3.8.8",platformType="WECHAT",split=undefined,nativeCodeBundleMode="wasm",targets=undefined,entry="C:\\ProgramData\\cocos\\editors\\Creator\\3.8.8\\resources\\resources\\3d\\engine",noDeprecatedFeatures=undefined,loose=true,assetURLFormat="relative-from-out",flags={"DEBUG":false,"LOAD_BULLET_MANUALLY":false,"LOAD_SPINE_MANUALLY":false},preserveType=undefined,wasmCompressionMode=false,enableNamedRegisterForSystemJSModuleFormat=undefined,mangleProperties=false,inlineEnum=true,
+
+2026-11-30 23:08:02 - debug: Use cache, options: {  "entry": "C:\\ProgramData\\cocos\\editors\\Creator\\3.8.8\\resources\\resources\\3d\\engine",  "debug": false,  "mangleProperties": false,  "inlineEnum": true,  "sourceMaps": false,  "includeModules": [    "2d",    "affine-transform",    "audio",    "base",    "custom-pipeline",    "gfx-webgl",    "graphics",    "physics-2d-box2d",    "rich-text",    "tween",    "ui",    "ui-skew",    "custom-pipeline-builtin-scripts"  ],  "engineVersion": "3.8.8",  "md5Map": [],  "engineName": "cocos-js",  "output": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-wechat-minigame-build\\20261130-wechat-v1-17\\wechatgame\\cocos-js",  "platformType": "WECHAT",  "useCache": true,  "nativeCodeBundleMode": "wasm",  "wasmCompressionMode": false,  "assetURLFormat": "relative-from-out",  "flags": {    "DEBUG": false,    "LOAD_BULLET_MANUALLY": false,    "LOAD_SPINE_MANUALLY": false  }}
+
+2026-11-30 23:08:02 - debug: 构建引擎脚本 in (309 ms) √, progress: 19%
+
+2026-11-30 23:08:02 - debug: Copy plugin script ..., progress: 19%
+
+2026-11-30 23:08:02 - debug: Generate import-map..., progress: 19%
+
+2026-11-30 23:08:02 - debug: // ---- build task 打包脚本 ---- (17346ms)
+
+2026-11-30 23:08:02 - log: run build task 打包脚本 success in 17 s√, progress: 24%
+
+2026-11-30 23:08:02 - debug: [Build Memory track]: 打包脚本 start:267.35MB, end 265.81MB, increase: -1577.36KB
+
+2026-11-30 23:08:02 - debug: Build Assets start, progress: 24%
+
+2026-11-30 23:08:02 - debug: // ---- build task Build Assets ----
+
+2026-11-30 23:08:02 - debug: Build bundles..., progress: 24%
+
+2026-11-30 23:08:02 - debug: Pack Images start, progress: 24%
+
+2026-11-30 23:08:02 - debug: Pack Images start, progress: 13%
+
+2026-11-30 23:08:02 - debug: Number of pac assets: 1
+
+2026-11-30 23:08:02 - debug: No pack results
+
+2026-11-30 23:08:02 - debug: Compress image start..., progress: 24%
+
+2026-11-30 23:08:02 - debug: Compress image start..., progress: 13%
+
+2026-11-30 23:08:02 - group: Compress image...
+
+2026-11-30 23:08:02 - debug: sort compress task {}
+
+2026-11-30 23:08:02 - debug: Num of all image compress task 0, really: 0, configTasks: 0
+
+2026-11-30 23:08:02 - debug: No image need to compress
+
+2026-11-30 23:08:02 - groupEnd: Compress image...
+
+2026-11-30 23:08:02 - debug: Compress image success..., progress: 24%
+
+2026-11-30 23:08:02 - debug: Compress image success..., progress: 13%
+
+2026-11-30 23:08:02 - debug: Output asset in bundles start, progress: 24%
+
+2026-11-30 23:08:02 - debug: Output asset in bundles start, progress: 13%
+
+2026-11-30 23:08:02 - debug: Handle all json groups in bundle internal
+
+2026-11-30 23:08:02 - debug: handle json group
+
+2026-11-30 23:08:02 - debug: Handle all json groups in bundle common
+
+2026-11-30 23:08:02 - debug: handle json group
+
+2026-11-30 23:08:02 - debug: Handle all json groups in bundle resources
+
+2026-11-30 23:08:02 - debug: handle json group
+
+2026-11-30 23:08:02 - debug: Handle all json groups in bundle classic
+
+2026-11-30 23:08:02 - debug: handle json group
+
+2026-11-30 23:08:02 - debug: handle single json
+
+2026-11-30 23:08:02 - debug: Handle all json groups in bundle main
+
+2026-11-30 23:08:02 - debug: handle json group
+
+2026-11-30 23:08:02 - debug: handle single json
+
+2026-11-30 23:08:02 - debug: handle single json
+
+2026-11-30 23:08:02 - debug: handle single json
+
+2026-11-30 23:08:02 - debug: Json group(0e107f583) compile success，json number: 6
+
+2026-11-30 23:08:02 - debug: handle single json
+
+2026-11-30 23:08:02 - debug: Output asset in bundles success, progress: 24%
+
+2026-11-30 23:08:02 - debug: Output asset in bundles success, progress: 13%
+
+2026-11-30 23:08:02 - debug: Output asset in bundles start, progress: 24%
+
+2026-11-30 23:08:02 - debug: Output asset in bundles start, progress: 13%
+
+2026-11-30 23:08:02 - debug: compress config of bundle internal...
+
+2026-11-30 23:08:02 - debug: compress config of bundle internal success
+
+2026-11-30 23:08:02 - debug: compress config of bundle common...
+
+2026-11-30 23:08:02 - debug: compress config of bundle common success
+
+2026-11-30 23:08:02 - debug: compress config of bundle resources...
+
+2026-11-30 23:08:02 - debug: compress config of bundle resources success
+
+2026-11-30 23:08:02 - debug: compress config of bundle classic...
+
+2026-11-30 23:08:02 - debug: compress config of bundle classic success
+
+2026-11-30 23:08:02 - debug: compress config of bundle main...
+
+2026-11-30 23:08:02 - debug: compress config of bundle main success
+
+2026-11-30 23:08:02 - debug: output config of bundle internal
+
+2026-11-30 23:08:02 - debug: output config of bundle internal success
+
+2026-11-30 23:08:02 - debug: output config of bundle common
+
+2026-11-30 23:08:02 - debug: output config of bundle common success
+
+2026-11-30 23:08:02 - debug: output config of bundle resources
+
+2026-11-30 23:08:02 - debug: output config of bundle resources success
+
+2026-11-30 23:08:02 - debug: output config of bundle classic
+
+2026-11-30 23:08:02 - debug: output config of bundle classic success
+
+2026-11-30 23:08:02 - debug: output config of bundle main
+
+2026-11-30 23:08:02 - debug: output config of bundle main success
+
+2026-11-30 23:08:02 - debug: Output asset in bundles success, progress: 24%
+
+2026-11-30 23:08:02 - debug: Output asset in bundles success, progress: 13%
+
+2026-11-30 23:08:02 - debug: // ---- build task Build Assets ---- (578ms)
+
+2026-11-30 23:08:02 - log: run build task Build Assets success in 578 ms√, progress: 29%
+
+2026-11-30 23:08:02 - debug: [Build Memory track]: Build Assets start:265.85MB, end 268.77MB, increase: 2.91MB
+
+2026-11-30 23:08:02 - debug: wechatgame:(onAfterBundleBuildTask) start..., progress: 29%
+
+2026-11-30 23:08:02 - debug: wechatgame:(onAfterBundleBuildTask) start..., progress: 13%
+
+2026-11-30 23:08:02 - debug: // ---- build task wechatgame：onAfterBundleBuildTask ----
+
+2026-11-30 23:08:02 - debug: // ---- build task wechatgame：onAfterBundleBuildTask ---- (2ms)
+
+2026-11-30 23:08:02 - debug: wechatgame:(onAfterBundleBuildTask) in 2 ms ✓, progress: 29%
+
+2026-11-30 23:08:02 - debug: wechatgame:(onAfterBundleBuildTask) in 2 ms ✓, progress: 20%
+
+2026-11-30 23:08:02 - debug: wechatgame:(onAfterBuildAssets) start..., progress: 29%
+
+2026-11-30 23:08:02 - debug: // ---- build task wechatgame：onAfterBuildAssets ----
+
+2026-11-30 23:08:02 - debug: // ---- build task wechatgame：onAfterBuildAssets ---- (1ms)
+
+2026-11-30 23:08:02 - debug: wechatgame:(onAfterBuildAssets) in 1 ms ✓, progress: 31%
+
+2026-11-30 23:08:02 - debug: 整理部分构建选项内数据到 settings.json start, progress: 31%
+
+2026-11-30 23:08:02 - debug: // ---- build task 整理部分构建选项内数据到 settings.json ----
+
+2026-11-30 23:08:02 - debug: // ---- build task 整理部分构建选项内数据到 settings.json ---- (1ms)
+
+2026-11-30 23:08:02 - log: run build task 整理部分构建选项内数据到 settings.json success in 1 ms√, progress: 33%
+
+2026-11-30 23:08:02 - debug: [Build Memory track]: 整理部分构建选项内数据到 settings.json start:269.00MB, end 269.03MB, increase: 33.23KB
+
+2026-11-30 23:08:02 - debug: 填充脚本数据到 settings.json start, progress: 33%
+
+2026-11-30 23:08:02 - debug: // ---- build task 填充脚本数据到 settings.json ----
+
+2026-11-30 23:08:02 - debug: // ---- build task 填充脚本数据到 settings.json ---- (1ms)
+
+2026-11-30 23:08:02 - log: run build task 填充脚本数据到 settings.json success in 1 ms√, progress: 34%
+
+2026-11-30 23:08:02 - debug: [Build Memory track]: 填充脚本数据到 settings.json start:269.07MB, end 269.10MB, increase: 35.53KB
+
+2026-11-30 23:08:02 - debug: 整理部分构建选项内数据到 settings.json start, progress: 34%
+
+2026-11-30 23:08:02 - debug: // ---- build task 整理部分构建选项内数据到 settings.json ----
+
+2026-11-30 23:08:03 - debug: // ---- build task 整理部分构建选项内数据到 settings.json ---- (30ms)
+
+2026-11-30 23:08:03 - log: run build task 整理部分构建选项内数据到 settings.json success in 30 ms√, progress: 36%
+
+2026-11-30 23:08:03 - debug: [Build Memory track]: 整理部分构建选项内数据到 settings.json start:269.14MB, end 269.34MB, increase: 203.50KB
+
+2026-11-30 23:08:03 - debug: wechatgame:(onBeforeCompressSettings) start..., progress: 36%
+
+2026-11-30 23:08:03 - debug: // ---- build task wechatgame：onBeforeCompressSettings ----
+
+2026-11-30 23:08:03 - debug: // ---- build task wechatgame：onBeforeCompressSettings ---- (3ms)
+
+2026-11-30 23:08:03 - debug: wechatgame:(onBeforeCompressSettings) in 3 ms ✓, progress: 38%
+
+2026-11-30 23:08:03 - debug: cocos-service:(onBeforeCompressSettings) start..., progress: 38%
+
+2026-11-30 23:08:03 - debug: // ---- build task cocos-service：onBeforeCompressSettings ----
+
+2026-11-30 23:08:03 - debug: // ---- build task cocos-service：onBeforeCompressSettings ---- (4ms)
+
+2026-11-30 23:08:03 - debug: cocos-service:(onBeforeCompressSettings) in 4 ms ✓, progress: 40%
+
+2026-11-30 23:08:03 - debug: 整理静态模板文件 start, progress: 40%
+
+2026-11-30 23:08:03 - debug: // ---- build task 整理静态模板文件 ----
+
+2026-11-30 23:08:03 - debug: // ---- build task 整理静态模板文件 ---- (72ms)
+
+2026-11-30 23:08:03 - log: run build task 整理静态模板文件 success in 72 ms√, progress: 45%
+
+2026-11-30 23:08:03 - debug: [Build Memory track]: 整理静态模板文件 start:269.54MB, end 268.11MB, increase: -1460.59KB
+
+2026-11-30 23:08:03 - debug: cocos-service:(onAfterCompressSettings) start..., progress: 45%
+
+2026-11-30 23:08:03 - debug: // ---- build task cocos-service：onAfterCompressSettings ----
+
+2026-11-30 23:08:03 - debug: // ---- build task cocos-service：onAfterCompressSettings ---- (2ms)
+
+2026-11-30 23:08:03 - debug: cocos-service:(onAfterCompressSettings) in 2 ms ✓, progress: 46%
+
+2026-11-30 23:08:03 - debug: wechatgame:(onBeforeCopyBuildTemplate) start..., progress: 46%
+
+2026-11-30 23:08:03 - debug: // ---- build task wechatgame：onBeforeCopyBuildTemplate ----
+
+2026-11-30 23:08:03 - debug: // ---- build task wechatgame：onBeforeCopyBuildTemplate ---- (26ms)
+
+2026-11-30 23:08:03 - debug: wechatgame:(onBeforeCopyBuildTemplate) in 26 ms ✓, progress: 48%
+
+2026-11-30 23:08:03 - debug: wechatgame:(onAfterCopyBuildTemplate) start..., progress: 48%
+
+2026-11-30 23:08:03 - debug: // ---- build task wechatgame：onAfterCopyBuildTemplate ----
+
+2026-11-30 23:08:03 - debug: // ---- build task wechatgame：onAfterCopyBuildTemplate ---- (21ms)
+
+2026-11-30 23:08:03 - debug: wechatgame:(onAfterCopyBuildTemplate) in 21 ms ✓, progress: 50%
+
+2026-11-30 23:08:03 - debug: 给所有的资源加上 MD5 后缀 start, progress: 50%
+
+2026-11-30 23:08:03 - debug: // ---- build task 给所有的资源加上 MD5 后缀 ----
+
+2026-11-30 23:08:03 - debug: // ---- build task 给所有的资源加上 MD5 后缀 ---- (1ms)
+
+2026-11-30 23:08:03 - log: run build task 给所有的资源加上 MD5 后缀 success in 1 ms√, progress: 60%
+
+2026-11-30 23:08:03 - debug: [Build Memory track]: 给所有的资源加上 MD5 后缀 start:268.66MB, end 268.69MB, increase: 32.50KB
+
+2026-11-30 23:08:03 - debug: wechatgame:(onAfterBuild) start..., progress: 60%
+
+2026-11-30 23:08:03 - debug: // ---- build task wechatgame：onAfterBuild ----
+
+2026-11-30 23:08:03 - debug: // ---- build task wechatgame：onAfterBuild ---- (802ms)
+
+2026-11-30 23:08:03 - debug: wechatgame:(onAfterBuild) in 802 ms ✓, progress: 62%
+
+2026-11-30 23:08:03 - debug: cocos-service:(onAfterBuild) start..., progress: 62%
+
+2026-11-30 23:08:03 - debug: // ---- build task cocos-service：onAfterBuild ----
+
+2026-11-30 23:08:03 - debug: // ---- build task cocos-service：onAfterBuild ---- (4ms)
+
+2026-11-30 23:08:03 - debug: cocos-service:(onAfterBuild) in 4 ms ✓, progress: 64%
+
+2026-11-30 23:08:03 - debug: adsense-h5g-plugin:(onAfterBuild) start..., progress: 64%
+
+2026-11-30 23:08:03 - debug: // ---- build task adsense-h5g-plugin：onAfterBuild ----
+
+2026-11-30 23:08:03 - debug: // ---- build task adsense-h5g-plugin：onAfterBuild ---- (1ms)
+
+2026-11-30 23:08:03 - debug: adsense-h5g-plugin:(onAfterBuild) in 1 ms ✓, progress: 65%
+
+2026-11-30 23:08:03 - log: Asset DB is resume!
+
+2026-11-30 23:08:03 - debug: builder:build-project-total (19765ms)
+
+2026-11-30 23:08:03 - debug: build task(wechatgame) in 19765!
+
+2026-11-30 23:08:04 - debug: [Build Memory track]: builder:build-project-total start:240.13MB, end 268.59MB, increase: 28.46MB
+
+2026-11-30 23:08:04 - debug: ================================ build Task (wechatgame) Finished in (19 s)ms ================================
+

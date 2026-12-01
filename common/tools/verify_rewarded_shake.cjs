@@ -33,9 +33,10 @@ declare module 'cc' {
   export class Color { constructor(...args: any[]); }
   export class Graphics { fillColor: any; rect(...args: any[]): void; roundRect(...args: any[]): void; fill(): void; }
   export class Label { static Overflow: any; isValid: boolean; string: string; fontSize: number; lineHeight: number; color: any; isBold: boolean; overflow: any; }
-  export class Node { static EventType: any; constructor(name?: string); isValid: boolean; active: boolean; children: Node[]; addChild(node: Node): void; setPosition(...args: any[]): void; addComponent<T>(type: new (...args: any[]) => T): T; on(event: any, callback: (...args: any[]) => void): void; destroy(): void; }
+  export class Node { static EventType: any; constructor(name?: string); isValid: boolean; active: boolean; children: Node[]; addChild(node: Node): void; removeFromParent(): void; setPosition(...args: any[]): void; addComponent<T>(type: new (...args: any[]) => T): T; on(event: any, callback: (...args: any[]) => void): void; destroy(): void; }
   export class SubContextView {}
-  export class UITransform { setContentSize(...args: any[]): void; }
+  export class UITransform { setContentSize(...args: any[]): void; convertToNodeSpaceAR(location: { x: number; y: number }): { x: number; y: number }; }
+  export const view: { getVisibleSize(): { width: number; height: number } };
 }
 `);
 const ccShim = path.join(runDir, 'node_modules', 'cc');

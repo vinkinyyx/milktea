@@ -1,0 +1,22 @@
+{
+  "buildId": "20261201-wechat-v1-23-backtap",
+  "platform": "wechat",
+  "status": "FAIL",
+  "startedAt": "2026-12-01T00:58:20.464265+08:00",
+  "originalProject": "D:\\Workspace\\TapTap\\奶茶挤挤\\common\\game",
+  "stagedProject": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-p1b-build-source\\20261201-wechat-v1-23-backtap",
+  "output": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-wechat-minigame-build\\20261201-wechat-v1-23-backtap\\wechatgame",
+  "appId": "wx71e5cb7fdb6c766e",
+  "version": "0.0.1",
+  "creator": "C:\\ProgramData\\cocos\\editors\\Creator\\3.8.8\\CocosCreator.exe",
+  "buildTarget": "wechatgame",
+  "sourceManifestCount": 324,
+  "sourceManifestSha256": "5f427de1abe8f20a3c939dfe8f4e60ec3c3bd0d4611f656e424608985ee40f38",
+  "release-assetsExitCode": 0,
+  "release-codeExitCode": 0,
+  "open-data-regressionExitCode": 0,
+  "rank-host-regressionExitCode": 1,
+  "error": "rank-host-regression failed with exit 1; see D:\\Workspace\\TapTap\\奶茶挤挤\\evidence\\Wechat\\20261201-wechat-v1-23-backtap\\rank-host-regression.log",
+  "originalSourceChanges": [],
+  "finishedAt": "2026-12-01T00:58:29.849235+08:00"
+}

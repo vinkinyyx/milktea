@@ -1014,14 +1014,14 @@ export class GameRoot extends Component {
   }
   private onTouchStart(event:any):void{this.ignoreMouseUntil=Date.now()+600;this.beginPointer(event,event.getID?.()??0);}
   private onTouchMove(event:any):void{this.updatePressedState(event);if(this.pointerKind==='cup'&&this.primaryPointer===(event.getID?.()??0))this.moveCup(event);}
-  private onTouchEnd(event:any):void{if(this.primaryPointer===(event.getID?.()??0))this.endPointer(event);}
-  private onTouchCancel(event:any):void{if(this.primaryPointer===(event.getID?.()??0))this.cancelPointer();}
+  private onTouchEnd(event:any):void{const id=event.getID?.()??0;if(this.platformRankActive){if(!this.platformPresentation?.handlesOverlayInput){const p=this.point(event);this.platformPresentation?.handleOverlayPointer?.('end',id,p.x,p.y);}return;}if(this.primaryPointer===id)this.endPointer(event);}
+  private onTouchCancel(event:any):void{const id=event.getID?.()??0;if(this.platformRankActive){if(!this.platformPresentation?.handlesOverlayInput){const p=this.point(event);this.platformPresentation?.handleOverlayPointer?.('cancel',id,p.x,p.y);}return;}if(this.primaryPointer===id)this.cancelPointer();}
   private onMouseDown(event:any):void{if(Date.now()<this.ignoreMouseUntil)return;this.beginPointer(event,-1);}
   private onMouseMove(event:any):void{if(Date.now()<this.ignoreMouseUntil)return;this.updatePressedState(event);if(this.pointerKind==='cup'&&this.primaryPointer===-1)this.moveCup(event);}
-  private onMouseUp(event:any):void{if(Date.now()<this.ignoreMouseUntil)return;if(this.primaryPointer===-1)this.endPointer(event);}
+  private onMouseUp(event:any):void{if(Date.now()<this.ignoreMouseUntil)return;if(this.platformRankActive){if(!this.platformPresentation?.handlesOverlayInput){const p=this.point(event);this.platformPresentation?.handleOverlayPointer?.('end',-1,p.x,p.y);}return;}if(this.primaryPointer===-1)this.endPointer(event);}
   private updatePressedState(event:any):void{if(this.pointerKind!=='ui'||!this.startedInButton)return;const b=this.buttons.find(v=>v.id===this.startedInButton),p=this.point(event);if(b)this.setButtonState(b.id,this.contains(b.rect,p.x,p.y)?'pressed':'normal');}
   private inDropBand(p:{x:number;y:number}):boolean{return p.x>=80&&p.x<=670&&p.y>=180&&p.y<=320;}
-  private beginPointer(event:any,id:number):void{if(this.primaryPointer!==null||this.platformRankActive)return;const p=this.point(event);
+  private beginPointer(event:any,id:number):void{const p=this.point(event);if(this.platformRankActive){if(!this.platformPresentation?.handlesOverlayInput)this.platformPresentation?.handleOverlayPointer?.('start',id,p.x,p.y);return;}if(this.primaryPointer!==null)return;
     if(this.overlayVisible){const hit=this.overlayButtons.find(b=>this.contains(b.rect,p.x,p.y));this.primaryPointer=id;this.pointerKind='overlay';this.startedInOverlay=hit?.id??null;return;}
     const hit=this.buttons.find(b=>this.contains(b.rect,p.x,p.y));this.primaryPointer=id;
     if(hit){this.pointerKind='ui';this.startedInButton=hit.id;void this.effects?.play('tap',p.x,p.y,`button:${hit.id}`,this.reducedMotion);if(hit.enabled!==false)this.setButtonState(hit.id,'pressed');return;}

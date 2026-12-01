@@ -1,0 +1,23 @@
+{
+  "buildId": "20261201-wechat-v1-27-native-touch",
+  "platform": "wechat",
+  "status": "FAIL",
+  "startedAt": "2026-12-01T01:58:34.785327+08:00",
+  "originalProject": "D:\\Workspace\\TapTap\\奶茶挤挤\\common\\game",
+  "stagedProject": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-p1b-build-source\\20261201-wechat-v1-27-native-touch",
+  "output": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-wechat-minigame-build\\20261201-wechat-v1-27-native-touch\\wechatgame",
+  "appId": "wx71e5cb7fdb6c766e",
+  "version": "0.0.1",
+  "creator": "C:\\ProgramData\\cocos\\editors\\Creator\\3.8.8\\CocosCreator.exe",
+  "buildTarget": "wechatgame",
+  "sourceManifestCount": 324,
+  "sourceManifestSha256": "d48b83d408ef31deb72e50f2ec90a0af0a3c6f789604d0bcbda1f3d2a0126ecf",
+  "release-assetsExitCode": 0,
+  "release-codeExitCode": 0,
+  "open-data-regressionExitCode": 0,
+  "rank-host-regressionExitCode": 0,
+  "typecheckExitCode": 2,
+  "error": "typecheck failed with exit 2; see D:\\Workspace\\TapTap\\奶茶挤挤\\evidence\\Wechat\\20261201-wechat-v1-27-native-touch\\typecheck.log",
+  "originalSourceChanges": [],
+  "finishedAt": "2026-12-01T01:58:43.070765+08:00"
+}

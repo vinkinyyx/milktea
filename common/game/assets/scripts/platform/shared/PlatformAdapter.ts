@@ -25,7 +25,11 @@ export interface PlatformRankTheme {
 /** Optional platform-owned UI. Shared gameplay only supplies its existing rank score. */
 export interface PlatformPresentation {
   initialize(): void;
+  /** True when the platform view receives host-level pointer events directly. */
+  handlesOverlayInput?: boolean;
   openLeaderboard(container: object, options: { score: number; rulesVersion: string; onClose: () => void; theme: PlatformRankTheme }): () => void;
+  /** Optional platform overlay hit routing for hosts where canvas nodes do not receive native touch events. Coordinates use shared 750x1334 UI space. */
+  handleOverlayPointer?(phase: 'start' | 'end' | 'cancel', pointerId: number, x: number, y: number): void;
   /** Returns a user-visible failure message, or null when the host accepted the share request. */
   shareResult(): string | null;
   dispose(): void;

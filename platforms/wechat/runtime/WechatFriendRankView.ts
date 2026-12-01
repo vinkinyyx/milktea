@@ -1,6 +1,6 @@
-import { Node, SubContextView, UITransform } from 'cc';
+import { Node, SubContextView, UITransform, view as ccView } from 'cc';
 import type { PlatformPresentation, PlatformRankTheme } from '../shared/PlatformAdapter';
-import { wechatApi } from './WechatHost';
+import { wechatApi, type WechatTouchEvent } from './WechatHost';
 
 type RankOptions = { score: number; rulesVersion: string; onClose: () => void; theme: PlatformRankTheme };
 type Phase = 'checking' | 'ready' | 'denied-privacy' | 'denied-friend' | 'unsupported' | 'error';
@@ -11,13 +11,34 @@ const VIEW_WIDTH = 750;
 const VIEW_HEIGHT = 1334;
 const AUTH_TIMEOUT = 5000;
 const SHARE_TITLE = '来《奶茶挤挤》接住小料，看看谁能挤出高分！';
-const SHARE_IMAGE = 'share-card.png';
+const SHARE_IMAGE = 'share-card.jpg';
 
 export class WechatFriendRankView implements PlatformPresentation {
   private callback: (() => Record<string, unknown>) | null = null;
   private sequence = 0;
   private activeDispose: (() => void) | null = null;
   private authorizationDenied = false;
+  private privacyAuthorizationDenied = false;
+  private overlayPointer: { id: number; target: string | null } | null = null;
+  private overlayHits: Array<{ id: string; rect: { x: number; y: number; width: number; height: number }; run: () => void }> = [];
+  private nativeTouchActive = false;
+  private removeNativeTouchListeners: (() => void) | null = null;
+
+  get handlesOverlayInput(): boolean { return this.nativeTouchActive; }
+
+  handleOverlayPointer(phase: 'start' | 'end' | 'cancel', pointerId: number, x: number, y: number): void {
+    if (phase === 'cancel') { if (this.overlayPointer?.id === pointerId) this.overlayPointer = null; return; }
+    if (phase === 'start') {
+      const hit = this.overlayHits.find(item => x >= item.rect.x && x <= item.rect.x + item.rect.width && y >= item.rect.y && y <= item.rect.y + item.rect.height);
+      this.overlayPointer = { id: pointerId, target: hit?.id ?? null };
+      return;
+    }
+    const pointer = this.overlayPointer;
+    this.overlayPointer = null;
+    if (!pointer || pointer.id !== pointerId || !pointer.target) return;
+    const hit = this.overlayHits.find(item => item.id === pointer.target && x >= item.rect.x && x <= item.rect.x + item.rect.width && y >= item.rect.y && y <= item.rect.y + item.rect.height);
+    hit?.run();
+  }
 
   initialize(): void {
     const wx = wechatApi();
@@ -44,16 +65,61 @@ export class WechatFriendRankView implements PlatformPresentation {
     this.activeDispose?.();
     this.activeDispose = null;
     const view = this;
-    const panelId = `rank-${++this.sequence}`;
+    const sessionSequence = ++this.sequence;
+    const panelId = `rank-${sessionSequence}`;
     const parent = container as Node;
     const root = new Node('FriendRankPanel');
     parent.addChild(root);
-    root.addComponent(UITransform).setContentSize(VIEW_WIDTH, VIEW_HEIGHT);
-
+    const rootTransform = root.addComponent(UITransform);
+    rootTransform.setContentSize(VIEW_WIDTH, VIEW_HEIGHT);
+    const routeNodeTouch = (phase: 'start' | 'end' | 'cancel', event: any): void => {
+      const location = event.getUILocation?.() ?? event.getLocation?.();
+      if (!location) return;
+      const local = rootTransform.convertToNodeSpaceAR(location);
+      view.handleOverlayPointer(phase, event.getID?.() ?? 0, local.x + VIEW_WIDTH / 2, local.y + VIEW_HEIGHT / 2);
+    };
     const metrics = this.layout();
+    const wxTouch = wechatApi();
+    const nativeTouchReady = !!(wxTouch?.onTouchStart && wxTouch.onTouchEnd && wxTouch.offTouchStart && wxTouch.offTouchEnd);
+    if (nativeTouchReady) {
+      const toPoint = (event: WechatTouchEvent): { id: number; x: number; y: number } | null => {
+        const touch = event.changedTouches?.[0] ?? event.touches?.[0];
+        const info = wxTouch?.getWindowInfo?.();
+        if (!touch || !info?.windowWidth || !info.windowHeight || typeof touch.clientX !== 'number' || typeof touch.clientY !== 'number') return null;
+        const scale = VIEW_WIDTH / info.windowWidth;
+        const visible = ccView.getVisibleSize();
+        return {
+          id: typeof touch.identifier === 'number' ? touch.identifier : 0,
+          x: touch.clientX * scale - (visible.width - VIEW_WIDTH) / 2,
+          y: (info.windowHeight - touch.clientY) * scale - (visible.height - VIEW_HEIGHT) / 2,
+        };
+      };
+      const start = (event: WechatTouchEvent): void => { const point = toPoint(event); if (point) this.handleOverlayPointer('start', point.id, point.x, point.y); };
+      const end = (event: WechatTouchEvent): void => { const point = toPoint(event); if (point) this.handleOverlayPointer('end', point.id, point.x, point.y); };
+      const cancel = (event: WechatTouchEvent): void => { const point = toPoint(event); if (point) this.handleOverlayPointer('cancel', point.id, point.x, point.y); };
+      wxTouch.onTouchStart!(start);
+      wxTouch.onTouchEnd!(end);
+      if (wxTouch.onTouchCancel) wxTouch.onTouchCancel(cancel);
+      this.nativeTouchActive = true;
+      this.removeNativeTouchListeners = () => {
+        try { wxTouch.offTouchStart?.(start); wxTouch.offTouchEnd?.(end); wxTouch.offTouchCancel?.(cancel); } catch { /* host may already have removed listeners */ }
+        this.nativeTouchActive = false;
+        this.removeNativeTouchListeners = null;
+      };
+    } else {
+      root.on(Node.EventType.TOUCH_START, (event: any) => routeNodeTouch('start', event));
+      root.on(Node.EventType.TOUCH_END, (event: any) => routeNodeTouch('end', event));
+      root.on(Node.EventType.TOUCH_CANCEL, (event: any) => routeNodeTouch('cancel', event));
+      this.nativeTouchActive = false;
+    }
     let closed = false;
     let disposed = false;
     let closeSent = false;
+    let checkSequence = 0;
+    let actionSequence = 0;
+    let pendingCheck = 0;
+    const cancelPending = new Set<() => void>();
+    const hits: Array<{ id: string; rect: { x: number; y: number; width: number; height: number }; run: () => void }> = this.overlayHits = [];
 
     const context = (): { postMessage: (message: Record<string, unknown>) => void } | undefined => wechatApi()?.getOpenDataContext?.();
 
@@ -84,6 +150,9 @@ export class WechatFriendRankView implements PlatformPresentation {
     root.addChild(actionRoot);
     actionRoot.addComponent(UITransform).setContentSize(VIEW_WIDTH, VIEW_HEIGHT);
 
+    hits.push({ id: `back-${sessionSequence}`, rect: metrics.back, run: () => requestClose() });
+    // The back action is idempotent and also stays wired directly to its Cocos node.
+    // This gives it a native node event path alongside the shared host hit router.
     options.theme.button(root, '返回', metrics.back, () => requestClose(), 'back');
     function sendClose(): void {
       if (closeSent) return;
@@ -108,15 +177,29 @@ export class WechatFriendRankView implements PlatformPresentation {
     }
 
     function renderActions(actions: Action[]): void {
-      while (actionRoot.children.length) actionRoot.children[0].destroy();
+      // Cocos defers destroy() until end-of-frame. Detach each old node now so it
+      // immediately leaves hit testing; its captured generation also invalidates callbacks.
+      for (let index = hits.length - 1; index >= 0; index--) if (hits[index].id.startsWith('action-')) hits.splice(index, 1);
+      view.overlayPointer = null;
+      const retired = actionRoot.children.slice();
+      actionSequence++;
+      for (const node of retired) {
+        node.active = false;
+        node.removeFromParent();
+        if (node.isValid) node.destroy();
+      }
+      const generation = actionSequence;
       actions.forEach((item, index) => {
         const primaryY = metrics.panel.y + Math.round(metrics.panel.height * 0.26);
-        options.theme.button(actionRoot, item.label, {
+        const rect = {
           x: metrics.centerX - 170,
           y: primaryY - index * 104,
           width: 340,
           height: 88,
-        }, item.run);
+        };
+        const id = `action-${generation}-${index}`;
+        hits.push({ id, rect, run: () => { if (!closed && generation === actionSequence) item.run(); } });
+        options.theme.button(actionRoot, item.label, rect, () => undefined);
       });
     }
 
@@ -135,12 +218,13 @@ export class WechatFriendRankView implements PlatformPresentation {
               try {
                 wx.openSetting!({
                   success: result => {
+                    if (closed || view.sequence !== sessionSequence) return;
                     const allowed = !!result.authSetting?.['scope.WxFriendInteraction'];
                     view.authorizationDenied = !allowed;
                     if (allowed) void checkAndOpen();
                     else setPhase('denied-friend', '好友互动授权仍未开启；你仍可正常游玩。');
                   },
-                  fail: () => setPhase('denied-friend', '打开设置失败；你仍可正常游玩。'),
+                  fail: () => { if (!closed && view.sequence === sessionSequence) setPhase('denied-friend', '打开设置失败；你仍可正常游玩。'); },
                 });
               } catch {
                 setPhase('denied-friend', '打开设置失败；你仍可正常游玩。');
@@ -160,7 +244,7 @@ export class WechatFriendRankView implements PlatformPresentation {
             run: () => { try { wx.openPrivacyContract!({ success: () => undefined, fail: () => undefined }); } catch { /* 保留重试入口 */ } },
           });
         }
-        actions.push({ label: '重新检查', run: () => void checkAndOpen() });
+        actions.push({ label: '重新检查', run: () => void checkAndOpen(true) });
         renderActions(actions);
         return;
       }
@@ -175,45 +259,56 @@ export class WechatFriendRankView implements PlatformPresentation {
     function withTimeout<T>(start: (resolve: (value: T) => void, reject: (error: unknown) => void) => void): Promise<T> {
       return new Promise<T>((resolve, reject) => {
         let settled = false;
-        const timer = setTimeout(() => {
-          if (settled) return;
-          settled = true;
-          reject(new Error('AUTH_TIMEOUT'));
-        }, AUTH_TIMEOUT);
-        const ok = (value: T): void => {
+        const finish = (callback: () => void): void => {
           if (settled) return;
           settled = true;
           clearTimeout(timer);
-          resolve(value);
+          cancelPending.delete(cancel);
+          callback();
         };
-        const fail = (error: unknown): void => {
-          if (settled) return;
-          settled = true;
-          clearTimeout(timer);
-          reject(error);
+        const fail = (error: unknown): void => finish(() => reject(error));
+        const timer = setTimeout(() => {
+          fail(new Error('AUTH_TIMEOUT'));
+        }, AUTH_TIMEOUT);
+        const cancel = (): void => fail(new Error('PANEL_CLOSED'));
+        cancelPending.add(cancel);
+        const ok = (value: T): void => {
+          finish(() => resolve(value));
         };
         try { start(ok, fail); } catch (error) { fail(error); }
       });
     }
 
-    async function privacyCheck(): Promise<'ok' | 'denied' | 'timeout'> {
+    async function privacyCheck(checkId: number, allowPrompt: boolean): Promise<'ok' | 'denied' | 'timeout' | 'error'> {
       const wx = wechatApi();
       if (!wx?.getPrivacySetting || !wx?.requirePrivacyAuthorize) return 'ok';
+      if (view.privacyAuthorizationDenied && !allowPrompt) return 'denied';
+      let setting: { needAuthorization: boolean };
       try {
-        const setting = await withTimeout<{ needAuthorization: boolean }>((resolve, reject) => {
+        setting = await withTimeout<{ needAuthorization: boolean }>((resolve, reject) => {
           wx.getPrivacySetting!({ success: resolve, fail: reject });
         });
-        if (!setting.needAuthorization) return 'ok';
+      } catch (error) {
+        return (error as Error)?.message === 'AUTH_TIMEOUT' ? 'timeout' : 'error';
+      }
+      if (!setting.needAuthorization) return 'ok';
+      if (closed || checkId !== pendingCheck) return 'timeout';
+      try {
         await withTimeout<void>((resolve, reject) => {
           wx.requirePrivacyAuthorize!({ success: () => resolve(undefined), fail: reject });
         });
+        if (closed || checkId !== pendingCheck) return 'timeout';
+        view.privacyAuthorizationDenied = false;
         return 'ok';
       } catch (error) {
-        return (error as Error)?.message === 'AUTH_TIMEOUT' ? 'timeout' : 'denied';
+        const message = String((error as { errMsg?: string } | null)?.errMsg ?? (error as Error | null)?.message ?? '').toLowerCase();
+        if (message === 'auth_timeout' || /timeout|network|system/.test(message)) return 'timeout';
+        if (/deny|cancel|reject/.test(message)) { view.privacyAuthorizationDenied = true; return 'denied'; }
+        return 'error';
       }
     }
 
-    async function friendCheck(): Promise<'ok' | 'denied' | 'unsupported' | 'timeout'> {
+    async function friendCheck(checkId: number): Promise<'ok' | 'denied' | 'unsupported' | 'timeout'> {
       const wx = wechatApi();
       if (!wx?.getSetting || !wx?.authorize) return 'unsupported';
       let setting: { authSetting?: Record<string, boolean> };
@@ -224,6 +319,7 @@ export class WechatFriendRankView implements PlatformPresentation {
       } catch {
         return 'timeout';
       }
+      if (closed || checkId !== pendingCheck) return 'timeout';
       if (setting.authSetting?.['scope.WxFriendInteraction']) {
         view.authorizationDenied = false;
         return 'ok';
@@ -233,38 +329,53 @@ export class WechatFriendRankView implements PlatformPresentation {
         await withTimeout<void>((resolve, reject) => {
           wx.authorize!({ scope: 'scope.WxFriendInteraction', success: () => resolve(undefined), fail: reject });
         });
+        if (closed || checkId !== pendingCheck) return 'timeout';
         view.authorizationDenied = false;
         return 'ok';
       } catch (error) {
         const message = String((error as { errMsg?: string } | null)?.errMsg ?? (error as Error | null)?.message ?? '').toLowerCase();
         // 开发者工具或低版本可能不支持该 scope：能力缺失不算用户拒绝，交给子域读取结果兜底。
-        if (message !== 'auth_timeout' && !/deny|cancel/.test(message)) return 'ok';
-        view.authorizationDenied = true;
-        return message === 'auth_timeout' ? 'timeout' : 'denied';
+        if (closed || checkId !== pendingCheck) return 'timeout';
+        if (/deny|cancel/.test(message)) { view.authorizationDenied = true; return 'denied'; }
+        // Timeout and transient errors must remain retryable, never cached as refusal.
+        return 'timeout';
       }
     }
 
-    async function checkAndOpen(): Promise<void> {
+    async function checkAndOpen(allowPrivacyPrompt = false): Promise<void> {
       if (closed) return;
+      if (pendingCheck) return;
+      const checkId = ++checkSequence;
+      pendingCheck = checkId;
       setPhase('checking', '正在检查好友排行权限…');
-      const privacy = await privacyCheck();
-      if (closed) return;
-      if (privacy === 'denied') { setPhase('denied-privacy', '需要同意隐私指引后才能查看同玩好友成绩；你仍可正常游玩。'); return; }
-      if (privacy === 'timeout') { setPhase('error', '隐私授权检查超时，请重试。'); return; }
-      setPhase('checking', '正在检查好友互动权限…');
-      const friend = await friendCheck();
-      if (closed) return;
-      if (friend === 'unsupported') { setPhase('unsupported', '当前微信版本暂不支持好友排行；你仍可正常游玩。'); return; }
-      if (friend === 'denied') { setPhase('denied-friend', '未授权好友互动；排行榜暂不可用，你仍可正常游玩。'); return; }
-      if (friend === 'timeout') { setPhase('error', '好友互动授权检查超时，请重试。'); return; }
-      // 先挂载 SubContextView，让画布尺寸和 viewport 就绪后再发送 open。
-      setPhase('ready', '');
-      if (!send('open', { score: options.score, insets: metrics.insets })) return;
+      try {
+        const privacy = await privacyCheck(checkId, allowPrivacyPrompt);
+        if (closed || checkId !== pendingCheck) return;
+        if (privacy === 'denied') { setPhase('denied-privacy', '需要同意隐私指引后才能查看同玩好友成绩；你仍可正常游玩。'); return; }
+        if (privacy === 'timeout') { setPhase('error', '隐私授权检查暂未完成，请重试。'); return; }
+        if (privacy === 'error') { setPhase('error', '隐私授权检查失败，请稍后重试。'); return; }
+        setPhase('checking', '正在检查好友互动权限…');
+        const friend = await friendCheck(checkId);
+        if (closed || checkId !== pendingCheck) return;
+        if (friend === 'unsupported') { setPhase('unsupported', '当前微信版本暂不支持好友排行；你仍可正常游玩。'); return; }
+        if (friend === 'denied') { setPhase('denied-friend', '未授权好友互动；排行榜暂不可用，你仍可正常游玩。'); return; }
+        if (friend === 'timeout') { setPhase('error', '好友互动授权检查暂未完成，请重试。'); return; }
+        // 先挂载 SubContextView，让画布尺寸和 viewport 就绪后再发送 open。
+        setPhase('ready', '');
+        if (!send('open', { score: options.score, insets: metrics.insets })) return;
+      } finally {
+        if (pendingCheck === checkId) pendingCheck = 0;
+      }
     }
 
     function requestClose(): void {
       if (closed) return;
       closed = true;
+      view.removeNativeTouchListeners?.();
+      if (view.overlayHits === hits) { view.overlayHits = []; view.overlayPointer = null; }
+      pendingCheck = 0;
+      checkSequence++;
+      for (const cancel of Array.from(cancelPending)) cancel();
       sendClose();
       try { options.onClose(); } finally {
         try { if (root.isValid) root.destroy(); } catch { /* 节点被场景销毁时无需再处理 */ }
@@ -275,6 +386,10 @@ export class WechatFriendRankView implements PlatformPresentation {
       if (disposed) return;
       disposed = true;
       closed = true;
+      view.removeNativeTouchListeners?.();
+      pendingCheck = 0;
+      checkSequence++;
+      for (const cancel of Array.from(cancelPending)) cancel();
       try { sendClose(); } finally {
         try { if (root.isValid) root.destroy(); } catch { /* 节点已被销毁 */ }
       }
@@ -313,6 +428,7 @@ export class WechatFriendRankView implements PlatformPresentation {
   dispose(): void {
     this.activeDispose?.();
     this.activeDispose = null;
+    this.removeNativeTouchListeners?.();
     if (this.callback) {
       try { wechatApi()?.offShareAppMessage?.(this.callback); } catch { /* 监听可能已被宿主清理 */ }
     }

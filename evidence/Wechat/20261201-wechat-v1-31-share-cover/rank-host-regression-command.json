@@ -1,0 +1,7 @@
+{
+  "command": [
+    "node.exe",
+    "D:\\Workspace\\TapTap\\奶茶挤挤\\platforms\\wechat\\tools\\verify_wechat_rank_host.cjs"
+  ],
+  "cwd": "D:\\Workspace\\TapTap\\奶茶挤挤"
+}

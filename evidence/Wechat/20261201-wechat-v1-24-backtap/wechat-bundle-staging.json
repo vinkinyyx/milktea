@@ -1,0 +1,72 @@
+{
+  "classicAudioSubpackage": "classic",
+  "movedArtToMainBundle": [
+    {
+      "assetId": "spr_cup_classic_back",
+      "source": "assets/classic/art/p1/v2/spr_cup_classic_back.png",
+      "destination": "assets/common/art/p1/v2/spr_cup_classic_back.png",
+      "bytes": 26682
+    },
+    {
+      "assetId": "spr_cup_classic_tea",
+      "source": "assets/classic/art/p1/v2/spr_cup_classic_tea.png",
+      "destination": "assets/common/art/p1/v2/spr_cup_classic_tea.png",
+      "bytes": 7188
+    },
+    {
+      "assetId": "spr_cup_classic_rim_back",
+      "source": "assets/classic/art/p1/v2/spr_cup_classic_rim_back.png",
+      "destination": "assets/common/art/p1/v2/spr_cup_classic_rim_back.png",
+      "bytes": 7283
+    },
+    {
+      "assetId": "spr_cup_classic_front",
+      "source": "assets/classic/art/p1/v2/spr_cup_classic_front.png",
+      "destination": "assets/common/art/p1/v2/spr_cup_classic_front.png",
+      "bytes": 7638
+    },
+    {
+      "assetId": "spr_cup_classic_rim_front",
+      "source": "assets/classic/art/p1/v2/spr_cup_classic_rim_front.png",
+      "destination": "assets/common/art/p1/v2/spr_cup_classic_rim_front.png",
+      "bytes": 7308
+    },
+    {
+      "assetId": "spr_cup_classic_base",
+      "source": "assets/classic/art/p1/v2/spr_cup_classic_base.png",
+      "destination": "assets/common/art/p1/v2/spr_cup_classic_base.png",
+      "bytes": 4643
+    },
+    {
+      "assetId": "spr_cup_classic_label",
+      "source": "assets/classic/art/p1/v2/spr_cup_classic_label.png",
+      "destination": "assets/common/art/p1/v2/spr_cup_classic_label.png",
+      "bytes": 3844
+    },
+    {
+      "assetId": "spr_cup_shadow",
+      "source": "assets/classic/art/p1/v2/spr_cup_shadow.png",
+      "destination": "assets/common/art/p1/v2/spr_cup_shadow.png",
+      "bytes": 7163
+    },
+    {
+      "assetId": "bg_shop_base",
+      "source": "assets/classic/art/p1/v2/bg_shop_base.jpg",
+      "destination": "assets/common/art/p1/v2/bg_shop_base.jpg",
+      "bytes": 79729
+    },
+    {
+      "assetId": "bg_shop_extend_top",
+      "source": "assets/classic/art/p1/v2/bg_shop_extend_top.jpg",
+      "destination": "assets/common/art/p1/v2/bg_shop_extend_top.jpg",
+      "bytes": 6673
+    },
+    {
+      "assetId": "bg_shop_extend_bottom",
+      "source": "assets/classic/art/p1/v2/bg_shop_extend_bottom.jpg",
+      "destination": "assets/common/art/p1/v2/bg_shop_extend_bottom.jpg",
+      "bytes": 8982
+    }
+  ],
+  "reason": "Keep startup/gameplay imagery in the main package; only optional classic audio is loaded from the local WeChat subpackage."
+}

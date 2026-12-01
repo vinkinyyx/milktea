@@ -1,0 +1,11 @@
+{
+  "command": [
+    "C:\\Python314\\python.exe",
+    "D:\\Workspace\\TapTap\\奶茶挤挤\\common\\tools\\prepare_p1c_release_assets.py",
+    "--project",
+    "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-p1b-build-source\\20261201-wechat-v1-31-share-cover",
+    "--evidence-dir",
+    "D:\\Workspace\\TapTap\\奶茶挤挤\\evidence\\Wechat\\20261201-wechat-v1-31-share-cover"
+  ],
+  "cwd": "D:\\Workspace\\TapTap\\奶茶挤挤\\build-artifacts\\cocos-p1b-build-source\\20261201-wechat-v1-31-share-cover"
+}

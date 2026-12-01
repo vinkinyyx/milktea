@@ -62,6 +62,7 @@ function createHarness(config = {}) {
     friendCalls: 0,
     writes: 0,
     removes: 0,
+    imageRequests: 0,
     ...config
   };
   const hung = { friend: [], own: [], write: [], remove: [] };
@@ -106,6 +107,7 @@ function createHarness(config = {}) {
 
   const wx = {
     getSharedCanvas: () => canvas.sharedCanvas,
+    createImage() { state.imageRequests++; throw new Error('remote avatar loading must stay disabled until privacy disclosure is ready'); },
     onMessage: callback => { onMessage = callback; },
     onTouchStart: callback => { onTouchStart = callback; },
     onTouchEnd: callback => { onTouchEnd = callback; },
@@ -188,7 +190,7 @@ async function run() {
   {
     const h = createHarness({
       friends: [
-        friend('好友甲', 300),
+      friend('好友甲', 300, { avatarUrl: 'https://example.invalid/avatar.png' }),
         { nickname: '格式错误', KVDataList: [{ key: KEY, value: '00300' }] },
         { nickName: '备用昵称', KVDataList: [{ key: KEY, value: '120' }] }
       ]
@@ -200,6 +202,7 @@ async function run() {
     assert.ok(!h.painted.includes('格式错误'));
     assert.ok(h.painted.includes('我的成绩'));
     assert.ok(h.painted.includes('名次'));
+    assert.equal(h.state.imageRequests, 0, 'avatar URL must not trigger image loading before disclosure is ready');
     results.push('official-shape-and-nickname');
   }
 

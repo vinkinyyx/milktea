@@ -45,8 +45,6 @@ var palette = {
 };
 
 var fontStack = "'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif";
-var avatarCache = {};
-var avatarOrder = [];
 
 function font(size, bold) {
   return (bold ? 'bold ' : '') + Math.round(size) + 'px ' + fontStack;
@@ -187,7 +185,6 @@ function drawButton(label, x, y, width, height, tone, textSize) {
 }
 
 function drawAvatar(row, cx, cy, radius) {
-  var image = row.avatarUrl ? avatarImage(row.avatarUrl) : null;
   ctx.fillStyle = 'rgba(255,224,180,0.95)';
   ctx.beginPath && ctx.beginPath();
   if (typeof ctx.arc === 'function') {
@@ -196,19 +193,6 @@ function drawAvatar(row, cx, cy, radius) {
   } else {
     ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
   }
-  if (image) {
-    var saved = false;
-    if (typeof ctx.save === 'function' && typeof ctx.clip === 'function') {
-      ctx.save();
-      saved = true;
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-      ctx.clip();
-    }
-    ctx.drawImage(image, cx - radius, cy - radius, radius * 2, radius * 2);
-    if (saved) ctx.restore();
-    return;
-  }
   drawText(avatarInitial(row.name), cx, cy + 1, radius * 0.95, palette.rankInk, true, 'center', radius * 2);
 }
 
@@ -216,28 +200,6 @@ function avatarInitial(name) {
   var text = String(name == null ? '' : name).trim();
   if (!text) return '友';
   return text.charAt(0).toUpperCase();
-}
-
-function avatarImage(url) {
-  var cached = avatarCache[url];
-  if (cached) return cached.ready ? cached.image : null;
-  if (typeof wx.createImage !== 'function') return null;
-  var image;
-  try { image = wx.createImage(); } catch (error) { return null; }
-  var entry = { image: image, ready: false };
-  avatarCache[url] = entry;
-  avatarOrder.push(url);
-  if (avatarOrder.length > 60) {
-    var dropped = avatarOrder.shift();
-    if (dropped !== url) delete avatarCache[dropped];
-  }
-  image.onload = function () {
-    entry.ready = true;
-    if (active && !active.closed) draw();
-  };
-  image.onerror = function () { entry.failed = true; };
-  try { image.src = url; } catch (error) { entry.failed = true; }
-  return null;
 }
 
 function currentRows(s) {
@@ -496,9 +458,7 @@ function parseFriendResponse(result, key) {
     var name = '';
     if (typeof item.nickname === 'string' && item.nickname.trim()) name = item.nickname.trim();
     else if (typeof item.nickName === 'string' && item.nickName.trim()) name = item.nickName.trim();
-    var avatarUrl = '';
-    if (typeof item.avatarUrl === 'string' && /^https?:\/\//.test(item.avatarUrl)) avatarUrl = item.avatarUrl;
-    rows.push({ name: name || '微信好友', score: score, avatarUrl: avatarUrl });
+    rows.push({ name: name || '微信好友', score: score });
   }
   rows.sort(function (a, b) { return b.score - a.score; });
   return { status: 'ok', rows: rows };

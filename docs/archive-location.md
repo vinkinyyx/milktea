@@ -80,3 +80,9 @@
 更早的2026-11-03归档仍位于 `D:\Workspace\TapTap\_cleanup-backups\奶茶挤挤-20261103-review-cleanup`。本轮不删除该归档或父目录其它项目。
 
 当前工作从[最新事实](project/current.md)、[最近一次验证](project/engineering-log.md)及[唯一候选](../output/taptap-upload/CURRENT-CANDIDATE.md)。
+
+## 2026-12-01 微信中间构建归档
+
+将 v1-17 至 v1-19、v1-21 至 v1-29 的本地包目录和隔离构建副本按原相对路径移至项目外。共 24 个目录和一个与原稿相同的旧分享参考图，合计 970,197,231 字节。旧分享封面也保存在该目录。现行候选、被文档引用的历史包、验收日志、软著申请材料、源码与共享素材原稿保留在原位置。
+
+归档根目录为 `D:\Workspace\TapTap\_cleanup-backups\奶茶挤挤-20261201-wechat-release-review`。根目录的 `archive-manifest.json` 列出每次移动的原相对路径、类别、文件数和字节数。需要恢复时按原相对路径复制指定项，先核对目标是否已有新版本。

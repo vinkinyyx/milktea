@@ -3,6 +3,12 @@ import type { SyncStorageApi } from '../shared/PlatformAdapter';
 export interface WechatApi extends Partial<SyncStorageApi> {
   loadSubpackage?: (options: { name: string; success: () => void; fail: (error: { errMsg?: string }) => void }) => unknown;
   getWindowInfo?: () => { windowWidth: number; windowHeight: number; safeArea?: { top: number; bottom: number; left: number; right: number } };
+  onTouchStart?: (callback: WechatTouchCallback) => void;
+  onTouchEnd?: (callback: WechatTouchCallback) => void;
+  onTouchCancel?: (callback: WechatTouchCallback) => void;
+  offTouchStart?: (callback: WechatTouchCallback) => void;
+  offTouchEnd?: (callback: WechatTouchCallback) => void;
+  offTouchCancel?: (callback: WechatTouchCallback) => void;
   showShareMenu?: (options: Record<string, unknown>) => void;
   onShareAppMessage?: (callback: () => Record<string, unknown>) => void;
   offShareAppMessage?: (callback: () => Record<string, unknown>) => void;
@@ -15,6 +21,9 @@ export interface WechatApi extends Partial<SyncStorageApi> {
   getSetting?: (options: { success: (result: { authSetting?: Record<string, boolean> }) => void; fail: (error: unknown) => void }) => void;
   openSetting?: (options: { success: (result: { authSetting?: Record<string, boolean> }) => void; fail: (error: unknown) => void }) => void;
 }
+
+export type WechatTouchEvent = { changedTouches?: Array<{ identifier?: number; clientX?: number; clientY?: number }>; touches?: Array<{ identifier?: number; clientX?: number; clientY?: number }> };
+export type WechatTouchCallback = (event: WechatTouchEvent) => void;
 
 const loadedPackages = new Set<string>();
 const packageLoads = new Map<string, Promise<void>>();
